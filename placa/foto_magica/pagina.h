@@ -1,4 +1,4 @@
-// Página de la app (Mind Search / Notas) y su manifest.
+// Página de la app (Mind Search / Notas) por WiFi y su manifest.
 // Va en un archivo aparte para que el Arduino IDE no se confunda con el HTML.
 #pragma once
 #include <Arduino.h>
@@ -11,38 +11,60 @@ const char PAGINA[] PROGMEM = R"HTML(<!DOCTYPE html>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Mind Search">
-<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAABgFBMVEX5/v/x/f/t/P/r+v/p+v/q9/7k9P/h8//h8P/h8P7j7Pfd8P7G8f6b5/597v+z2vqtv/B24P5vvPiRnu10lPl3ee9sdOZZl/ZWfulfctRKcdJ8XuJoXthaZMNbV8BFYsJHVa8mWbQfUqppSMdYRrVfN7RVMqdPRKpQNaNQL6VPLp1FSZpEP5dFNqZDNpNJL6NDMaJBLp9FL4ktTK4lR6EdT6cfS6UwQKYzO6MnQaIuPJc3N6IwOJ83NKA6MZ81MZ05LZw4MXFSKqJPKp5QKJ5LKZ5KKJFNJppLI5pIJZNIIZVDKJw8KJpEJ4Y8J3dCIphDIoc/In06InRHIJVGHZVDH5BDHZBAHYY9Hn86H3Y5HXhEG5JBGo4/Gok6G30+GYg8GIQ6GH85F380Jmg0IGk2HW8yHWctIVssHlosHVsrHFg1GnM2F3cxGmgsG1snGlEmGVAkGEwgGEY0FXYnFlgeFUMbEj8VETgRDzMRDTIODTEODDEODDAOCiwJByYDACHLpLxkAAAcUElEQVR42r3cCVsUx9YA4J4VnIVuaHYdUEFkuUYjMcaA6IgMiyKLLCKrKJAIxgSusnzA/PXvnNqrunoWvE/OHZYA9/HlcKq6urqqnEuICxLnEKcQJxDHPL7T+CbiEOMfFn+T+MrjM4+/QuJLdbG/f6THAQ2HkyszHyrmv//WzZ/LmHd3d/83ZkDr5pNqzSb4858YzCk+B+8uiWrIYeYDp0SeS5H/CUkyNVMs/2RXxv8gzRKt5Ll0mpVq/mqpiz8tUZV5fx/eMMvh5u1tp0LzYWiabUm2eCU73L6vRHieGdpi/q6ZD4PFXKowGNhitqR8Z4e87e/s7OsRlmeKDi/nULNRGX/8UUGSbegdFvumeP8o3IzocuZAZXwtRw7HfsK3T1++fILc7qixXwJ9YJgBXa7bMM2B5lfe/OkTvtF3EDtm7FvM+2FpRnRVZkst/wHx554IW24/qbGzE0QHzftHB6i1mz84AbOtNA6taf6DiPf2LGTi2zW81ixbzZxpNwOamUul+dCsZp5i1czq4FOpsIEtaT6whTR/cE51dCWlIcwC/NGMCsWWNB/YzQqZoSsoZ6NrLinm7o/lxSsr+/v49v49eXv//uDgoKyZoO3mQOesVnM5sZZyAzo/P0/frYh4/56IMQ4QbuI189YWoO1XbmtpsP7CJs6r8ebN/Jt5IxBKsDRWVnSzEQcHG9S7ETQjuqz5b9UsyHYuNSMbYz48SqM3Ng7gBW/43jQDuhJzsDBCwSTPbxg6nL5SDk1iG156OW8RdCVN0CTbxA+NeKNHSfOK7uVk6v7wQU+zgg4z/62Yw8gE+ZMSdnlobQjzxnvNi4FU08zRYWPnoNkQI/c/lpByS8pXVqQbzCt6TQTQHwwzQ1vMgXJWzFJMwAPB0OEm+83K/MqczPXc3Pt3795vvMPY2Hhnknlw8uamE1IbZjkHyQb4pggVzt3T05p77g1IV9gbBgfTj9weYiboqswKOcBVQ8CFW4DfzJlBrQ8fMrXIeZCMZkRXalbS/JDnmBNzamhwyZ6enguJd6ieO8r5R3PvtKBeKaZmiVYK+h/TbKT5oSbO2aODfPNuZex3BO2lDnTzlublZESXNf9hkH9SyBTYBtFOoo2G4r5L3awjnLa7gQxvKUerj3dbZjDzuhMoDtX8OWB++FCSKY1Sm30Sjc1tbSq8g6VbzbbdPXvQ7TgdR7NcvPxueXkLXhYzRwfNX+1mWhmCDGDf99x0MhkhEa9Ju67nN0t3RwfNtppsG3v6yHccD9HL8BKhuDmZo+3mrxazSkaxm46CNRqNxmhE8T8jNa7XKNyUfVck266e3Ug5Tmp2dnY5EMDlWSZmijZnveTQWTOzauZkEEN+QUuccRLkU/KVWMZrUtigNpIt4SCdnj7qdSDuHgXYm8ubMtYt6LA8K6XByc1eGmQJUNdkMtlstp5EXTbrZtIx+E48Ekm6voWtqGfnpucQPLtxtPHQR7T/8N3Rh2XdvQ5WzbzmaGNR49JtmGmaGTnmRBPRSDyTrUMsqF0Miq/LZuBvkAB3hrPtavDOzm0fbfT6XsSh4fm9y0fbW4p5HV7rm+RFzYCuxszS3ObFIvFEJJpBIqQ27igRTdMvZ+Ik3W6jSHY3qWxaIlL9sMNPOVqk/Fy/gka3EmuANqZxlXtBco9iMbf7aQfI8Uwd0iBDKc/P5Wgnnsv5HhLS6HZrkJ3wmnmyuVrN9ezDNi/hmOre5Vk11xqZo4NzG9L8UTGTNLuRaDwSd6k44uXyhxdFJS6/5wcQjvnO1kCROOlGU63menb7SE12yu8obG9vyfa4HjBLdOAO1m4maY5FMgBKQwHm9i6LxYuzEyVO8Vc4HID0JeEXgyJJRhJ+c7NU96rXGer+sL3cSxti//L2NjTEWYG2mCk6zLxnMUcjiUhNFrLsJPz8ZfESwGfnWpzBnAT8Knu5lJPM1tdlIvGY45lqrRPBd9u0y9vGtjnL1WvLawAFLOdKtG3MH2L2WJozkJS9YvH05PTcGmfo/gZsKPxsFMop04SVzdW9PxmdCMLx4lKYlbG4tri4tra4FgxHN/MBx+dQczQGaY47Xr54eXJyXiJOTy6KX+Fv7mJlJyPpJpJsRV0oPCxIdGEbL+PbQr3IY21tSScvLTkB89dS5iSWRsZJDVwWw5KspvuymIdkwx8GaiqgLmDIXG91OM51hl5UY2lJdy+tOtbaUIqDXAelOY2l4e1BYZxXEKcnxWMfKzsTzHW/oZ4tpJy7y0EzoGlQ+tLSKkGXMud/Msx1NY5/clkRGQNqZMCJBNW9oC6wIOZCYdtLrRdmF03z4pLmXl0laLOD1npoURzcnHAGihcVm3HKHkuEqJ1MM6hzXN0v1eT9tg8lvWiNJRGrFB3s7JRLoSiOdh/LkppPT8+riZPiR6aO8J6v21CTWO7tXi9MLk6GoVepWKIDU4xmcbQlo7F4fT2azX65UnU6Eo/4vEC6SYHo6tnFSRaLGl3JMUMH7mL1VojFgWZs//Dvovm86kB1rK4+GYsmG1V1v6EuTMpYXJzi6Lc6maO1SUalOHiiSUFnoN9ou4r5/PwYWmNNfRZSTcr6hr1AJrWYmiLutxBLCwurC6v4IrHgmFcVsxWS4miG0VqmPut4xdOzq6Ah1znor+GKzi7o1gIxzBhvSSywWF1A+gJB/1020S6MMevrIqnDy9Pzq8XppUfKOlrbSFPNe5AQ9dSUol6QwdHapPmfe8FEQ88RJwWdDymOszMxzoNPQ9CHqWh9XTQRcUmB2FMt3VNTkwpac6voz2pvpyW6DRIEFen4FjNyzy4uLsVo+gIHqhb5CZQ1KZAopLr5hq0tTk7KXE9p9RFAa/X855/WRGPPEU99vzgLjOWQe3n8bY/P/u59P8avXAQGrKDGAonTVN9QUt1fsLGnxidD1Y7WCFVzXkk06TnM3u4MLtHF472BzpYGuJdlUV/f0H4zv3cCtwYG++Qyn0jXuzDXYKa631LV42ttHWsEHaxrjhbLTEIr2nEvzlXFyRkMmPOdDQybZcHoDTfz3/EGQU+1T1PtmakeD7bE8VWvbW2ClciUBa0kGtC7Jhq6jpp6V0/0yXnxMt9ZT7mZdDp9rTYJUXsNPs0Qen1DJ9zYnJ+obXEvgVUdTTc2AVrpQPrHx3X0+Phqb8bfnJiYEJ2IYp5xlN5OTzRUB7uAx0lFH8uKPjspnuVbKBixtbXxeBK46SR8xC8weEv+TL3oY1XX1UED8QOpRvV4AT6Mg3hyanW138+43Qtrq6CeYGjSicDHGUCr5pBmGIeuIycTDa0vj2VBxLW16dp4retfJ+F7aZiDrMWvZ5DdkL+UQ8KTYh46EJj8c5uadDSqZUyM5vxsxoWX3z2B2Z6YeCva4wyEo5lZdeQlug1mDLAZRvb4dQXS/L0NPDhVWouRrPWuK+Gn4vTLybQLP9b2XUn2hQu/P15gmpRUB9Dj490wfZJ1/eZc7wSNt8xNzAStmXf16mhrTsagOiLeJfuXzy6K+Xq4W01TMVRG6roRXpx9KwlzNnX1+SIvLLyYZ+tisYgvU91jS/XC6mZHxltdW12YEEHQMxz92Ux0qeo4uThuQ3Kilpu964Hw+S9Um0B22zErEVYfMaU+uil6dNyMUddfHR2fUNBTM8ws0H+FVEe7F4mlZXWcXB431NW7AqWYoXE1s0+7pLoWZmzqGo75/dn/QX1g/9FE60Og+0dN9qqfW1XNE1MzIhiarbeU1SFKOoMlHXf5BWIPWmA6aG4WQdVe/JpQp6E97lE1dtVQ1LGkUtQs1SZ6Ide9oJonZhT0f/+rLF6EVUhGSbdBY4crCx12nFwe1mvmmpRphj+7XtdUXX9I1DgAge5TL+oeijbVExPjFaF3g2gfZvrrsvTKcnYBtZGtVSLuc3NrawtEYyqS8qn6mvpzWagQbI2nxY+0qD2lqHt6+yiasl+q7hLovyRaL2lshzCSdumg9KTYppuTKWFuaf9972vehem4RJOZaqJuo7/2txS0kChD06Lu6emjqX75EsTkHZOHo3FheaA6jHaY+gfaIbT9uvq0IrlGE03MeRyXXpCJZpbqpIqG+3g6GL/wsCXC1J4o6jsc/fIlvHiQnCsVMvNKRytmGzoKf08clUJxwBSoRrnGEk3MuLmAzDI30taYUn80CRORWCCnRS9S75poUJNEKzHO5Bz96pWidmSidwX6DUXn+PUw6ZLiuFmX1cxJlyW65SaQgV3cA7XXStFKB4I/m627Calm3QeOmZpU9IsXBprRx1Q0Zb+eee18/stEw0oBetOSoz2eC9dDuKHFRKc1NO3vsBHCMJTcthSP81/bGdrX0WmSanJNBHSyMvSYima5fv1aQdNllwSdl2iXo7Gi9USLkm5tFzdb8DbQwjpr7Ycx1VDV4egXL+xofDEz5PrVawyHb5LY5eh5lumbFnStjmaZbuks8ntEqJLf7ehaK7pLRQfdYzReydDQuxWh7ZlW0PBJVZnmaKJGt4Wsmi3oT1Z0tnxNn8hUFztbKq/pLobuYWjM9YuyZgsazRoahh7eha33iIve43eOviz+01K692hz6kqhFXdJ9J9KdQTQpJ/OpL7Z+umaNO+nWw9JNw0VfdnewkZNbpl+WkP3vNBCNQcqmqPl+nJaHbL3YOhD+AdLXRFBTeKinSdaH3zwK+LZZRB9J4DWzGMBcwn0XYKGsUcydOzBBqZEPfDP2cXh761oZiVtHXsc49gjgncBJTL9cnR0rESiKVpZyP9xfl5cXDooGm9cQkZ5STEwhUFeaysl00SnamyjPDKLQEd5JdCjKrp0psmK8nkD3ZQsNZ6mF3I6nAZzq7gN6KpgPB1eHqOjL0qZCVrdMbGDZgWNc2JufZTd11ruXLqsdy5+2J1LG/Z4sURjSTSwS5mfm2iWaT6exj4PW2LikKuNe8Sk36XevPAbxnSN9R6RtUM+XkL0HRtalgf1/gwvLn79HNG7VjTv89jd+EDo3bgfvBu/Lv4W+t04lDTOoUR5OwxDy5omYhqUTEKiPzH0G9l9YH00xsj0o8cnmILzHl5wBqGmxLwHlrRoh1Z0n5ron3m8/pmbAa2Zd3imBbqZ3I6nU4ditsacYYqnfNtcjWWGiVQHK2kLGi+LMArp6xu9P3YfX/fvSzPEcx7OronWMk0uL9BTZ9VJU3MuLxlPiWzDsrdk2Fweqw5IQmOjiWap7sMYvS/Can7ufNH6DgXNi7oxivURcS/U6XRj1jSJKx89z0vB9CnJccisKU5Qw6yYF4Ym5r77VvTz5/ZM020ogJ4O1EdGf0oUmJ9OJhOxWDyZLDE/jbfiNZDoWNKX5XFHoElhGOgHVrNA871KJpr2H5FsHT5DPP/BJwHYDGE+0220oPtk2Mw29KcS6OZr0WCqq3/mAkOTVJw8tfUtaKtZQ4+McPMzJdN8YxVH8/qAppiAJ9uOWtVXerqFFV0TjaQbS6GV2lDRI8L87BmgvyjoeVbTbx6qqcbxh+3xVnXPES8/0odb2AyDDTFo1tAjP3P0M0R/+SKboUSz+rjbwVKNHUgi9fXyyk9sz2BuiV5YMrA0XEffCUc/EHmm6GfPJJpvwNPQP/3nLk11c3MaH3DB8/yLs7MrPhvHoRJ5YBvzJJqp1YZomB9I88jzEWZG9BetokVRK6luxkeJP7Bygo5J06QVuj5DN1231IcQo/nBAw09MvLsmZrpXbm/kWZ6jjbFu3e7aapd9kh/4GrqE5gwi9ZBcURrPLJ1oFGOmLrV+lDzLMwWNClpw0zRWB8s1Y3XcDVQXSzx8Uoray6PXboeKArXTZ7qZlbV3TLVpvmBSjbQn1Q0qufmaH3IVGOBwN/XSV1BDWYPFkJmsMayHlMrqebTCEp1KOigmaFVs4JWUt1MFwRdRU3MGVLQaXig2aClWlH39fUaZDA/sJhpTe9o6HncWzWtpJqqXa7OV7de7KT4jZmjSVhxHVXV+DCgCx8H4POA3oAZwmYm6C8mmqhFqlmBNKUjRB2JVLOakK4lxP8bjKdc7PIiboPoQIiaoMlTrnv37t2/f6+smXR5Oyp6haKng6nm6jis26w02bBEdiACbRDMUWqOqepmqkY2rj+9h/Hg3j2L+emzp8I8bKJhUybdeTetppqqG9Mw3oM1umlcIVtJsmEA+42tj41TM6KpulFVk1TfvccjYH4KZoEeVtFs8+s825ZkV8Na5Dq4ykRy32GsfFZ6IfJp8XyArURmZlj+XYFa5FqaMYRZRYMXzSsGuhfQUg2tEVd918AS6jPI9mn4ImS8TfCcKP4wM8O4gxRIvGyuw83DwxQtzyXgW141dW8vTTWta5etr3ejjjvwrQjpDuYbNgXAHcIJkEmacXV9TRZrA+5pFHVjiVwr6KdPFfRwCHpOok01Tsd4sI0oAmUKf3Mnlcufw2j/lA3vIMincG9wuZeDB6G4ISCNe10yiI2m8dbGrhaNUcm1bn4qzQp6pSRaqv009lu4+8aFnURuLv+NDKbpeU5kTH38MQe7mmBiCrdeQJpjLqHGoxmrullVm2jFPMzNFrRSHqb6xg1kN7qQbLgtwM03mShuKGobyOcPcT/V93x+IIc7c9h3Y/iDabfBJX0dZlxTN1hyraOfSvSwDGdnp0Smp8m4qV9XNzX7JIGw65BshEqTvWIpEvhZpIZu3oKpy0QsAsubYLgBK85KqK25HhoakuSnw2o4LNH7plmgNXWOqptwXx/8s7E02yTnujiPANMHLvlCHW43i0KWkzh8BnVDpWpZ1kNUPWRDhxSHUh+FAhQIU2Oymxk7Chsoo7gdMUvlYkdipoZtSEy7fiPde0vU8TLqnKoeIvGUpXvYit5fsaeaovs1NbBh3NDku7Vk4yduV40nMyRq4jGy9RPeJzJ4B8vVfll1W5uW6yEeYWg8oYefWmGUB1X3czWyb9BkQzSCO4o7bMnm2ijbaYtbVpMZj/YNJCpRt7a20WXVN3U0FsjwcABNjiITR0DInbpcjespTTVngxv3MsciIqIwWYrgpkY1yqtbUd2e6+gku4i1VA8H0Pv0+DRxbEUATTehaGrOpu4mYvJosJsSNQS7EnVnZyfuNFfRwxY0PQiJnWei9nizOhrVYewywdnl1e1Szc2//RZEs8Ob2LkgSkmTjdFSzdhEzWuEukPgzer3KlG3aOrHj3/DAPNvtvLgZnKgCR4BwTdzc7VAS7XINnMrcu0x13X+rUrVrVw9yNQW8xNHSzQ5/QFPU5hjuwIVNFcH2QqdxA0jFHZDKXWLqX5sVT/h6H2JfqeiZxW0KOwehd1xo5Ig7DLqBkM9GKJ+YqLfM7Jm1tCE3dND1cDu6oJXANmlRBXqFqJuV9WPTfQTgRaHIFnRQbVkd3d3lQ3BvqpaJz+x1HRQrWyf6ZfJ7rl7p7scnH/rh9SPpfqJBc2P51HQszp6XFX39NyRbmLvplAyZ6T8SrxbL69uMdWU/fg3BHMzRcvDm3hLVHZCT2ub78YFu4exSXQL4h09eO13XEkt0BBPZKg1rRwYM6uGjmbq/r4eHndKRhXqbAn1ExN9oBUHHhizXALN1QrbCudf1tTN1akHrWqHnhOpV8e7UHOBLdgf7R9FtcpW7frXrqruVNVmpg/MkjbQuA1MZ8PaBkT345PhnrJx5+4PqgeD6IODgFkpjwKmGnYm0e2CBb43ggR7nl1WLUZZHahurUp9y6J2yIGc/OA3iZZquQmMuDX1KFuhUUpMrkRcjbeYra0MXU4tyxrVKvrAjhbmfklWMg3ql9L8wrD30ReJnt5edUSLt/OtlF1C3VJa7ZRLtN/Pcl2g29d4otmCUBu6TwuG5rcPoG6rQi0KZFCaf2GZpmfqBdHL/V73srrJWGTahhYrNgwz3qiqahzLtVSrlmYdvcHJnF3Y6kp1bRYs5nG72Yqmky8i2XDsVCvZYULU2RJqViC3NPUvHH2gZlqaZ2e3r6f87Ul1G6me6JdlyH29fff5PBdVd3A1YYeqWxoCqQbtL0hm6I1AdaB5eXtrshtusLsLm5uLIeVRJtHkadU9i7qdqVvC1cFU/8LDOTDUsjp6u8S8wI2eQkUlHRRrasru6OjsJOqWytSIvhWO1tU91+VkRndhyl4eL8PMFjJT37zZydTlc83rIxytVDSWx9b2VoGWx/rmGjNPlKrp8uaq1fb6cEKqY5keHbPtp/wtUdBTE6USbSObZqK+KdUlKwTbIkffCqAP2BmieOqiVIN5crMrdX2THKdAzieAXTKm+qWCfmGsjbGYq1WrRf2rilYOa91SD6oD9Xqv171O9vcz8wRzh2b6/v1y6ntS3V5O3aqhUQ3vfiVofk7yhy0VvUaOMfH7l7iZqfVEC3elZFTfLKsmT0njToMF/StBH2wrx7SqecbonlzkZ21Is8YmAyd4dz8Y+LynMnWLoU6jOh6tUWv6Vx4a+oNEr/NM43sNzdhlzez5Nn1SpYqH4O1xGXWGPI6GVHshaO14Z2GGw6X4QTdTeqqN+hgbg+XOo2OhZk4mH9jsLYzpVXWrqc5E6NmdsH4A0bcI+raJJmyOXifvhHnxraU+AhusxqxmJdkP5DQ5UQ8Gc93C1OLA0Vj0WitNtI5WjywnZ57isXrLeJ6eRL8NlIcpNswPgnFv6IGCBvXgYCDXLVwdF+gaVh23bt8OosVpyXAO5/IyPQNwiZvfcrbcpjtumFX1A6tZDURTtl0tIpJm1WFDyzOeN8VJnHBkk0QjW9laDMkeG3tZuXnICKLGi5xNLQMa4q3OELR6LvXmuoF+K9BTunnsR8ymWrIbVHWs1WImaPUobXlMKy2PpSWLGWPMpn5gDwuZFwhVdxpq1uElHP8WNQfQ5onlHM1Pe1vg7ImJcHYJ89DQiA0t1INSzfo+PPk3kUhEHK9TJlqgHz1yQs0UvbiEp8SUS/Ur2HFwHxfhBmNkZGhoKDTVmpqwcddai4sLG2B1OC9oFf0I0KaZqde4einEPKFvCRPLswNLAcPMqvoWZzN3a4vv+S3tmvmRMFN04ChticZD0+zlQbBjr3QzX24pVk3xtQQWM0WbahG3BJmZQf2ImAk6eJS2Zub1AWGaefxshLak7ulTK5mjmTrI1sy3wUrFBL1lMa/zwzg5mrK1TFdsVsXcPGymGtSEzeCdnYIcND9yLKUhzJhp5dCmMHMAPTKiL6nT8zwMD1DIs5/Hjw01Y3eqZGFWwiljlmhZHzOvjKjGDGBKJuYn8D9VHQyLmaNVsjzMl51eqKDJaTelyabZIA+TTKsP2Eqpb98OR9vNS2pNEzU7oefVTLjaTLOEE6j2+FVOhA4OWt12M0UHS0M0w1WtOvhBSDMh5pGRMDNjBp4Ym+rB8mSC3rSa5amcUm0jq+gwc3BBj2mGicXBQRV+W8QjG7qcWaAXlFNjZvQ9xnQTW4j5aUXmXyT7dkkxokPK2SQb5hnF/PNVzE+MoLMwv8Ld62AZsUCXNy9YzHwfN90rOKKt368mzcJMZzXYGENctEPQ9iZYwgwHx8i952KTMZdXbxZoRf1ruNqpoAkGyDOvtbCblfXOlZt1dHim13/QrO4jfa5u7AByhXl+8suTis1Q6bedqsvZQIeSw/L8pMLasKPR/MipupyN2ngdan5WrTlQ0o/sqaaZrqY0TPPr6hL9o2bMNEH/iPn5v23GDtz5X5mf/XtmQF+9q/u3SwPVFP0DTfDfNrM83779/6RyK7vw9//aAAAAAElFTkSuQmCC">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="/icono.png">
 <link rel="manifest" href="/manifest.json">
 <title>Mind Search</title>
 <style>
  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
  html,body{margin:0;height:100%;background:#fff;color:#1c1c1e;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
- #barra{position:fixed;top:0;left:0;right:0;height:54px;padding-top:env(safe-area-inset-top);display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #eee;z-index:2}
+ #barra{position:fixed;top:0;left:0;right:0;height:54px;margin-top:env(safe-area-inset-top);display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #eee;z-index:2}
  #atras{color:#e0a800;font-size:17px;padding:0 14px}
- #titulo{font-weight:600;font-size:17px;padding:10px 20px;user-select:none}
- #listo{color:#e0a800;font-size:17px;font-weight:600;padding:14px 16px;cursor:pointer;user-select:none}
+ #titulo{font-weight:600;font-size:17px;padding:10px 20px;user-select:none;-webkit-user-select:none}
+ #listo{color:#e0a800;font-size:17px;font-weight:600;padding:14px 16px;cursor:pointer;user-select:none;-webkit-user-select:none}
  #listo:active{opacity:.4}
- #hoja{position:absolute;top:54px;left:0;right:0;bottom:0;padding:14px 18px;overflow:auto}
+ #punto{display:inline-block;width:5px;height:5px;border-radius:50%;background:transparent;margin-left:4px;vertical-align:middle}
+ #hoja{position:absolute;top:calc(54px + env(safe-area-inset-top));left:0;right:0;bottom:0;padding:14px 18px;overflow:auto}
  #fecha{color:#8e8e93;font-size:13px;text-align:center;margin:2px 0 12px}
  #nota{width:100%;min-height:75vh;border:0;outline:0;resize:none;font-size:18px;line-height:1.5;font-family:inherit;color:#1c1c1e;background:transparent}
  #guardado{position:fixed;bottom:18px;left:0;right:0;text-align:center;color:#8e8e93;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none}
  #guardado.ver{opacity:1}
  #ajustes{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:5;align-items:flex-end}
- #panel{background:#f2f2f7;width:100%;border-radius:16px 16px 0 0;padding:16px 16px 28px;max-height:88vh;overflow-y:auto;box-sizing:border-box}
- #panel h3{margin:4px 0 12px;font-size:16px}
+ #panel{background:#f2f2f7;width:100%;border-radius:16px 16px 0 0;padding:16px 16px 28px;max-height:90vh;overflow-y:auto}
+ #panel h3{margin:14px 0 8px;font-size:16px}
+ #panel h3:first-child{margin-top:4px}
  .fila{display:flex;gap:8px;margin:8px 0}
  .fila button{flex:1}
  #panel button{font-size:15px;padding:12px;border:0;border-radius:10px;background:#fff;color:#1c1c1e}
  #panel button.on{background:#e0a800;color:#fff}
+ #panel button.grande{width:100%;margin-top:6px;background:#1c1c1e;color:#fff}
  #panel label{font-size:14px;color:#555}
- #est{font-size:14px;margin:6px 0 10px}
- #cerrar{width:100%;margin-top:10px;background:#1c1c1e!important;color:#fff!important}
- #nuevo,#probar{width:100%;margin-top:8px}
+ .estado{font-size:14px;margin:6px 0;background:#fff;border-radius:10px;padding:10px}
+ .ok{color:#1a8f3a} .mal{color:#c62828}
+ input[type=password]{flex:1;font-size:15px;padding:10px;border:0;border-radius:10px}
+ #cerrar{width:100%;margin-top:14px;background:#1c1c1e!important;color:#fff!important}
+ .grilla{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+ .ayudita{font-size:13px;color:#666;background:#fff;border-radius:10px;padding:10px;margin:6px 0;line-height:1.4}
+ input.num{flex:1;font-size:15px;padding:10px;border:0;border-radius:10px}
+ #btnAyuda{width:100%;background:#e0a800!important;color:#fff!important;font-weight:600}
+ #ayuda{display:none;position:fixed;inset:0;background:#fff;z-index:9;overflow-y:auto;-webkit-overflow-scrolling:touch}
+ #ayudaIn{padding:calc(env(safe-area-inset-top) + 10px) 18px 40px;font-size:15px;line-height:1.5;color:#1c1c1e}
+ #ayudaTop{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee;font-size:17px}
+ #ayudaTop span{color:#e0a800;font-weight:600;cursor:pointer}
+ #ayuda details{background:#f2f2f7;border-radius:12px;margin:12px 0;padding:4px 14px}
+ #ayuda summary{font-weight:700;font-size:16px;padding:10px 0;cursor:pointer}
+ #ayuda h4{margin:18px 0 4px;font-size:16px}
+ #ayuda p{margin:6px 0}
+ #ayuda ol,#ayuda ul{padding-left:20px;margin:6px 0}
+ #ayuda li{margin:5px 0}
+ #ayuda .intro{color:#444;margin:14px 0}
+ #ayuda .tip{background:#fff7d6;border-radius:8px;padding:8px 10px;font-size:14px}
+ #ayudaOk{width:100%;font-size:16px;padding:14px;border:0;border-radius:12px;background:#1c1c1e;color:#fff;margin-top:10px}
 </style></head><body>
 <div id="barra">
  <div id="atras">&#x2039; Carpetas</div>
- <div id="titulo">Notas</div>
+ <div id="titulo">Notas<span id="punto"></span></div>
  <div id="listo">OK</div>
 </div>
 <div id="hoja">
@@ -52,24 +74,52 @@ const char PAGINA[] PROGMEM = R"HTML(<!DOCTYPE html>
 <div id="guardado">Guardado &#10003;</div>
 
 <div id="ajustes"><div id="panel">
- <h3>Ajustes</h3>
- <div id="est">...</div>
- <label>Qué abre en el espectador</label>
- <div class="fila">
-  <button id="m_web" onclick="modo('web')">Google</button>
-  <button id="m_img" onclick="modo('img')">Fotos</button>
-  <button id="m_txt" onclick="modo('txt')">Solo texto</button>
+ <button class="grande" id="btnAyuda" onclick="abrirAyuda()">📖 Instrucciones</button>
+ <h3>Dispositivo</h3>
+ <div class="estado" id="estP">...</div>
+
+ <h3>Efecto</h3>
+ <div class="grilla">
+  <button id="m_web" onclick="modo('web')">🔎 Google</button>
+  <button id="m_img" onclick="modo('img')">🖼️ Fotos</button>
+  <button id="m_cum" onclick="modo('cum')">🎂 Cumpleaños</button>
+  <button id="m_yt" onclick="modo('yt')">🎵 YouTube</button>
+  <button id="m_map" onclick="modo('map')">🗺️ Mapa</button>
+  <button id="m_msg" onclick="modo('msg')">💬 Mensaje</button>
+  <button id="m_calc" onclick="modo('calc')">🧮 Calculadora</button>
+  <button id="m_tele" onclick="modo('tele')">✨ Telequinesis</button>
+  <button id="m_cam" onclick="modo('cam')">📸 Foto fantasma</button>
+  <button id="m_txt" onclick="modo('txt')">✏️ Solo texto</button>
+ </div>
+ <div class="ayudita" id="ayModo"></div>
+ <div id="bloqCalc">
+  <label>Número final (el que tiene que dar la cuenta)</label>
+  <div class="fila"><input id="obj" class="num" type="text" inputmode="numeric" placeholder="Ej: 25112026"></div>
+ </div>
+ <div id="bloqTele">
+  <label>Cuánto sube o baja el volumen: <b id="psv"></b> pasos</label>
+  <input id="pasos" type="range" min="1" max="15" step="1" style="width:100%">
+  <div class="grilla">
+   <button onclick="tecla('VU',PASOS)">🔊 Subir</button>
+   <button onclick="tecla('VD',PASOS)">🔉 Bajar</button>
+   <button onclick="tecla('PP',1)">⏯️ Pausa / Play</button>
+   <button onclick="tecla('MU',1)">🔇 Silencio</button>
+   <button onclick="tecla('PV',1)">⏮️ Anterior</button>
+   <button onclick="tecla('NX',1)">⏭️ Siguiente</button>
+  </div>
+  <button class="grande" onclick="tecla('FO',1)">📸 Sacar foto</button>
  </div>
  <label>Celular del espectador</label>
  <div class="fila">
   <button id="c_and" onclick="cel(false)">Android</button>
   <button id="c_iph" onclick="cel(true)">iPhone</button>
  </div>
- <label>Cómo ir a la barra (Android) — probá cuál anda en Chrome</label>
+ <div id="bloqNav">
+ <label>Método para el buscador (Android): probá cuál anda en su celu</label>
  <div class="fila">
-  <button id="b_1" onclick="barra(1)">Ctrl+L</button>
-  <button id="b_2" onclick="barra(2)">Alt+D</button>
-  <button id="b_3" onclick="barra(3)">Tecla Buscar</button>
+  <button id="b_1" onclick="barra(1)">Método 1</button>
+  <button id="b_2" onclick="barra(2)">Método 2</button>
+  <button id="b_3" onclick="barra(3)">Método 3</button>
  </div>
  <label>Abrir el navegador solo (Android)</label>
  <div class="fila">
@@ -78,89 +128,265 @@ const char PAGINA[] PROGMEM = R"HTML(<!DOCTYPE html>
  </div>
  <label>Tiempo de carga: <b id="cv"></b> s</label>
  <input id="carga" type="range" min="1" max="8" step="0.5" style="width:100%">
+ </div>
  <div class="fila">
   <button id="a_on" onclick="aviso(true)">Avisar "Guardado"</button>
   <button id="a_off" onclick="aviso(false)">No avisar</button>
  </div>
- <button id="probar" onclick="probar()">Probar (manda "prueba")</button>
+ <div class="fila"><button onclick="probar()">Probar el efecto</button></div>
  <div id="res" style="font-size:13px;color:#555;margin:6px 0 0"></div>
- <h3 style="margin-top:18px">Lapicera</h3>
- <div id="pst" style="font-size:14px;margin:4px 0 8px">...</div>
- <div style="background:#fff;border-radius:10px;padding:10px;margin:6px 0">
-  <div style="font-size:14px">Última palabra: <b id="ulw">—</b></div>
-  <div style="font-size:13px;color:#666;margin-top:4px">Otras opciones (tocá una para mandarla):</div>
-  <div id="ulo" class="fila" style="flex-wrap:wrap;margin-top:4px"></div>
- </div>
+
+ <h3>Botón del dispositivo</h3>
+ <div class="estado" id="estArm">Botón sin cargar</div>
+ <div class="ayudita">Dejá cargado un efecto y disparalo cuando quieras apretando el <b>botón del dispositivo</b>, sin tocar tu celular. Mientras tanto podés seguir usando la app normal. Se carga con el <b>efecto elegido arriba</b>.</div>
+ <div class="fila"><input id="armIn" class="num" type="text" placeholder="Qué dispara: palabra u orden (ej: subir 5)"></div>
+ <div class="fila"><button onclick="cargarDesdeAjustes()">Cargar en el botón</button><button onclick="descargarBoton()">Vaciar</button></div>
+
+ <h3>Lapicera</h3>
+ <div class="estado" id="estL">...</div>
  <div class="fila">
   <button id="l_on" onclick="lap('on=1')">Activada</button>
   <button id="l_off" onclick="lap('on=0')">Apagada</button>
  </div>
+ <div class="estado">
+  Última palabra: <b id="ulw">—</b>
+  <div style="font-size:13px;color:#666;margin-top:4px">Otras opciones (tocá una para mandarla):</div>
+  <div id="ulo" class="fila" style="flex-wrap:wrap"></div>
+ </div>
  <label>Pausa para dar la palabra por terminada: <b id="pv"></b> s</label>
  <input id="pausa" type="range" min="1" max="6" step="0.5" style="width:100%">
  <div class="fila">
-  <input id="lpw" type="password" placeholder="Clave de la lapicera (si tiene)" style="flex:1;font-size:15px;padding:10px;border:0;border-radius:10px">
-  <button onclick="lap('pw='+encodeURIComponent(document.getElementById('lpw').value))">Guardar</button>
+  <input id="lpw" type="password" placeholder="Clave de la lapicera (si tiene)">
+  <button onclick="lap('pw='+encodeURIComponent($('lpw').value));avisoAbajo('Clave guardada',1500)">Guardar</button>
  </div>
- <button onclick="lap('olvidar=1')" style="width:100%">Olvidar lapicera (vincular otra)</button>
- <label style="display:block;margin-top:10px">WiFi con internet (hotspot de tu celu o del lugar)</label>
- <div id="inet" style="font-size:14px;margin:4px 0">...</div>
+ <button class="grande" onclick="lap('olvidar=1')">Olvidar lapicera (vincular otra)</button>
+ <label>WiFi con internet (para entender la letra): el hotspot de tu celu o el del lugar</label>
+ <div class="estado" id="inet">...</div>
  <div class="fila"><input id="wss" type="text" placeholder="Nombre del WiFi" autocapitalize="none" style="flex:1;font-size:15px;padding:10px;border:0;border-radius:10px"></div>
  <div class="fila">
-  <input id="wsp" type="password" placeholder="Clave" style="flex:1;font-size:15px;padding:10px;border:0;border-radius:10px">
+  <input id="wsp" type="password" placeholder="Clave">
   <button onclick="wifi()">Guardar</button>
  </div>
- <button id="nuevo" onclick="nuevo()">Nuevo espectador</button>
+
+ <h3>Espectador</h3>
+ <button class="grande" onclick="nuevo()">Nuevo espectador (borrar vinculado)</button>
  <button id="cerrar" onclick="cerrarAj()">Cerrar</button>
 </div></div>
 
+<div id="ayuda"><div id="ayudaIn">
+ <div id="ayudaTop"><b>Instrucciones · Mind Search</b><span onclick="cerrarAyuda()">Cerrar ✕</span></div>
+
+ <p class="intro">Mind Search hace aparecer en el celular del espectador lo que vos elegís: una búsqueda, una foto, una canción, un lugar, un mensaje o un número. Vos solo escribís en esta app, que parece una nota común.</p>
+
+ <details open><summary>1 · Primera vez: preparar todo</summary>
+  <ol>
+   <li><b>Prendé el dispositivo</b> Mind Search con su llavecita.</li>
+   <li>En <b>tu</b> celular conectate al WiFi <b>TP-Link_6758</b> (clave <b>12345678</b>) y abrí <b>192.168.4.1</b>. Sirve cualquier navegador, en Android o iPhone.<br><small>Para tenerla como app: "Agregar a pantalla de inicio".</small></li>
+   <li>Tocá <b>3 veces seguidas</b> la palabra <b>"Notas"</b> de arriba. Se abren los <b>ajustes secretos</b> y tiene que decir <span class="ok">Dispositivo conectado ✔</span>.</li>
+   <li>En el <b>celular del espectador</b>: <b>Ajustes › Bluetooth</b> › tocar <b>"Mind Search"</b> › <b>Vincular</b>. No pide código.</li>
+   <li>Volvé a los ajustes secretos: tiene que decir <span class="ok">Espectador conectado ✔</span>.</li>
+   <li>Elegí en <b>"Celular del espectador"</b> si es <b>Android</b> o <b>iPhone</b>, y elegí el <b>efecto</b>.</li>
+   <li>Tocá <b>Cerrar</b>. Ya estás en la nota: todo listo.</li>
+  </ol>
+  <p class="tip">Señal secreta: cuando todo está conectado, al lado de la palabra "Notas" aparece un puntito gris casi invisible. Si no está, algo se desconectó.</p>
+ </details>
+
+ <details><summary>2 · Cómo mandar algo</summary>
+  <ul>
+   <li>Escribí la palabra en la nota y tocá <b>Enter</b> (salto de línea) en tu celular, <b>o</b> tocá <b>OK</b> arriba a la derecha (manda la línea donde está el cursor).</li>
+   <li>Cuando ya apareció en el celu del espectador, abajo aparece <b>"Guardado ✓"</b> y tu celu vibra (Android). Así sabés que podés hacer la revelación sin mirar.</li>
+   <li>Si sale <b>"Sin conexión"</b> o <b>"No se pudo sincronizar"</b>, abrí los ajustes secretos y mirá qué está desconectado.</li>
+   <li>Escribí sin tildes ni signos: "Paris", "Leonel Messi", "Torre Eiffel".</li>
+  </ul>
+ </details>
+
+ <details><summary>3 · Los efectos, uno por uno</summary>
+
+  <h4>🔎 Google</h4>
+  <p><b>Qué pasa:</b> en el celu del espectador se busca en Google lo que pensó, solo, y en el buscador queda únicamente esa palabra, como si la hubiera buscado él.</p>
+  <p><b>Preparación:</b> Android: Chrome abierto (o activá "Abrir el navegador solo"). iPhone: Safari abierto en cualquier página.</p>
+  <p><b>Rutina:</b> el espectador piensa algo (un país, un animal, un famoso). Le pedís que te lo susurre, que lo escriba con la lapicera, o lo adivinás vos. Escribís la palabra en tu nota y él ve en su celu la búsqueda hecha.</p>
+
+  <h4>🖼️ Fotos</h4>
+  <p><b>Qué pasa:</b> igual que Google, pero se abren directamente las <b>imágenes</b> de lo que pensó. En tu nota solo se ve la palabra: nadie sabe que pediste fotos.</p>
+  <p><b>Ideal para:</b> lugares, animales, comidas, autos, personas famosas.</p>
+
+  <h4>🎂 Cumpleaños famoso</h4>
+  <p><b>Qué pasa:</b> en su celu aparecen los <b>famosos que nacieron el mismo día</b> que el espectador.</p>
+  <p><b>Rutina:</b> le preguntás (o hacés que escriba con la lapicera) su fecha de cumpleaños. En tu nota escribís el día y el mes así: <b>14 de marzo</b>. Su celu muestra "famosos nacidos el 14 de marzo".</p>
+  <p class="tip">Cierre lindo: "Mirá con quién compartís el día… ¿sabías que tu destino estaba escrito?"</p>
+
+  <h4>🎵 YouTube</h4>
+  <p><b>Qué pasa:</b> la canción que el espectador pensó aparece buscada en su YouTube, lista para sonar.</p>
+  <p><b>Preparación:</b> pedile que abra <b>YouTube</b> y que toque la <b>lupa</b> 🔍 (que quede el cursor titilando en el buscador).</p>
+  <p><b>Qué escribís:</b> el nombre de la canción, y si querés el artista: <b>de musica ligera soda stereo</b>. Aparece buscada y él toca el primer video.</p>
+
+  <h4>🗺️ Mapa</h4>
+  <p><b>Qué pasa:</b> el lugar que soñó conocer aparece en su <b>Google Maps</b>.</p>
+  <p><b>Preparación:</b> que abra <b>Google Maps</b> y toque el buscador de arriba ("Buscá aquí"), con el cursor titilando.</p>
+  <p><b>Qué escribís:</b> el lugar: <b>Torre Eiffel</b>, <b>Machu Picchu</b>, <b>Bariloche</b>. El mapa vuela hasta ahí.</p>
+
+  <h4>💬 Mensaje</h4>
+  <p><b>Qué pasa:</b> en su WhatsApp (o cualquier chat) se escribe solo un mensaje con lo que pensó, y se envía desde su propio celular.</p>
+  <p><b>Preparación:</b> que abra un chat (por ejemplo el tuyo) y toque la cajita de escribir, con el cursor titilando. Hacelo siempre <b>con su permiso</b> y a un chat que él elija o al tuyo.</p>
+  <p><b>Qué escribís:</b> el mensaje: <b>Pensaste en tu abuela Rosa</b>.</p>
+  <p class="tip">Si en algún celular el mensaje queda escrito pero no se envía, pedile al espectador que toque enviar: el efecto es igual de fuerte.</p>
+
+  <h4>🧮 Calculadora</h4>
+  <p><b>Qué pasa:</b> varias personas suman números al azar en la calculadora del espectador y el total da un número que vos predijiste (la fecha de hoy, la hora, un número que estaba escrito en un sobre…).</p>
+  <p><b>Preparación:</b> en los ajustes secretos poné el <b>"Número final"</b> que querés que salga. El espectador abre la <b>Calculadora</b> de su celu.</p>
+  <p><b>Rutina:</b></p>
+  <ol>
+   <li>Distintas personas dicen números y el espectador los va sumando (+).</li>
+   <li>Cuando terminan, que toque <b>=</b> . Mirá de reojo el total que quedó en la pantalla.</li>
+   <li>Escribí ese total en tu nota y tocá Enter. Su celu suma solo el número que falta y el resultado es tu número final.</li>
+  </ol>
+  <p class="tip">Si no ponés "Número final", lo que escribas se manda tal cual: podés escribir por ejemplo <b>+137=</b>.</p>
+
+  <h4>✨ Telequinesis</h4>
+  <p><b>Qué pasa:</b> el espectador sostiene su celu y, mientras se concentra, el <b>volumen sube o baja solo</b>, la música se <b>pausa</b> o arranca, o queda en <b>silencio</b>.</p>
+  <p><b>Preparación:</b> que ponga una canción o un video en su celu (YouTube, Spotify, lo que sea).</p>
+  <p><b>Qué escribís en la nota</b> (una orden por línea, y Enter):</p>
+  <ul>
+   <li><b>subir</b> → sube el volumen de a poco (podés poner cuánto: <b>subir 5</b>)</li>
+   <li><b>bajar</b> → lo baja de a poco (<b>bajar 10</b>)</li>
+   <li><b>pausa</b> → pausa o vuelve a reproducir</li>
+   <li><b>silencio</b> → lo silencia (y otra vez lo vuelve a activar)</li>
+   <li><b>siguiente</b> / <b>anterior</b> → cambia de canción</li>
+  </ul>
+  <p class="tip">En la nota parece una lista común. Podés probar todo con los botones de los ajustes secretos.</p>
+
+  <h4>📸 Foto fantasma</h4>
+  <p><b>Qué pasa:</b> el espectador abre su cámara y la <b>foto se saca sola</b>, sin que nadie toque el celular.</p>
+  <p><b>Preparación:</b> que abra la <b>Cámara</b> (normal o selfie) y la sostenga.</p>
+  <p><b>Qué hacés:</b> cuando quieras, tocá <b>Enter</b> u <b>OK</b> en tu nota (o escribí <b>foto</b>). Se saca una foto. Para sacar varias seguidas escribí <b>foto 3</b>.</p>
+  <p class="tip">Contá "1… 2… 3…" en voz alta y mandá en el 3. O hacé que la foto se saque justo cuando el espectador "piensa" en sacarla.</p>
+
+  <h4>✏️ Solo texto</h4>
+  <p><b>Qué pasa:</b> la palabra aparece escrita donde esté el cursor del espectador (en sus Notas, en un buscador, donde sea), sin buscar ni enviar nada.</p>
+ </details>
+
+ <details><summary>4 · Botón del dispositivo (disparar sin el celu)</summary>
+  <p>Podés dejar un efecto <b>cargado</b> en el dispositivo y dispararlo apretando su <b>botón</b>, en el momento exacto que quieras, con tu celular guardado. Mientras tanto podés seguir usando la app para otros efectos: lo cargado no se borra.</p>
+  <p><b>Cómo cargarlo (dos formas):</b></p>
+  <ol>
+   <li><b>Desde los ajustes secretos:</b> elegí el efecto (por ejemplo Telequinesis), escribí en "Qué dispara" la orden o palabra (<b>subir 5</b>, <b>pausa</b>, <b>Paris</b>…) y tocá <b>"Cargar en el botón"</b>.</li>
+   <li><b>Desde la nota, a escondidas:</b> escribí la línea empezando con un asterisco, por ejemplo <b>*subir 5</b> o <b>*foto</b>, y Enter. No se manda: queda cargada en el botón (con el efecto que esté elegido). Vibra cortito para avisarte.</li>
+  </ol>
+  <p><b>Para dispararlo:</b> apretá el botón del dispositivo. Cada vez que lo apretás se repite (ideal para Telequinesis: un toque sube, otro toque sube más).</p>
+  <p><b>Ejemplos:</b></p>
+  <ul>
+   <li>Telequinesis + <b>*subir 5</b>: el espectador se concentra y vos, con la mano en el bolsillo, apretás el botón.</li>
+   <li>Foto fantasma + <b>*foto</b>: "a la cuenta de 3…" y en el 3 apretás.</li>
+   <li>Google o Fotos + <b>*Paris</b>: dejás la predicción cargada antes del show y la revelás con un toque.</li>
+  </ul>
+  <p>Para borrarlo: "Vaciar" en los ajustes secretos. En los ajustes ves qué quedó cargado.</p>
+ </details>
+
+ <details><summary>5 · Lapicera</summary>
+  <ul>
+   <li>Funciona solo con las lapiceras <b>Ultra Pen</b> y <b>Ultra Sharpie Neo</b> de Magicstuff.</li>
+   <li>En los ajustes secretos poné la lapicera en <b>Activada</b> y prendela: se conecta sola al dispositivo. Tiene que decir <span class="ok">Lista ✔</span>.</li>
+   <li>Para entender la letra, el dispositivo necesita internet: en <b>"WiFi con internet"</b> cargá el hotspot de tu celular (o el WiFi del lugar). Se conecta solo cuando hace falta.</li>
+   <li>El espectador escribe en el papel. Cuando deja de escribir unos segundos, la palabra se reconoce y se manda sola con el efecto elegido. Vos no tocás nada.</li>
+   <li>Funciona con: Google, Fotos, Cumpleaños, YouTube, Mapa, Mensaje y Solo texto.</li>
+   <li>Si entendió mal, en "Otras opciones" tocá la palabra correcta y se manda esa.</li>
+   <li>Para usar otra lapicera: "Olvidar lapicera".</li>
+  </ul>
+ </details>
+
+ <details><summary>6 · Entre un espectador y otro</summary>
+  <ul>
+   <li>Al terminar con un espectador, en los ajustes secretos tocá <b>"Nuevo espectador"</b>. Su celular queda desconectado y el dispositivo queda libre para vincular otro.</li>
+   <li>El nuevo espectador hace lo mismo: <b>Ajustes › Bluetooth › Mind Search › Vincular</b>.</li>
+  </ul>
+ </details>
+
+ <details><summary>7 · Si algo no anda</summary>
+  <ul>
+   <li><b>"Dispositivo no conectado":</b> fijate que esté prendido y que tu celu siga conectado al WiFi <b>TP-Link_6758</b>. Si el celu se pasa solo a otra red, desactivá "cambiar a datos móviles" o "WiFi inteligente".</li>
+   <li><b>"Espectador NO conectado":</b> en su celu, Ajustes › Bluetooth, que "Mind Search" diga <b>Conectado</b>. Si lo había vinculado antes y no conecta: tocá la (i) o el engranaje › <b>Olvidar</b> y vinculalo de nuevo.</li>
+   <li><b>Android: no aparece la búsqueda</b> en Google/Fotos/Cumpleaños: en "Método para el buscador" probá <b>Método 1, 2 o 3</b> hasta que ande con su celu (se prueba con el botón "Probar").</li>
+   <li><b>iPhone:</b> tiene que estar Safari abierto en una página, y la pantalla desbloqueada.</li>
+   <li><b>YouTube / Mapa / Mensaje / Solo texto:</b> el cursor tiene que estar titilando en el lugar donde va a aparecer.</li>
+   <li><b>Tarda en cargar la foto:</b> subí el "Tiempo de carga" para que "Guardado ✓" aparezca cuando ya se ve.</li>
+   <li><b>Cargar el dispositivo:</b> enchufalo por el lado del ⚡.</li>
+  </ul>
+ </details>
+ <button id="ayudaOk" onclick="cerrarAyuda()">Entendido</button>
+</div></div>
+
 <script>
-let M='web',IP=false,CARGA=2.5,AV=true,NAV=true,BAR=1,ultimaCant=0,esperandoId=0;
-const nota=document.getElementById('nota');
+// ===================== ajustes guardados =====================
+let M='web',IP=false,CARGA=2.5,AV=true,NAV=true,BAR=1,PAUSA=2.5,PW='',OBJ='',PASOS=8;
+const MODOS=['web','img','cum','yt','map','msg','calc','tele','cam','txt'];
+const $=id=>document.getElementById(id);
+const nota=$('nota');
 try{
- M=localStorage.getItem('m')||'web';if(['web','img','txt'].indexOf(M)<0)M='web';IP=localStorage.getItem('i')==='1';
- CARGA=parseFloat(localStorage.getItem('c')||'2.5');AV=localStorage.getItem('a')!=='0';NAV=localStorage.getItem('n')!=='0';BAR=parseInt(localStorage.getItem('b')||'1');
+ M=localStorage.getItem('m')||'web';if(MODOS.indexOf(M)<0)M='web';
+ OBJ=localStorage.getItem('obj')||'';PASOS=parseInt(localStorage.getItem('pasos')||'8');
+ IP=localStorage.getItem('i')==='1';CARGA=parseFloat(localStorage.getItem('c')||'2.5');
+ AV=localStorage.getItem('a')!=='0';NAV=localStorage.getItem('n')!=='0';BAR=parseInt(localStorage.getItem('b')||'1');
+ PAUSA=parseFloat(localStorage.getItem('pau')||'2.5');PW=localStorage.getItem('ppw')||'';
  nota.value=localStorage.getItem('nota')||'';
 }catch(e){}
-ultimaCant=(nota.value.match(/\n/g)||[]).length;
-
-function guardar(){try{localStorage.setItem('m',M);localStorage.setItem('i',IP?'1':'0');localStorage.setItem('c',CARGA);localStorage.setItem('a',AV?'1':'0');localStorage.setItem('n',NAV?'1':'0');localStorage.setItem('b',BAR);localStorage.setItem('nota',nota.value)}catch(e){}}
+let ultimaCant=(nota.value.match(/\n/g)||[]).length;
+function guardar(){try{localStorage.setItem('m',M);localStorage.setItem('i',IP?'1':'0');localStorage.setItem('c',CARGA);
+ localStorage.setItem('a',AV?'1':'0');localStorage.setItem('n',NAV?'1':'0');localStorage.setItem('b',BAR);
+ localStorage.setItem('pau',PAUSA);localStorage.setItem('obj',OBJ);localStorage.setItem('pasos',PASOS);localStorage.setItem('ppw',PW);localStorage.setItem('nota',nota.value)}catch(e){}}
 function pintar(){
- ['web','img','txt'].forEach(x=>document.getElementById('m_'+x).className=(M==x?'on':''));
- document.getElementById('c_and').className=IP?'':'on';
- document.getElementById('c_iph').className=IP?'on':'';
- document.getElementById('a_on').className=AV?'on':'';
- document.getElementById('a_off').className=AV?'':'on';
- [1,2,3].forEach(x=>document.getElementById('b_'+x).className=(BAR==x?'on':''));
- document.getElementById('n_on').className=NAV?'on':'';
- document.getElementById('n_off').className=NAV?'':'on';
- document.getElementById('carga').value=CARGA;document.getElementById('cv').textContent=CARGA;
+ MODOS.forEach(x=>$('m_'+x).className=(M==x?'on':''));
+ $('ayModo').innerHTML=AYM[M];
+ $('bloqCalc').style.display=M==='calc'?'':'none';
+ $('bloqTele').style.display=(M==='tele'||M==='cam')?'':'none';
+ $('bloqNav').style.display=(M==='web'||M==='img'||M==='cum')?'':'none';
+ $('pasos').value=PASOS;$('psv').textContent=PASOS;$('obj').value=OBJ;
+ $('c_and').className=IP?'':'on';$('c_iph').className=IP?'on':'';
+ $('a_on').className=AV?'on':'';$('a_off').className=AV?'':'on';
+ [1,2,3].forEach(x=>$('b_'+x).className=(BAR==x?'on':''));
+ $('n_on').className=NAV?'on':'';$('n_off').className=NAV?'':'on';
+ $('carga').value=CARGA;$('cv').textContent=CARGA;
+ $('pausa').value=PAUSA;$('pv').textContent=PAUSA;
 }
-function aESP(){fetch('/ajustes?m='+M+'&i='+(IP?1:0)+'&n='+(NAV?1:0)+'&b='+BAR+'&w='+Math.round(CARGA*1000)).catch(()=>{})}
 function modo(x){M=x;guardar();pintar();aESP()}
 function cel(x){IP=x;guardar();pintar();aESP()}
 function aviso(x){AV=x;guardar();pintar()}
 function nav(x){NAV=x;guardar();pintar();aESP()}
 function barra(x){BAR=x;guardar();pintar();aESP()}
-function lap(q){fetch('/lapicera?'+q).then(()=>setTimeout(estado,600)).catch(()=>{})}
-function wifi(){const s=document.getElementById('wss').value,p=document.getElementById('wsp').value;
- fetch('/wifi?s='+encodeURIComponent(s)+'&p='+encodeURIComponent(p)).then(()=>{document.getElementById('inet').textContent='Conectando a '+s+'...';setTimeout(estado,5000)}).catch(()=>{})}
-document.getElementById('pausa').oninput=e=>{document.getElementById('pv').textContent=e.target.value};
-document.getElementById('pausa').onchange=e=>lap('pau='+Math.round(parseFloat(e.target.value)*1000));
-document.getElementById('carga').oninput=e=>{CARGA=parseFloat(e.target.value);guardar();pintar()};
-document.getElementById('carga').onchange=()=>aESP();
+$('carga').oninput=e=>{CARGA=parseFloat(e.target.value);guardar();pintar()};
+$('carga').onchange=()=>aESP();
+$('pasos').oninput=e=>{PASOS=parseInt(e.target.value);guardar();pintar()};
+$('obj').oninput=e=>{OBJ=e.target.value.replace(/[^0-9]/g,'');guardar()};
+const AYM={
+ web:'<b>Google:</b> escribí la palabra y en su celu se busca en Google. Su navegador tiene que estar abierto.',
+ img:'<b>Fotos:</b> se abren las imágenes de la palabra. En tu nota solo se ve la palabra.',
+ cum:'<b>Cumpleaños:</b> escribí la fecha así: <b>14 de marzo</b>. Aparecen los famosos nacidos ese día.',
+ yt:'<b>YouTube:</b> que abra YouTube y toque la lupa. Escribí la canción (y el artista).',
+ map:'<b>Mapa:</b> que abra Google Maps y toque el buscador. Escribí el lugar.',
+ msg:'<b>Mensaje:</b> que abra un chat y toque la cajita de escribir. Escribí el mensaje: se escribe y se envía solo.',
+ calc:'<b>Calculadora:</b> cuando terminen de sumar y toquen =, escribí el total que ves en su pantalla. Su celu completa la cuenta hasta tu número final.',
+ tele:'<b>Telequinesis:</b> tip: cargá <b>*subir 5</b> y disparalo con el botón del dispositivo. Escribí en la nota <b>subir</b>, <b>bajar</b>, <b>pausa</b>, <b>silencio</b>, <b>siguiente</b> o <b>anterior</b> (y Enter). Ej: <b>subir 5</b>.',
+ cam:'<b>Foto fantasma:</b> que abra la cámara. Tocá Enter u OK en tu nota y la foto se saca sola. <b>foto 3</b> saca tres.',
+ txt:'<b>Solo texto:</b> la palabra aparece donde esté su cursor, sin buscar ni enviar.'
+};
+$('pausa').oninput=e=>{PAUSA=parseFloat(e.target.value);$('pv').textContent=PAUSA};
+$('pausa').onchange=e=>lap('pau='+Math.round(parseFloat(e.target.value)*1000));
 
-// fecha como en una app de notas
-const f=new Date();document.getElementById('fecha').textContent=
+// ===================== interfaz de "Notas" =====================
+const f=new Date();$('fecha').textContent=
  f.toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'})+', '+f.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
-
-// 3 toques en "Notas" = ajustes secretos
 let toques=0,tt=0;
-document.getElementById('titulo').addEventListener('click',()=>{
+$('titulo').addEventListener('click',()=>{
  toques++;clearTimeout(tt);tt=setTimeout(()=>toques=0,600);
- if(toques>=3){toques=0;document.getElementById('ajustes').style.display='flex';pintar();estado()}
+ if(toques>=3){toques=0;$('ajustes').style.display='flex';pintar();pintarEstados()}
 });
-function cerrarAj(){document.getElementById('ajustes').style.display='none'}
-// "OK" de arriba = mandar la línea donde está el cursor (o la última escrita)
+function cerrarAj(){$('ajustes').style.display='none'}
+function abrirAyuda(){$('ayuda').style.display='block';$('ayuda').scrollTop=0}
+function cerrarAyuda(){$('ayuda').style.display='none';try{localStorage.setItem('vistoAyuda','1')}catch(e){}}
+function limpiar(s){
+ return s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ñ/gi,'n')
+  .replace(/[^a-zA-Z0-9 .,'-]/g,'').replace(/\s+/g,' ').trim();
+}
 function lineaActual(){
  const v=nota.value,c=(document.activeElement===nota)?nota.selectionStart:v.length;
  let ini=v.lastIndexOf('\n',c-1)+1,fin=v.indexOf('\n',c);if(fin<0)fin=v.length;
@@ -168,94 +394,166 @@ function lineaActual(){
  if(!limpiar(l)){const ls=v.split('\n').filter(x=>limpiar(x));l=ls.length?ls[ls.length-1]:''}
  return l;
 }
-document.getElementById('listo').addEventListener('pointerdown',e=>{
- e.preventDefault();               // que no se cierre el teclado antes de leer el cursor
- const w=limpiar(lineaActual());
- if(w)enviar(w);
- nota.blur();
-});
-
-// pantalla completa al primer toque (Android)
-document.addEventListener('touchend',function(){
- const d=document.documentElement;
- if(!document.fullscreenElement&&d.requestFullscreen){d.requestFullscreen().catch(()=>{})}
-},{once:true});
-
-function limpiar(s){
- return s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ñ/gi,'n')
-  .replace(/[^a-zA-Z0-9 .,'-]/g,'').replace(/\s+/g,' ').trim();
-}
-
-// ENTER en la nota = mandar la línea que se acaba de escribir
+$('listo').addEventListener('pointerdown',e=>{e.preventDefault();const l=lineaActual();if(limpiar(l)||M==='cam'||M==='calc')enviar(l);nota.blur()});
 nota.addEventListener('input',()=>{
  guardar();
  const cant=(nota.value.match(/\n/g)||[]).length;
  if(cant>ultimaCant){
   const antes=nota.value.substring(0,nota.selectionStart).split('\n');
-  const linea=antes.length>=2?antes[antes.length-2]:'';
-  const w=limpiar(linea);
-  if(w)enviar(w);
+  const l=antes.length>=2?antes[antes.length-2]:'';
+  if(limpiar(l)||M==='cam'||M==='calc')enviar(l);
  }
  ultimaCant=cant;
 });
+function avisoAbajo(txt,ms){const g=$('guardado');g.textContent=txt;g.classList.add('ver');setTimeout(()=>g.classList.remove('ver'),ms||2500)}
+function vibrar(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
 
-function avisoAbajo(txt,ms){
- const g=document.getElementById('guardado');g.textContent=txt;g.classList.add('ver');
- setTimeout(()=>g.classList.remove('ver'),ms||2500);
+// ===================== DISPOSITIVO (por WiFi) =====================
+const enc=new TextEncoder(),dec=new TextDecoder();
+let cmdCh=true,est={c:0,f:0,id:0,n:0,e:'',a:0},placaOk=false,fallos=0,pauIni=false;
+let esperando=null;
+async function mandarComando(txt){
+ const r=await fetch('/cmd?c='+encodeURIComponent(txt),{cache:'no-store'});
+ if(!r.ok)throw new Error('sin respuesta');
+}
+function conectarPlaca(){sondear()}
+let sondeando=false;
+async function sondear(){
+ if(sondeando)return;sondeando=true;
+ try{
+  const r=await fetch('/estado',{cache:'no-store'});const t=await r.text();
+  placaOk=true;fallos=0;alEstado(t);
+ }catch(e){fallos++;if(fallos>2){placaOk=false;pintarEstados()}}
+ sondeando=false;
+}
+setInterval(sondear,350);
+function lap(q){fetch('/lapicera?'+q).then(()=>setTimeout(sondear,600)).catch(()=>{})}
+function wifi(){const ss=$('wss').value,pw=$('wsp').value;
+ fetch('/wifi?s='+encodeURIComponent(ss)+'&p='+encodeURIComponent(pw)).then(()=>{$('inet').textContent='Conectando a '+ss+'...'}).catch(()=>{})}
+// los ajustes que usa la lapicera quedan guardados en el dispositivo
+function aESP(){
+ const m={yt:'ent',map:'ent',msg:'ent'}[M]||M;
+ if(['tele','cam','calc'].indexOf(m)>=0)return;
+ fetch('/ajustes?m='+m+'&i='+(IP?1:0)+'&n='+(NAV?1:0)+'&b='+BAR+'&w='+Math.round(CARGA*1000)).catch(()=>{});
 }
 const MOTIVO={bt:'Espectador NO conectado por Bluetooth',ocupado:'Todavía estaba escribiendo la anterior',vacio:'Palabra vacía'};
-function enviar(w){
- document.getElementById('guardado').classList.remove('ver');
- document.getElementById('res').textContent='Enviando "'+w+'"...';
- fetch('/enviar?t='+encodeURIComponent(w)+'&m='+M+'&i='+(IP?1:0)+'&n='+(NAV?1:0)+'&b='+BAR+'&w='+Math.round(CARGA*1000))
-  .then(r=>r.json()).then(j=>{
-   if(j.ok){esperandoId=j.id;seguir();document.getElementById('res').textContent='Escribiendo "'+w+'" en el espectador...'}
-   else{document.getElementById('res').textContent='No se mandó: '+(MOTIVO[j.r]||'error');
-        avisoAbajo('No se pudo sincronizar',3000);if(navigator.vibrate)navigator.vibrate([60,80,60])}
-  }).catch(()=>{document.getElementById('res').textContent='No llego a la ESP32 (¿WiFi TP-Link_6758 conectado?)';
-        avisoAbajo('Sin conexión',3000)});
+// Telequinesis: "subir 5", "bajar", "pausa", "silencio", "siguiente", "anterior", "foto 2"
+function ordenTele(l){
+ const t=limpiar(l).toLowerCase(),n=parseInt((t.match(/\d+/)||[])[0]||'0');
+ if(/^(sil|mut)/.test(t))return['MU',1];
+ if(/^(sig|prox|adel)/.test(t))return['NX',1];
+ if(/^(ant|atr|vol)/.test(t))return['PV',1];
+ if(/^(pau|play|para|segu|rep)/.test(t))return['PP',1];
+ if(/^(fot|clic|sac)/.test(t))return['FO',n||1];
+ if(/^(baj|men|-)/.test(t))return['VD',n||PASOS];
+ if(/^(sub|mas|\+)/.test(t))return['VU',n||PASOS];
+ return null;
 }
-function probar(){enviar('prueba')}
-
-// pregunta a la ESP32 hasta que la foto esté cargada
-function seguir(){
- fetch('/estado').then(r=>r.json()).then(j=>{
-  if(j.id!==esperandoId)return;
-  if(j.f===3){
-   esperandoId=0;
-   document.getElementById('res').textContent='Listo: ya debería estar en pantalla';
-   if(AV){avisoAbajo('Guardado \u2713',2500);if(navigator.vibrate)navigator.vibrate(60)}
-  }else if(j.f===1||j.f===2){setTimeout(seguir,300)}
- }).catch(()=>setTimeout(seguir,600));
+// Calculadora: con "Número final", lo que escribís es el total que ves en su pantalla
+function ordenCalc(l){
+ const t=l.replace(/[xX]/g,'*').replace(/[^0-9+\-*\/=]/g,'');
+ if(OBJ&&/^\d+$/.test(t)){const d=BigInt(OBJ)-BigInt(t);return(d>=0n?'+'+d:'-'+(-d))+'='}
+ return t;
 }
-
-const PEST=['Apagada','Buscando la lapicera... (prendela)','Conectando...','Preparando...','Lista ✔','Pide clave: escribila abajo'];
-function estado(){
- fetch('/estado').then(r=>r.json()).then(j=>{
-  document.getElementById('est').textContent=j.c?'Espectador conectado ✔':'Espectador NO conectado';
-  let t=j.pe?PEST[j.p]||'':'Apagada';
-  if(j.pe&&j.p===4&&j.pb>=0)t+='  ·  batería '+j.pb+'%';
-  if(j.er)t+='  ·  '+j.er;
-  document.getElementById('pst').textContent=t;
-  document.getElementById('ulw').textContent=j.lw||'—';
-  const ul=document.getElementById('ulo');const ops=(j.lo||'').split('|').filter(x=>x);
-  if(ul.dataset.v!==j.lo){ul.dataset.v=j.lo||'';ul.innerHTML='';
-   if(!ops.length)ul.innerHTML='<span style="font-size:13px;color:#999">—</span>';
-   ops.forEach(w=>{const b=document.createElement('button');b.textContent=w;b.onclick=()=>lap('mandar='+encodeURIComponent(w));ul.appendChild(b)})}
-  document.getElementById('l_on').className=j.pe?'on':'';
-  document.getElementById('l_off').className=j.pe?'':'on';
-  document.getElementById('pausa').value=(j.pau/1000);document.getElementById('pv').textContent=(j.pau/1000);
-  document.getElementById('inet').textContent=j.in?'Internet ✔ ('+j.ss+')':(!j.ss?'Sin WiFi configurado':(j.sb?'Buscando '+j.ss+'...':(j.pe?'Sin internet ahora (se conecta solo cuando escriben). ¿Está prendido '+j.ss+'?':'Se usa solo con la lapicera activada')));
-  if(j.ss&&!document.getElementById('wss').value)document.getElementById('wss').value=j.ss;
- }).catch(()=>document.getElementById('est').textContent='Sin conexión con la ESP32');
+// Arma el comando para el dispositivo según el efecto elegido (null si no hay nada que mandar)
+function construir(w){
+ if(M==='cam'){const o=ordenTele(w);return 'K|FO|'+(o&&o[0]==='FO'?o[1]:1)+'|700'}
+ if(M==='tele'){const o=ordenTele(w);return o?['K',o[0],o[1],350].join('|'):null}
+ let modoPlaca=M;
+ if(M==='calc'){w=ordenCalc(w);if(!w)return null}
+ else{w=limpiar(w);if(!w)return null;if(M==='yt'||M==='map'||M==='msg')modoPlaca='ent'}
+ return ['E',modoPlaca,IP?1:0,NAV?1:0,BAR,Math.round(CARGA*1000),w].join('|');
+}
+function sinConexion(){
+ if(placaOk&&cmdCh)return false;
+ $('res').textContent='Dispositivo no conectado';avisoAbajo('Sin conexión',2500);vibrar([60,80,60]);return true;
+}
+async function mandarYEsperar(cmd,txt){
+ if(sinConexion())return;
+ $('res').textContent=txt||'Enviando...';
+ esperando={n:est.n,id:est.id,t:Date.now()};
+ try{await mandarComando(cmd)}
+ catch(e){esperando=null;$('res').textContent='No se pudo mandar: '+e.message;avisoAbajo('No se pudo sincronizar',3000);vibrar([60,80,60])}
+}
+function tecla(acc,veces){return mandarYEsperar(['K',acc,veces,acc==='FO'?700:350].join('|'))}
+function probar(){
+ const ej={web:'prueba',img:'gato',cum:'14 de marzo',yt:'de musica ligera',map:'Torre Eiffel',msg:'prueba',calc:'',txt:'prueba'};
+ if(M==='tele')return tecla('VU',PASOS);
+ if(M==='cam')return tecla('FO',1);
+ if(M==='calc')return enviar(OBJ?'0':'1+1=');
+ enviar(ej[M]);
+}
+// ---- Botón del dispositivo: dejar algo "cargado" y dispararlo con el botón ----
+let ARM_TXT='';try{ARM_TXT=localStorage.getItem('armTxt')||''}catch(e){}
+async function cargarBoton(w){
+ if(sinConexion())return;
+ const c=construir(w);
+ if(!c){$('res').textContent='Nada para cargar';avisoAbajo('No se pudo sincronizar',2000);return}
+ try{await mandarComando('A|'+c);
+  ARM_TXT=NOMBRE_EF[M]+(M==='cam'?'':': '+(M==='calc'?w:limpiar(w)));try{localStorage.setItem('armTxt',ARM_TXT)}catch(e){}
+  $('res').textContent='Cargado en el botón: '+ARM_TXT;avisoAbajo('Guardado ✓',1500);vibrar(40);pintarEstados()}
+ catch(e){$('res').textContent='No se pudo cargar: '+e.message}
+}
+async function descargarBoton(){
+ if(sinConexion())return;
+ try{await mandarComando('A|');ARM_TXT='';try{localStorage.setItem('armTxt','')}catch(e){}pintarEstados()}catch(e){}
+}
+function cargarDesdeAjustes(){cargarBoton($('armIn').value||(M==='cam'?'foto':''))}
+const NOMBRE_EF={web:'Google',img:'Fotos',cum:'Cumpleaños',yt:'YouTube',map:'Mapa',msg:'Mensaje',calc:'Calculadora',tele:'Telequinesis',cam:'Foto fantasma',txt:'Solo texto'};
+async function enviar(w){
+ $('guardado').classList.remove('ver');
+ if(/^\s*\*/.test(w))return cargarBoton(w.replace(/^\s*\*/,''));   // "*palabra" = cargar en el botón
+ const c=construir(w);
+ if(!c){if(M==='tele'){$('res').textContent='Orden no reconocida';avisoAbajo('No se pudo sincronizar',2000)}return}
+ mandarYEsperar(c,'Enviando...');
+}
+function alEstado(t){
+ try{est=JSON.parse(t)}catch(e){return}
+ pintarEstados();
+ if(!esperando)return;
+ if(est.n>esperando.n&&est.id===esperando.id&&est.e){       // la placa rechazó el envío
+  esperando=null;$('res').textContent='No se mandó: '+(MOTIVO[est.e]||est.e);
+  avisoAbajo('No se pudo sincronizar',3000);vibrar([60,80,60]);return;
+ }
+ if(est.id>esperando.id){
+  if(est.f===3){esperando=null;$('res').textContent='Listo: ya debería estar en pantalla';
+   if(AV){avisoAbajo('Guardado ✓',2500);vibrar(60)}}
+  else $('res').textContent='Escribiendo en el espectador...';
+ }
 }
 function nuevo(){
- if(!confirm('¿Cortar el celular actual y dejar libre para otro?'))return;
- fetch('/nuevo').then(()=>setTimeout(estado,1500)).catch(()=>{});
+ if(!placaOk){alert('Primero conectá el dispositivo');return}
+ if(!confirm('¿Cortar el celular del espectador actual y dejar libre para otro?'))return;
+ mandarComando('N').catch(()=>{});
 }
-setInterval(()=>{if(document.getElementById('ajustes').style.display==='flex')estado()},2000);
-pintar();
-</script></body></html>)HTML";
+const PEST=['Apagada','Buscando la lapicera... (prendela)','Conectando...','Preparando...','Lista ✔','Pide clave: escribila abajo'];
+function pintarEstados(){
+ const p=$('estP');
+ if(!placaOk)p.innerHTML='<span class="mal">Dispositivo no conectado</span> (conectá tu celu al WiFi del dispositivo)';
+ else p.innerHTML='<span class="ok">Dispositivo conectado ✔</span><br>'+(est.c?'<span class="ok">Espectador conectado ✔</span>':'<span class="mal">Espectador NO conectado</span>');
+ $('estArm').innerHTML=(placaOk&&est.a)?('<span class="ok">Cargado ✔</span> '+(ARM_TXT||'')):'Botón sin cargar';
+ $('punto').style.background=(placaOk&&est.c)?'#e8e8e8':'transparent';
+ const j=est;
+ let t=j.pe?PEST[j.p]||'':'Apagada';
+ if(j.pe&&j.p===4&&j.pb>=0)t+=' · batería '+j.pb+'%';
+ if(j.er)t+=' · '+j.er;
+ $('estL').innerHTML=(j.pe&&j.p===4)?'<span class="ok">'+t+'</span>':t;
+ $('l_on').className=j.pe?'on':'';$('l_off').className=j.pe?'':'on';
+ $('ulw').textContent=j.lw||'—';
+ const ul=$('ulo');const ops=(j.lo||'').split('|').filter(x=>x);
+ if(ul.dataset.v!==(j.lo||'')){ul.dataset.v=j.lo||'';ul.innerHTML='';
+  if(!ops.length)ul.innerHTML='<span style="font-size:13px;color:#999">—</span>';
+  ops.forEach(w=>{const b=document.createElement('button');b.textContent=w;b.onclick=()=>lap('mandar='+encodeURIComponent(w));ul.appendChild(b)})}
+ if(!pauIni&&j.pau){pauIni=true;PAUSA=j.pau/1000;$('pausa').value=PAUSA;$('pv').textContent=PAUSA}
+ $('inet').textContent=j.in?'Internet ✔ ('+j.ss+')':(!j.ss?'Sin WiFi configurado':(j.sb?'Buscando '+j.ss+'...':(j.pe?'Sin internet ahora (se conecta solo cuando escriben). ¿Está prendido '+j.ss+'?':'Se usa solo con la lapicera activada')));
+ if(j.ss&&!$('wss').value)$('wss').value=j.ss;
+}
+
+pintar();pintarEstados();
+try{if(!localStorage.getItem('vistoAyuda'))abrirAyuda()}catch(e){}
+setInterval(()=>{if($('ajustes').style.display==='flex')pintarEstados()},1500);
+</script></body></html>
+)HTML";
 
 const char MANIFEST[] PROGMEM = R"JSON({
  "name":"Mind Search","short_name":"Mind Search","start_url":"/","scope":"/",

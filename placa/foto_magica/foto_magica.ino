@@ -119,6 +119,8 @@ bool modoValido(const String &m);
 bool modoNavegador(const String &m);
 String soloCalc(const String &s);
 void hacerTeclasEspeciales(const String &orden);
+String estadoExtra();
+void paginaCmd();
 
 // ---------------- PÁGINA "NOTAS" ----------------
 
@@ -282,7 +284,7 @@ void paginaEstado() {
              ",\"ss\":" + jsonTexto(wifiSsid) +
              ",\"lw\":" + jsonTexto(penUltima) +
              ",\"lo\":" + jsonTexto(penOpciones) +
-             ",\"er\":" + jsonTexto(penErr) + "}";
+             ",\"er\":" + jsonTexto(penErr) + estadoExtra() + "}";
   servidor.send(200, "application/json", j);
 }
 
@@ -558,6 +560,16 @@ void appLoop() {
 }
 
 // ---------------- PROGRAMA ----------------
+// ---- App por WiFi: mismos comandos que la app por Bluetooth ----
+String estadoExtra() {
+  return ",\"n\":" + String(appN) + ",\"e\":" + jsonTexto(appErr) + ",\"a\":" + String(armado.length() ? 1 : 0);
+}
+void paginaCmd() {
+  String c = servidor.arg("c");
+  if (c.length()) { appN++; procesarComando(c); }
+  servidor.send(200, "text/plain", "ok");
+}
+
 void setup() {
   Serial.begin(115200);
   delay(300);
@@ -608,6 +620,7 @@ void setup() {
   servidor.on("/favicon.ico", paginaIcono);
   servidor.on("/enviar", paginaEnviar);
   servidor.on("/estado", paginaEstado);
+  servidor.on("/cmd", paginaCmd);           // la app por WiFi manda los mismos comandos que por Bluetooth
   servidor.on("/nuevo", paginaNuevo);
   servidor.on("/ajustes", paginaAjustes);
   servidor.on("/lapicera", paginaLapicera);
