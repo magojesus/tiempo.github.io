@@ -39,7 +39,7 @@
 
    BOTÓN: desde la app "cargás" un efecto (una palabra, subir volumen,
    sacar foto...) y lo disparás cuando quieras apretando el botón BOOT
-   de la placa o un pulsador entre GPIO 4 y GND.
+   de la placa o un pulsador NC (normal cerrado) entre GPIO 4 y GND.
 
    EFECTOS (se eligen en la app):
      Google, Fotos, Cumpleaños famoso, YouTube, Mapa, Mensaje,
@@ -461,29 +461,36 @@ void appSetup() {
 
 // Procesa lo que mandó la app
 // ---- BOTÓN DEL DISPOSITIVO: dispara lo que dejaste "cargado" desde la app ----
-// Sirve el botón BOOT de la placa (GPIO 9) o un pulsador externo entre GPIO 4 y GND.
+// Pulsador externo NC (normal cerrado) entre GPIO 4 y GND: en reposo cerrado (LOW),
+// al apretarlo se abre (HIGH). También sirve el botón BOOT de la placa (GPIO 9, normal abierto).
 #define BOTON_BOOT 9
 #define BOTON_EXT  4
 String   armado = "";              // comando guardado (E|... o K|...)
-bool     botonAntes = false;
-uint32_t botonT = 0;
+bool     bootAntes = false, extAntes = false;
+uint32_t bootT = 0, extT = 0;
 void procesarComando(const String &c);
+
+bool bootApretado() { return digitalRead(BOTON_BOOT) == LOW; }   // BOOT: normal abierto
+bool extApretado()  { return digitalRead(BOTON_EXT)  == HIGH; }  // NC: apretado = abierto
 
 void botonSetup() {
   pinMode(BOTON_BOOT, INPUT_PULLUP);
   pinMode(BOTON_EXT, INPUT_PULLUP);
   armado = prefs.getString("arm", "");
+  delay(5);
+  bootAntes = bootApretado();      // estado inicial: no dispara al prender
+  extAntes  = extApretado();
+}
+void dispararArmado() {
+  if (!armado.length()) return;
+  Serial.printf("Boton: %s\n", armado.c_str());
+  procesarComando(armado);
 }
 void botonLoop() {
-  bool ahora = digitalRead(BOTON_BOOT) == LOW || digitalRead(BOTON_EXT) == LOW;
-  if (ahora != botonAntes && millis() - botonT > 40) {
-    botonT = millis();
-    botonAntes = ahora;
-    if (ahora && armado.length()) {
-      Serial.printf("Boton: %s\n", armado.c_str());
-      procesarComando(armado);
-    }
-  }
+  bool b = bootApretado();
+  if (b != bootAntes && millis() - bootT > 40) { bootT = millis(); bootAntes = b; if (b) dispararArmado(); }
+  bool e = extApretado();
+  if (e != extAntes && millis() - extT > 40) { extT = millis(); extAntes = e; if (e) dispararArmado(); }
 }
 
 void appProcesar() {
