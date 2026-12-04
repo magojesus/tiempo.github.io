@@ -265,7 +265,7 @@ footer{text-align:center;font-size:11px;color:#6f6790;margin-top:6px;letter-spac
 
 // ===== Bluetooth (BLE) =====
 const SVC='6e7a0001-9b5c-4f1e-a8d2-6c3b1f2a9e01',CMD='6e7a0002-9b5c-4f1e-a8d2-6c3b1f2a9e01',RSP='6e7a0003-9b5c-4f1e-a8d2-6c3b1f2a9e01';
-let btDev=null,cCmd=null,cRsp=null,btQ=[],btBusy=false,rxBuf='',rxWait=null,btWant=false;
+let btErr='',btDev=null,cCmd=null,cRsp=null,btQ=[],btBusy=false,rxBuf='',rxWait=null,btWant=false;
 const NEEDS=['/status','/slots','/slot'];
 function btUI(){const ok=!!cCmd;$('bts').innerHTML='Bluetooth: <b>'+(ok?'conectado':(btWant?'conectando…':'desconectado'))+'</b>';const b=$('btb');b.textContent=ok?'Desconectar':'Conectar';b.className='btbtn'+(ok?' on':'');}
 async function btConnect(){
@@ -280,7 +280,8 @@ async function btOpen(){
   btWant=true;btUI();
   const g=await btDev.gatt.connect();const s=await g.getPrimaryService(SVC);
   cCmd=await s.getCharacteristic(CMD);cRsp=await s.getCharacteristic(RSP);
-  await cRsp.startNotifications();cRsp.addEventListener('characteristicvaluechanged',btRx);
+  cRsp.addEventListener('characteristicvaluechanged',btRx);
+  try{await cRsp.startNotifications();}catch(e){btErr='notif: '+(e&&e.message||e);}
   init=false;btUI();if(navigator.vibrate)navigator.vibrate(30);
 }
 function btLost(){cCmd=null;cRsp=null;btQ.forEach(q=>q.res(null));btQ=[];btBusy=false;if(rxWait){rxWait(null);rxWait=null;}btUI();
@@ -298,11 +299,11 @@ async function btPump(){
       for(let i=0;i<enc.length||i===0;i+=N){
         const last=i+N>=enc.length;const part=enc.slice(i,i+N);
         const buf=new Uint8Array(part.length+1);buf[0]=last?46:62;buf.set(part,1);
-        await cCmd.writeValueWithResponse(buf);
+        if(cCmd.writeValueWithResponse){try{await cCmd.writeValueWithResponse(buf);}catch(e){if(cCmd.writeValue)await cCmd.writeValue(buf);else throw e;}}else await cCmd.writeValue(buf);
         if(last)break;
       }
       q.res(q.resp?await got:'ok');
-    }catch(e){q.res(null);}
+    }catch(e){btErr=String(e&&e.message||e);q.res(null);}
   }
   btBusy=false;
 }
@@ -508,7 +509,7 @@ function poll(){
       tOn=!!x.st;tbDraw();
       const el=$('st'+m);el.textContent=t;el.className='st '+c;
     }
-  }).catch(()=>{const el=$('st0');if(el){el.textContent=cCmd?'Esperando respuesta…':'Sin conexión: tocá Conectar';el.className='st';}});
+  }).catch(()=>{const el=$('st0');if(el){el.textContent=cCmd?('Esperando respuesta…'+(btErr?' ('+btErr.slice(0,60)+')':'')):'Sin conexión: tocá Conectar';el.className='st';}});
 }
 function helpOpen(){$('help').classList.add('on');document.body.style.overflow='hidden';try{localStorage.setItem('helpSeen','1')}catch(e){}const q=$('qbtn');if(q)q.classList.remove('new');}
 function helpClose(){$('help').classList.remove('on');document.body.style.overflow='';}
