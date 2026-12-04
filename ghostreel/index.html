@@ -294,7 +294,7 @@ async function btPump(){
     try{
       const enc=new TextEncoder().encode(q.msg),N=160;
       let got=null;
-      if(q.resp)got=new Promise(r=>{rxWait=r;setTimeout(()=>{if(rxWait===r){rxWait=null;r(null);}},4000);});
+      if(q.resp)got=new Promise(r=>{rxWait=r;setTimeout(()=>{if(rxWait===r){rxWait=null;r(null);}},1500);});
       for(let i=0;i<enc.length||i===0;i+=N){
         const last=i+N>=enc.length;const part=enc.slice(i,i+N);
         const buf=new Uint8Array(part.length+1);buf[0]=last?46:62;buf.set(part,1);
@@ -312,7 +312,7 @@ function api(url,opt){
   if(!cCmd)return Promise.reject('sin bt');
   if(!resp&&!(opt&&opt.body!==undefined)){const k=btQ.findIndex(q=>!q.resp&&q.msg.split('?')[0]===path&&!q.msg.includes('\n')&&!q.msg.includes('save=1'));if(k>=0&&!msg.includes('save=1')){btQ[k].res('ok');btQ.splice(k,1);}}
   if(resp&&btQ.some(q=>q.msg===msg))return Promise.reject('dup');
-  return new Promise((res,rej)=>{btQ.push({msg,resp,res:t=>t===null?rej('bt'):res({text:async()=>t,json:async()=>JSON.parse(t)})});btPump();});
+  return new Promise((res,rej)=>{const it={msg,resp,res:t=>t===null?rej('bt'):res({text:async()=>t,json:async()=>JSON.parse(t)})};if(path==='/live'||path==='/run')btQ.unshift(it);else btQ.push(it);btPump();});
 }
 const MAXS=200,N=['Reel'];
 const oldLib=JSON.parse(localStorage.getItem('lib')||'null');
@@ -515,6 +515,6 @@ function helpClose(){$('help').classList.remove('on');document.body.style.overfl
 document.addEventListener('keydown',e=>{if(e.key==='Escape')helpClose();});
 try{if(!localStorage.getItem('helpSeen'))$('qbtn').classList.add('new');}catch(e){}
 build();
-setInterval(()=>{if(cCmd)poll();else{const el=$('st0');if(el){el.textContent='Sin conexión: tocá Conectar';el.className='st';}}},1000);
+setInterval(()=>{if(cCmd){if(!btBusy&&btQ.length===0)poll();}else{const el=$('st0');if(el){el.textContent='Sin conexión: tocá Conectar';el.className='st';}}},1000);
 btUI();
 </script></body></html>
