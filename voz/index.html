@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d0d12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Voz al oído</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Voz">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: discreta, de camarín; se usa en la penumbra de un show, con el brillo bajo.
+   IDEA: un apuntador de teatro — escribís, y la voz te sopla al oído.
+   PICTURE: el cuadro de texto grande y el botón Hablar, que es el corazón de la app.
+   COLOUR and TYPE: noche casi negra, tinta clara, un acento dorado de escenario; Outfit.
+   LAYOUT: una sola columna, pensada para el pulgar; ajustes y frases debajo. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0d0d12);--card:light-dark(#fff,#17171f);--ink:light-dark(#16161c,#ecebe6);--mute:light-dark(#6b6a72,#8f8e99);--line:light-dark(#dedad2,#2a2a36);--gold:light-dark(#a8740a,#e6b54a);--goldInk:#16120a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+h1{font-size:32px;line-height:1.05;margin:0;font-weight:700}
+.st{font-size:13px;color:var(--mute);white-space:nowrap}
+.st b{color:var(--gold);font-weight:600}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+textarea{width:100%;min-height:150px;resize:vertical;border:0;background:transparent;font-size:22px;line-height:1.35;outline:none}
+textarea::placeholder{color:var(--mute)}
+.acts{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-top:10px}
+.big{min-height:64px;border:0;border-radius:14px;background:var(--gold);color:var(--goldInk);font-size:22px;font-weight:700;transition:transform .12s}
+.big:active{transform:scale(.97)}
+.big.on{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{filter:brightness(1.18)}}
+.sec{min-width:64px;min-height:64px;border:1px solid var(--line);border-radius:14px;background:transparent;font-size:15px;font-weight:600}
+.warn{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.warn.bad{color:#e0574a}
+</style>
+<div class="top"><h1>Voz al oído</h1><span class="st" id="st">Cargando voces…</span></div>
+<div class="box">
+  <textarea id="txt" placeholder="Escribí lo que querés escuchar…" autocomplete="off" autocapitalize="sentences" enterkeyhint="send"></textarea>
+</div>
+<div class="acts">
+  <button class="big" id="hablar">Hablar</button>
+  <button class="sec" id="repetir" title="Repetir lo último">Repetir</button>
+  <button class="sec" id="parar">Parar</button>
+</div>
+<p class="warn" id="warn"></p>
+
+<style>
+h2{font-size:20px;margin:28px 0 10px;font-weight:600}
+.row{display:grid;grid-template-columns:7.5em 1fr 3.2em;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row label{font-size:15px}
+.row output{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);font-size:15px}
+input[type=range]{width:100%;accent-color:var(--gold);height:32px}
+select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font-size:16px}
+.sel{grid-template-columns:7.5em 1fr}
+.chk{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.chk:last-child{border-bottom:0}
+.chk input{width:22px;height:22px;accent-color:var(--gold);flex:none}
+.chk small{display:block;color:var(--mute);font-size:13px}
+</style>
+<h2>Voz</h2>
+<div class="box">
+  <div class="row sel"><label for="idi">Idioma</label><select id="idi"></select></div>
+  <div class="row sel"><label for="voz">Voz</label><select id="voz"></select></div>
+  <div class="row"><label for="vel">Velocidad</label><input type="range" id="vel" min="0.5" max="1.3" step="0.05" value="0.85"><output id="velO"></output></div>
+  <div class="row"><label for="ton">Tono</label><input type="range" id="ton" min="0.6" max="1.4" step="0.05" value="1"><output id="tonO"></output></div>
+  <div class="row"><label for="vol">Volumen</label><input type="range" id="vol" min="0.2" max="1" step="0.05" value="1"><output id="volO"></output></div>
+  <div class="row"><label for="pau">Pausa entre palabras</label><input type="range" id="pau" min="0" max="1200" step="100" value="0"><output id="pauO"></output></div>
+</div>
+<div class="box" style="margin-top:10px;padding-block:2px">
+  <label class="chk"><input type="checkbox" id="dig"><span>Números de a un dígito<small>"472" se escucha "cuatro, siete, dos"</small></span></label>
+  <label class="chk"><input type="checkbox" id="ent" checked><span>Hablar al tocar Enviar del teclado</span></label>
+  <label class="chk"><input type="checkbox" id="bor"><span>Borrar el texto después de hablar</span></label>
+</div>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.chip button{border:0;background:transparent;min-height:44px}
+.chip .say{padding:0 14px;font-size:16px;text-align:left}
+.chip .del{padding:0 12px;color:var(--mute);border-left:1px solid var(--line);font-size:18px}
+.add{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
+.add input{min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;font-size:16px}
+.add button{min-height:48px;padding:0 16px;border:1px solid var(--gold);border-radius:12px;background:transparent;color:var(--gold);font-weight:600}
+.empty{color:var(--mute);font-size:15px;margin:0}
+.tip{margin-top:28px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+.tip p{margin:0 0 8px}
+</style>
+<h2>Frases rápidas</h2>
+<div class="chips" id="chips"></div>
+<form class="add" id="addF"><input id="addT" placeholder="Nueva frase (ej.: Está en la mano izquierda)" autocomplete="off"><button>Agregar</button></form>
+
+<div class="tip">
+  <p>Conectá el auricular Bluetooth antes de abrir la app: la voz sale por donde esté saliendo el sonido del celu.</p>
+  <p>En iPhone, si no se escucha, revisá que el interruptor de silencio no esté activado y subí el volumen con el auricular ya puesto.</p>
+  <p>Los idiomas que aparecen son los que trae tu celular. Si falta uno, se puede descargar: en Android desde Ajustes › Accesibilidad › Salida de texto a voz; en iPhone desde Ajustes › Accesibilidad › Contenido leído › Voces.</p>
+  <p>Las frases rápidas y los ajustes quedan guardados en este celular.</p>
+</div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const S=window.speechSynthesis;
+const st=$('st'),warn=$('warn'),txt=$('txt'),voz=$('voz'),hablar=$('hablar');
+const KEY='vozAlOido.v1';
+let voices=[],last='',playing=false,queue=[],timer=null;
+const def={vel:.85,ton:1,vol:1,pau:0,dig:false,ent:true,bor:false,voz:'',frases:['Sí','No','Mano izquierda','Mano derecha','Pensó en un número','Es una carta roja','Es una carta negra']};
+let cfg=def;
+try{cfg={...def,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}};
+
+if(!S){warn.textContent='Este navegador no tiene voz. Abrí la app en Chrome (Android) o Safari (iPhone).';warn.className='warn bad';st.textContent='Sin voz'}
+
+const fmt={vel:v=>(+v).toFixed(2)+'x',ton:v=>(+v).toFixed(2),vol:v=>Math.round(v*100)+'%',pau:v=>(v/1000).toFixed(1)+'s'};
+for(const k of ['vel','ton','vol','pau']){
+  const el=$(k),o=$(k+'O');el.value=cfg[k];o.textContent=fmt[k](el.value);
+  el.addEventListener('input',()=>{cfg[k]=+el.value;o.textContent=fmt[k](el.value);save()});
+}
+for(const k of ['dig','ent','bor']){const el=$(k);el.checked=cfg[k];el.addEventListener('change',()=>{cfg[k]=el.checked;save()})}
+
+const idi=$('idi');
+const base=v=>v.lang.toLowerCase().replace('_','-').split('-')[0];
+let langName=c=>c;
+try{const dn=new Intl.DisplayNames(['es'],{type:'language'});langName=c=>{const n=dn.of(c)||c;return n.charAt(0).toUpperCase()+n.slice(1)}}catch(e){}
+const TOP=['es','en','pt','it','fr','de'];
+const SAMPLE={es:'Hola, así suena esta voz.',en:'Hello, this is how this voice sounds.',pt:'Olá, esta é a voz escolhida.',it:'Ciao, questa è la voce scelta.',fr:'Bonjour, voici cette voix.',de:'Hallo, so klingt diese Stimme.',ja:'こんにちは、この声です。',zh:'你好，这是这个声音。',ru:'Привет, так звучит этот голос.'};
+const rank=v=>{const l=v.lang.toLowerCase().replace('_','-');return l==='es-ar'?0:l==='es-mx'||l==='es-us'||l==='es-419'?1:l==='es-es'?2:l==='en-us'||l==='pt-br'?0:3};
+let allVoices=[];
+function fillVoices(){
+  voices=allVoices.filter(v=>base(v)===cfg.idioma).sort((a,b)=>rank(a)-rank(b)||a.name.localeCompare(b.name));
+  voz.innerHTML='';
+  voices.forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=v.name+' ('+v.lang+')';voz.appendChild(o)});
+  const idx=voices.findIndex(v=>v.voiceURI===cfg.voz);
+  voz.value=idx>=0?idx:0;
+  st.innerHTML='<b>'+voices.length+'</b> voces · '+esc(langName(cfg.idioma));
+}
+function loadVoices(){
+  if(!S)return;
+  allVoices=S.getVoices();
+  if(!allVoices.length){st.textContent='Cargando voces…';return}
+  const langs=[...new Set(allVoices.map(base))].sort((a,b)=>{const ia=TOP.indexOf(a),ib=TOP.indexOf(b);return(ia<0?99:ia)-(ib<0?99:ib)||langName(a).localeCompare(langName(b))});
+  if(!cfg.idioma||!langs.includes(cfg.idioma))cfg.idioma=langs.includes('es')?'es':langs[0];
+  idi.innerHTML='';
+  langs.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=langName(c);idi.appendChild(o)});
+  idi.value=cfg.idioma;
+  fillVoices();
+}
+if(S){loadVoices();S.onvoiceschanged=loadVoices;setTimeout(loadVoices,700)}
+idi.addEventListener('change',()=>{cfg.idioma=idi.value;cfg.voz='';save();fillVoices();const v=voices[0];if(v){cfg.voz=v.voiceURI;save()}say(SAMPLE[cfg.idioma]||'')});
+voz.addEventListener('change',()=>{const v=voices[voz.value];if(v){cfg.voz=v.voiceURI;save();say(SAMPLE[cfg.idioma]||'1, 2, 3')}});
+
+const NUM=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve'];
+function prep(t){
+  t=t.trim();
+  if(cfg.dig)t=t.replace(/\d+/g,m=>m.split('').map(d=>cfg.idioma==='es'?NUM[d]:d).join(', '));
+  return t;
+}
+function chunks(t){
+  if(cfg.pau>0)return t.split(/\s+/).filter(Boolean);
+  return t.match(/[^.!?;\n]+[.!?;]*|[.!?;]+/g)?.map(s=>s.trim()).filter(Boolean)||[t];
+}
+function setPlaying(on){playing=on;hablar.classList.toggle('on',on);hablar.textContent=on?'Hablando…':'Hablar'}
+function stop(){clearTimeout(timer);queue=[];if(S)S.cancel();setPlaying(false)}
+function next(){
+  if(!queue.length){setPlaying(false);return}
+  const u=new SpeechSynthesisUtterance(queue.shift());
+  const v=voices[voz.value];if(v){u.voice=v;u.lang=v.lang}else u.lang=cfg.idioma||'es-AR';
+  u.rate=cfg.vel;u.pitch=cfg.ton;u.volume=cfg.vol;
+  u.onend=()=>{timer=setTimeout(next,cfg.pau>0?cfg.pau:0)};
+  u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled'){warn.textContent='No se pudo hablar ('+e.error+'). Probá con otra voz.';warn.className='warn bad'}setPlaying(false)};
+  S.speak(u);
+}
+function say(t){
+  if(!S)return;
+  t=prep(t||'');if(!t)return;
+  stop();warn.textContent='';warn.className='warn';
+  last=t;queue=chunks(t);setPlaying(true);
+  if(S.paused)S.resume();
+  next();
+}
+hablar.addEventListener('click',()=>{say(txt.value);if(cfg.bor&&txt.value.trim())txt.value=''});
+$('repetir').addEventListener('click',()=>{if(last){const d=cfg.dig;cfg.dig=false;say(last);cfg.dig=d}});
+$('parar').addEventListener('click',stop);
+txt.addEventListener('keydown',e=>{if(cfg.ent&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();hablar.click()}});
+
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderChips(){
+  const c=$('chips');
+  c.innerHTML=cfg.frases.length?cfg.frases.map((f,i)=>'<span class="chip"><button class="say" data-i="'+i+'">'+esc(f)+'</button><button class="del" data-d="'+i+'" aria-label="Borrar frase">×</button></span>').join(''):'<p class="empty">Todavía no hay frases guardadas.</p>';
+}
+$('chips').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.i!==undefined)say(cfg.frases[b.dataset.i]);
+  else if(b.dataset.d!==undefined){cfg.frases.splice(+b.dataset.d,1);save();renderChips()}
+});
+$('addF').addEventListener('submit',e=>{e.preventDefault();const v=$('addT').value.trim();if(!v)return;cfg.frases.push(v);save();renderChips();$('addT').value=''});
+renderChips();
+
+// iPhone: la voz se "desbloquea" con el primer toque
+let unlocked=false;
+document.addEventListener('touchend',()=>{if(unlocked||!S)return;unlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;S.speak(u)}catch(e){}},{once:true});
+}
+</script>
+</body>
+</html>
