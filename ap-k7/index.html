@@ -62,24 +62,24 @@ section>h2{font-size:clamp(28px,5vw,40px)}
 <section id="cadena"><h2>La cadena completa</h2><p class="lead">Lo único que tenés que memorizar.</p>
 <div class="flow">
  <div class="row"><div class="box"><small>Letra de la palabra (3ª o anteúltima)</small><strong>F · S · V</strong></div>
- <div class="box"><small>“Pensá en un mes”</small><strong>Febrero · Septiembre</strong></div>
- <div class="box"><small>Con V no hay mes → “un planeta”</small><strong>Venus</strong></div>
+ <div class="box"><small>“Un mes o una estación”</small><strong>Febrero · Septiembre</strong></div>
+ <div class="box"><small>Con V no hay mes → estación</small><strong>Verano</strong></div>
  <div class="box"><small>Segunda letra de las tres</small><strong>E</strong></div></div>
  <div class="arrow">↓</div>
  <div class="row">
   <div class="lane"><h3>Espectador 1</h3><div class="flow" style="margin:0">
-   <div class="box"><small>E → país de Sudamérica</small><strong>Ecuador</strong></div>
+   <div class="box"><small>E → país o capital de Sudamérica</small><strong>Ecuador</strong></div>
    <div class="box"><small>Última letra → R → provincia</small><strong>Río Negro</strong></div>
    <div class="box final"><small>Escribís</small><strong>Río Negro</strong></div></div></div>
   <div class="lane"><h3>Espectador 2</h3><div class="flow" style="margin:0">
-   <div class="box"><small>E → provincia argentina</small><strong>Entre Ríos</strong></div>
+   <div class="box"><small>E → provincia o capital de provincia</small><strong>Entre Ríos</strong></div>
    <div class="box"><small>Segunda letra → N → fruta</small><strong>Naranja</strong></div>
    <div class="box final"><small>Escribís</small><strong>Naranja</strong></div></div></div>
  </div>
 </div>
 <div class="why">
  <div><div class="letters">F S V</div><p>Las 80 palabras tienen una de estas letras en la <b>tercera</b> posición y otra (o la misma) en la <b>anteúltima</b>. Por eso no importa cuál elijan.</p></div>
- <div><h3>Salidas</h3><p><b>Fruta con N:</b> si querés ir a lo 100 %, pedí “un número del uno al diez” → <b>Nueve</b>. <b>Setiembre</b> también tiene E. Decí siempre “país <b>de Sudamérica</b>”.</p></div>
+ <div><h3>Salidas</h3><p><b>Fruta con N:</b> si querés ir a lo 100 %, pedí “un número del uno al diez” → <b>Nueve</b>. <b>Setiembre</b> también tiene E. Si te da miedo la nuez, usá el <b>gambito de Sincoff</b> (pestaña Variantes). Decí siempre “país <b>de Sudamérica</b>”.</p></div>
  <div><h3>Con un solo espectador</h3><p>Dale a elegir “¿país de Sudamérica o provincia?”. Las dos ramas funcionan y su elección te dice cuál siguió.</p></div>
 </div></section>
 
@@ -112,6 +112,8 @@ input{font:16px Inter,sans-serif;padding:10px 12px;min-height:44px;border:1px so
 <section id="palabras"><h2>Las 80 palabras</h2><p class="lead">En rojo, la tercera letra y la anteúltima. En la tarjeta impresa no se marca nada.</p>
 <h3>Lado A</h3><div class="wl" id="wa"></div><h3>Lado B</h3><div class="wl" id="wb"></div></section>
 
+<section id="variantes"><h2>Variantes de los suplementos</h2><p class="lead">Ideas de otros magos sobre el original, ya adaptadas a la versión argentina.</p><div id="vars"></div></section>
+
 <style>
 .sheet{background:#fff;color:#1d1416;width:100%;max-width:640px;aspect-ratio:210/297;margin:12px 0 28px;box-shadow:0 2px 14px #0003;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);padding:7% 7.1%;container-type:inline-size}
 .tc{border:1px dashed #aaa;padding:2cqw 2.4cqw;text-align:center;font-family:"Crimson Pro",serif;overflow:hidden}
@@ -134,7 +136,7 @@ input{font:16px Inter,sans-serif;padding:10px 12px;min-height:44px;border:1px so
 {
 const A=["liso","casa","distintivo","envase","pesa","bife","musa","reverso","sofá","gasa","masivo","tofu","gaseosa","lava","tasa","sustantivo","discurso","anverso","masa","nave","festivo","descenso","visa","novedoso","rifa","cosa","suspenso","desastroso","positivo","defensa","adverso","definitivo","fase","caso","mofa","obsesivo","gustoso","festiva","invasivo","costoso"];
 const B=["misa","pavo","reserva","musculoso","elfo","base","pasivo","foso","misterioso","instintivo","posesivo","alfalfa","despensa","deseoso","inverso","vaso","defectuoso","respetuoso","viscoso","paso","desuso","ansioso","jefe","divisa","piso","envidioso","vistoso","risa","peso","yeso","diva","café","reflexivo","beso","alfa","rosa","mesa","losa","descanso","diverso"];
-const tabs=[["rutina","Rutina"],["cadena","Cadena"],["practica","Práctica"],["palabras","Palabras"],["imprimir","Imprimir"]];
+const tabs=[["rutina","Rutina"],["cadena","Cadena"],["practica","Práctica"],["palabras","Palabras"],["variantes","Variantes"],["imprimir","Imprimir"]];
 const nav=document.getElementById('nav');
 nav.innerHTML=tabs.map(([id,t])=>`<button role="tab" data-id="${id}">${t}</button>`).join('');
 const show=id=>{if(!tabs.some(t=>t[0]==id))id='rutina';document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id));nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id==id));};
@@ -145,19 +147,36 @@ const S=[
 ["Presentación",[["","Necesito dos personas para un experimento."],["","Cuando la mente asocia una palabra con otra, trabaja más y deja una huella. Si encadenamos varias asociaciones, esa huella se vuelve lo bastante fuerte como para leerla."]],"Elegí dos voluntarios que se animen a pensar rápido."],
 ["La palabra",[["","Esta tarjeta es de un test de asociación cognitiva. Cada uno elija una palabra, en silencio. No la digan."]],"Dejá que la miren bien (por la ortografía) y después pedila con la palma abierta. Guardala sin comentar."],
 ["Primera letra",[["","Deletréenla en su mente, de a uno."],["Al 1","Sentí la reacción casi al final: no en la última, en la anteúltima. Quedate con esa letra."],["Al 2","En vos fue fuerte en la tercera letra. Quedate con esa."]],"Los dos tienen F, S o V."],
-["Un mes",[["","Ahora piensen en un mes del año que empiece con su letra."]],"F → Febrero · S → Septiembre. Si alguno dice que no hay: “Bueno, entonces un planeta” → Venus."],
-["Segunda letra",[["","Deletreen el mes. Esta vez los dos reaccionaron en la segunda letra. Quédense con esa."]],"Los dos tienen la E."],
-["Dos caminos",[["","Para que no piensen lo mismo:"],["Al 1","Vos, un país de Sudamérica."],["Al 2","Vos, una provincia argentina."]],"1 → Ecuador · 2 → Entre Ríos. Decí bien claro “de Sudamérica”."],
+["Mes o estación",[["","Ahora piensen en un mes del año, o en una estación, que empiece con su letra."]],"F → Febrero · S → Septiembre · V → Verano. Las estaciones no tienen F ni S y ningún mes empieza con V: parece más libre, pero cada letra tiene una sola salida."],
+["Segunda letra",[["","Deletreen esa palabra. Esta vez los dos reaccionaron en la segunda letra. Quédense con esa."]],"Los dos tienen la E."],
+["Dos caminos",[["","Para que no piensen lo mismo:"],["Al 1","Vos, un país o una capital de Sudamérica."],["Al 2","Vos, una provincia argentina o una capital de provincia."]],"1 → Ecuador · 2 → Entre Ríos. Ninguna capital empieza con E. Decí bien claro “de Sudamérica”."],
 ["Otra letra",[["","Deletreen otra vez."],["Al 1","Ahora fue en la última letra."],["Al 2","Otra vez la segunda."]],"1 tiene la R · 2 tiene la N."],
 ["El final",[["Al 1","Pensá en una provincia argentina con esa letra."],["Al 2","Y vos, en una fruta."]],"1 → Río Negro · 2 → Naranja."],
 ["La revelación",[["","Ahora la huella es fuerte. Déjenme anotar antes de que se borre."]],"Escribí Río Negro en una tarjeta y Naranja en otra, boca abajo, y alejate. Que digan su palabra y den vuelta su tarjeta. Se la llevan de recuerdo."]];
 document.getElementById('steps').innerHTML=S.map(([t,l,n],i)=>`<div class="step"><div class="n">${i+1}</div><div><h3>${t}</h3>${l.map(([w,s])=>(w?`<div class="who">${w}</div>`:'')+`<p class="say">“${s}”</p>`).join('')}<p class="note">${n}</p></div></div>`).join('');
 
+
+const VR=[
+["Categorías dobles","Sean Giles","Sumás a la categoría real otra que, con esa letra, no tiene respuesta. Parecen muchas más opciones y la salida es la misma: mes <i>o estación</i>; país <i>o capital</i> de Sudamérica; provincia <i>o capital</i> de provincia. Ya está incorporado en la rutina. Las dos categorías tienen que tener relación entre sí."],
+["Gambito de Sincoff","Arnon Sincoff","Para el espectador de la fruta. En su tarjeta escribí <b>Nuez</b>, dudá, tachala y escribí <b>Naranja</b> abajo. Revelá a ese espectador primero. Si dice naranja, acertaste. Si dice nuez: “¡era mi primera impresión, tendría que haberle hecho caso!”."],
+["Dos tarjetas, dos revelaciones","Arnon Sincoff","Una tarjeta personal para cada espectador. Revelás de a uno, armás tensión y cada uno se lleva la suya de recuerdo."],
+["Objeto real","Greg Arce","Una bolsa de papel a la vista desde el principio, con una naranja adentro. Al final la sacás."],
+["Dibujo","Greg Arce","En vez de escribir “Naranja”, la dibujás mientras el espectador se concentra. Queda más visual."],
+["Si alguien se traba","Giani","Si no encuentra palabra para la categoría, pedile que repita la letra en su mente y adiviná la letra. Bien presentado, también impacta."],
+["Pausa con esfuerzo","Giani","Mientras deletrean: “Esperá… volvé a esa letra”. Muestra que te cuesta captarla."],
+["Palabras al azar","Derek Robbins","“Esta lista la generó una computadora: una persona nunca elige palabras realmente al azar, siempre tiene sesgos.” Le quita sospecha a la tarjeta."],
+["Nada escrito","Bill Fritz","Dales tarjetas para que anoten su palabra final y arrepentite: “Mejor no, que nadie diga que espié. Guárdenlo en la mente.” Usás esas mismas tarjetas para escribir tus predicciones."],
+["Varias tarjetas","Laurence Morland","Las 8 tarjetas de la hoja tienen las mismas 80 palabras en otro orden. Abrilas en abanico y que cada uno saque la que quiera: parecen listas distintas. Después juntalas y guardalas."],
+["Libretitas antiguas","Bobby Warren","Dos libretitas viejas con 40 palabras escritas a mano en cada una, presentadas como restos de un estudio psicológico de los años 40."],
+["Escenario con pre-show","Ray Noble","Antes del show hacé la rutina con un espectador hasta <b>Río Negro</b>: “Esa es tu palabra especial, nadie más la sabe”. En el show subí a otra persona, mostrá las 80 palabras en grande, llevala a <b>Naranja</b> y revelala en una pizarra. Después del aplauso: “Siento otra conexión, alguien más está pensando una palabra…”. Que se pare el del pre-show, que la grite con la mente, y de golpe: “¡Río Negro!”."],
+["En una mesa","Greg Arce","Cuando el espectador llega a <b>Naranja</b>: “Llevemos esto a lo físico. Deletreá tu palabra… sentí la segunda letra (A)”. Pedile que piense en algo de la mesa que empiece con esa letra (azúcar, aceite…) y señalalo vos. Elegí antes la letra de NARANJA que te convenga según lo que haya."],
+["Con un solo espectador","Stephen Yachanin","En el paso 6 dale a elegir: “¿un país o capital de Sudamérica, o una provincia?”. Las dos ramas funcionan y su elección te dice cuál siguió."]];
+document.getElementById('vars').innerHTML=VR.map(([t,a,x])=>`<div class="step"><div class="n" style="font-size:16px">✦</div><div><h3>${t}</h3><p style="margin:.2em 0">${x}</p><p class="note">Idea de ${a}</p></div></div>`).join('');
 const mark=w=>[...w].map((c,i)=>(i==2||i==w.length-2)?`<i>${c}</i>`:c).join('');
 document.getElementById('wa').innerHTML=A.map(w=>`<span>${mark(w)}</span>`).join('');
 document.getElementById('wb').innerHTML=B.map(w=>`<span>${mark(w)}</span>`).join('');
 
-const month={f:"Febrero",s:"Septiembre",v:"(no hay mes) → planeta: Venus"};
+const month={f:"Febrero",s:"Septiembre",v:"Verano (estación)"};
 const ALL=A.concat(B);
 const sim=()=>{
  const p=[ALL[Math.random()*80|0],ALL[Math.random()*80|0]];
@@ -165,7 +184,7 @@ const sim=()=>{
  document.getElementById('sim').innerHTML=p.map((w,k)=>{const [pos,pn,c2,a2,c3,a3]=r[k];const L=w[pos];
  const wm=[...w].map((c,i)=>i==pos?`<i>${c}</i>`:c).join('');
  return `<div class="box"><small>Espectador ${k+1} eligió</small><div class="word">${wm}</div><ol class="trail">
- <li><span>Letra ${pn}</span>${L.toUpperCase()}</li><li><span>Un mes</span>${month[L]}</li><li><span>Segunda letra: E → ${c2}</span>${a2}</li><li><span>${c3}</span><b class="k">${a3}</b></li></ol></div>`}).join('');};
+ <li><span>Letra ${pn}</span>${L.toUpperCase()}</li><li><span>Mes o estación</span>${month[L]}</li><li><span>Segunda letra: E → ${c2}</span>${a2}</li><li><span>${c3}</span><b class="k">${a3}</b></li></ol></div>`}).join('');};
 document.getElementById('otra').addEventListener('click',sim);sim();
 
 const res=document.getElementById('res');
