@@ -3,42 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sistema de matrículas · Demo</title>
+<title>Red Técnica de Instaladores</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F4F6F8,#0E1620);--card:light-dark(#FFFFFF,#16212D);--ink:light-dark(#0F172A,#E6EDF4);--mut:light-dark(#4B5563,#A4B1BF);--line:light-dark(#E2E6EB,#26333F);--soft:light-dark(#F8F9FB,#1B2733);--navy:#12304D;--acc:light-dark(#0B6E5B,#3FB892);--accInk:light-dark(#FFFFFF,#08261E);--ok:light-dark(#0B5D45,#7FDDB7);--okBg:light-dark(#E3F4EC,#123A2E);--warn:light-dark(#8A4B06,#F5C56B);--warnBg:light-dark(#FEF3C7,#3A2D10);--bad:light-dark(#A11D12,#FF9C93);--badBg:light-dark(#FDE4E2,#3D1A18);--info:light-dark(#1E4E8C,#9CC2F2);--infoBg:light-dark(#E0EAF7,#17304D);--gry:light-dark(#4B5563,#B5C0CC);--gryBg:light-dark(#ECEFF2,#24303C)}
+:root{color-scheme:light dark;--bg:light-dark(#F3F5F8,#0B141D);--card:light-dark(#FFFFFF,#14202C);--ink:light-dark(#0F172A,#E6EDF4);--mut:light-dark(#4B5563,#A4B1BF);--line:light-dark(#E2E6EB,#26333F);--soft:light-dark(#F7F9FB,#192633);--navy:#0D1D2B;--navy2:#16324A;--acc:light-dark(#0B6E5B,#3FB892);--accInk:light-dark(#FFFFFF,#08261E);--yel:#F5B83D;--ok:light-dark(#0B5D45,#7FDDB7);--okBg:light-dark(#E3F4EC,#123A2E);--warn:light-dark(#8A4B06,#F5C56B);--warnBg:light-dark(#FEF3C7,#3A2D10);--bad:light-dark(#A11D12,#FF9C93);--badBg:light-dark(#FDE4E2,#3D1A18);--info:light-dark(#1E4E8C,#9CC2F2);--infoBg:light-dark(#E0EAF7,#17304D);--gry:light-dark(#4B5563,#B5C0CC);--gryBg:light-dark(#ECEFF2,#24303C)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif,Inter,sans-serif;line-height:1.1;margin:0}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;line-height:1.1;margin:0}
 a{color:var(--acc)}
 button,input,select,textarea{font:inherit;color:inherit}
 input,select,textarea{font-size:16px;background:var(--card);border:1px solid light-dark(#C9D0D8,#3A4856);border-radius:8px;padding:10px 12px;width:100%;min-height:44px}
-button{cursor:pointer;min-height:44px;border-radius:8px;padding:0 16px;border:1px solid var(--line);background:var(--card);font-weight:600}
-button.p{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+button,.btn{cursor:pointer;min-height:44px;border-radius:8px;padding:0 16px;border:1px solid var(--line);background:var(--card);font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)}
+button.p,.btn.p{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.btn.y{background:var(--yel);border-color:var(--yel);color:#2A1C00}
 :focus-visible{outline:3px solid #3FB892;outline-offset:2px}
 .scroll{overflow-x:auto}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-header.top{background:var(--navy);color:#fff}
-.topin{max-width:1400px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.brand{display:flex;gap:10px;align-items:center}
-.logo{width:38px;height:38px;border-radius:9px;background:#3FB892;color:#0F2A40;display:grid;place-items:center;font:700 16px 'Space Grotesk',Inter,sans-serif}
-.roles{display:flex;flex-wrap:wrap;gap:4px;background:#0B2238;padding:4px;border-radius:10px}
-.roles button{background:transparent;border:0;color:#C9D6E3;min-height:40px}
-.roles button[aria-pressed=true]{background:#fff;color:#12304D}
+header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10}
+.topin{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-block:10px}
+.brand{display:flex;gap:10px;align-items:center;color:#fff;text-decoration:none}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--yel);color:#2A1C00;display:grid;place-items:center;font:700 15px 'Space Grotesk',Inter,sans-serif;flex:none}
+.pnav{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
+.pnav a{color:#C9D6E3;text-decoration:none;padding:10px 11px;border-radius:8px;font-weight:500}
+.pnav a[aria-current=page]{color:#fff;background:var(--navy2)}
+.pnav .btn{margin-left:6px;min-height:40px}
+@media(max-width:800px){header.top{position:static}.pnav{flex-wrap:nowrap;overflow-x:auto;width:100%}.pnav a,.pnav .btn{flex:none}}
 .demo{background:light-dark(#FFF7E0,#2E2610);color:var(--warn);font-size:13px;text-align:center;padding:6px 12px}
 </style>
-<header class="top"><div class="topin">
-<div class="brand"><div class="logo" id="logo">IN</div><div><div style="font-weight:700" id="bname">Institución</div><div style="font-size:12px;color:#B7C6D6">Capacitación · Certificación · Matrícula</div></div></div>
-<nav class="roles" aria-label="Entrar como">
-<button data-a="role" data-v="admin">Institución</button>
-<button data-a="role" data-v="portal">Instituto asociado</button>
-<button data-a="role" data-v="verif">Verificar matrícula</button>
-</nav>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="#inicio"><div class="logo" id="logo">RT</div><div><div style="font-weight:700" id="bname">Red Técnica de Instaladores</div><div style="font-size:12px;color:#B7C6D6">Matrícula · Certificación · Capacitación</div></div></a>
+<nav class="pnav" id="pnav" aria-label="Menú"></nav>
 </div></header>
 <div class="demo">Demo con datos de ejemplo. Lo que cargues queda guardado solo en este navegador.</div>
 
@@ -47,7 +47,7 @@ header.top{background:var(--navy);color:#fff}
 .side{flex:1 1 220px;max-width:100%;display:flex;flex-direction:column;gap:4px}
 .side a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 14px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500}
 .side a[aria-current=page]{background:var(--card);box-shadow:0 0 0 1px var(--line);font-weight:700;color:var(--acc)}
-.badge{background:#F5B83D;color:#3A2500;border-radius:10px;padding:0 8px;font-size:12px;font-weight:700}
+.badge{background:var(--yel);color:#3A2500;border-radius:10px;padding:0 8px;font-size:12px;font-weight:700}
 .main{flex:999 1 600px;display:flex;flex-direction:column;gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -66,15 +66,36 @@ td button{min-height:36px;padding:0 10px;font-size:13px}
 .filters button{border-radius:20px;min-height:38px;font-size:13px}
 .filters button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 label{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:14px}
 .bars div.b{height:10px;border-radius:5px;background:var(--acc)}
 .empty{padding:28px;text-align:center;color:var(--mut)}
 @media(max-width:700px){.side{flex-direction:row;overflow-x:auto;flex-basis:100%}.side a{flex:none}.shell{padding:12px}}
+/* público */
+.hero{background:var(--navy);color:#fff}
+.heroin{display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding-block:56px}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05}
+.band{padding-block:48px}
+.sec-h{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:20px}
+.sec-h h2{font-size:30px}
+.rubro{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.rubro svg{width:34px;height:34px;color:var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.step b{display:grid;place-items:center;width:34px;height:34px;border-radius:17px;background:var(--navy);color:#fff;margin-bottom:10px}
+.stat b{display:block;font:700 40px/1 'Space Grotesk',Inter,sans-serif;color:var(--yel)}
+footer{background:var(--navy);color:#C9D6E3;margin-top:40px}
+footer a{color:#fff}
 </style>
-<div class="shell">
+<div id="pub"></div>
+<div class="shell" id="app">
 <nav class="side" id="side" aria-label="Secciones"></nav>
 <main class="main" id="main"></main>
 </div>
+<footer><div class="wrap row between" style="padding-block:28px;align-items:flex-start">
+<div><div style="font-weight:700;color:#fff" id="fname">Red Técnica de Instaladores</div><div class="sm">Lunes a sábado de 10 a 18 h</div><div class="sm">Tel. y WhatsApp: (completar)</div></div>
+<div class="row sm"><a href="#info">Cómo matricularme</a><a href="#centros">Centros</a><a href="#verificar">Verificar matrícula</a><a href="#ingresar">Ingresar</a></div>
+</div></footer>
 
 <style>
 .ov{position:fixed;inset:0;background:rgba(8,16,26,.55);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto;z-index:20}
@@ -82,18 +103,22 @@ label{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:14px}
 .dlg{background:var(--card);border-radius:16px;max-width:920px;width:100%;padding:20px;position:relative}
 .x{position:absolute;top:10px;right:10px;width:44px;padding:0;border:0;background:transparent;font-size:24px}
 .cred{border-radius:22px;overflow:hidden;background:#fff;color:#0F172A;box-shadow:0 0 0 1px #E2E6EB;max-width:860px}
-.credh{background:#12304D;color:#fff;padding:20px 26px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.credh{background:#0D1D2B;color:#fff;padding:20px 26px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
 .credb{display:flex;flex-wrap:wrap;gap:24px;padding:24px 26px}
 .foto{width:120px;height:150px;border-radius:12px;background:#EEF1F4;color:#6B7280;display:grid;place-items:center;font-size:13px;flex:none}
 .lbl{font-size:11px;color:#4B5563;text-transform:uppercase;letter-spacing:.08em}
 .qr{width:170px;flex:none;text-align:center;font-size:12px;color:#4B5563}
 .qr svg{width:170px;height:170px;display:block;border:1px solid #E2E6EB;border-radius:10px}
+.qs{width:120px}.qs svg{width:120px;height:120px}
 .credf{background:#F4F6F8;padding:10px 26px;font-size:12px;color:#4B5563;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#12304D;color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;z-index:30;display:none;max-width:90vw}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0D1D2B;color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;z-index:30;display:none;max-width:90vw}
 .vres{border-radius:16px;padding:22px;text-align:center}
-.phone{max-width:420px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:14px}
+.phone{max-width:440px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:14px}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
 .kv b{text-align:right}
+.tabs{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:10px}
+.tabs button{flex:1;border:0;background:transparent;min-height:40px}
+.tabs button[aria-pressed=true]{background:var(--card);box-shadow:0 0 0 1px var(--line)}
 </style>
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="dlg"><button class="x" data-a="close" aria-label="Cerrar">×</button><div id="dlgc"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -2400,7 +2425,7 @@ var qrcode = function() {
 </script>
 <script>
 {
-const KEY='demo-matriculas-v1';
+const KEY='demo-instaladores-v2';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T=new Date();T.setHours(0,0,0,0);
@@ -2410,38 +2435,62 @@ const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const addY=(d,n)=>{const x=new Date(d);x.setFullYear(x.getFullYear()+n);return x};
 const fmt=s=>{if(!s)return '—';const d=pd(s);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()};
 const days=s=>Math.round((pd(s)-T)/864e5);
+let rs=7;const rr=()=>{rs=(rs*9301+49297)%233280;return rs/233280};
+const pick=a=>a[Math.floor(rr()*a.length)];
 const rnd=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<8;i++){s+=a[Math.floor(Math.random()*a.length)];if(i==3)s+='-'}return s};
 const dniF=v=>String(v).replace(/\D/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\./g,'');
 
-const ESP=['Electricista matriculado','Gasista de 2ª categoría','Instalador de energía solar','Técnico en refrigeración','Instalador sanitarista'];
-const CUR=['Seguridad eléctrica (40 h)','Instalaciones de gas (60 h)','Energía solar fotovoltaica (48 h)','Refrigeración y climatización (64 h)','Trabajo en altura (16 h)'];
+const RUB=[
+ {id:'aa',n:'Aire acondicionado',esp:'Instalador de aire acondicionado',i:'<path d="M3 6h18v8H3zM7 18c0 1 1 2 2 2M12 17v3M17 18c0 1-1 2-2 2M6 10h12"/>'},
+ {id:'rf',n:'Refrigeración',esp:'Técnico en refrigeración',i:'<path d="M12 2v20M4 6l16 12M20 6 4 18M9 3l3 3 3-3M9 21l3-3 3 3"/>'},
+ {id:'cam',n:'Cámaras y alarmas',esp:'Instalador de cámaras y alarmas',i:'<path d="M3 7h12l4-3v12l-4-3H3zM7 13v5h4"/>'},
+ {id:'cer',n:'Cercos eléctricos',esp:'Instalador de cercos eléctricos',i:'<path d="M4 4v16M10 4v16M16 4v16M2 8h20M2 14h20M19 3l-2 4h3l-2 4"/>'},
+ {id:'sol',n:'Energía solar',esp:'Instalador de paneles solares',i:'<path d="M3 20l3-9h12l3 9zM9 11l-1 9M15 11l1 9M4 15h16M12 2v3M5 5l2 2M19 5l-2 2"/>'},
+ {id:'ele',n:'Electricidad',esp:'Electricista instalador',i:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'},
+ {id:'gas',n:'Gas',esp:'Gasista instalador',i:'<path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-4 5-4 7-1-1-2-2-2-4-2 2-3 5-3 9 0 4 3 7 7 7z"/>'}];
+const rubN=id=>(RUB.find(r=>r.id==id)||{}).n||'';
+const espN=id=>(RUB.find(r=>r.id==id)||{}).esp||id;
+const ico=r=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${r.i}</svg>`;
 
 function seed(){
+  rs=7;
   const inst=[
-    {id:'its',nombre:'Inst. Técnico del Sur',ciudad:'Rosario',hasta:ymd(add(T,95)),mail:'secretaria@tecnicosur.edu.ar'},
-    {id:'cfr',nombre:'Centro Formar Rosario',ciudad:'Rosario',hasta:ymd(add(T,400)),mail:'info@formarrosario.org'},
-    {id:'eon',nombre:'Escuela de Oficios Norte',ciudad:'Santa Fe',hasta:ymd(add(T,220)),mail:'oficiosnorte@mail.com'},
-    {id:'idl',nombre:'Instituto del Litoral',ciudad:'Paraná',hasta:ymd(add(T,30)),mail:'admin@idlitoral.edu.ar'}];
-  const P=[['Lucía Fernández','34512876',0,'its',450],['Martín Acosta','29874330',1,'cfr',22],['Paula Giménez','37006415',3,'its',-14],['Diego Romero','31220948',2,'eon',600],['Sofía Ledesma','35770112',0,'cfr',5],['Ramiro Paz','30118455',1,'idl',28],['Valentina Sosa','39552018',4,'eon',310],['Jorge Medina','27440903',0,'its',-60],['Camila Herrera','41003577',2,'cfr',180],['Nicolás Vera','33891264',3,'idl',520],['Agustina Ríos','38120749',0,'eon',12],['Hernán Correa','28665190',1,'its',700],['Florencia Molina','36201488',4,'cfr',90],['Tomás Quiroga','40772315',2,'idl',-3]];
+   ['its','Instituto Técnico del Sur','Rosario','Santa Fe'],['cfo','Centro Formar Oficios','Lomas de Zamora','Buenos Aires'],['pfr','Academia Polo Frío','Quilmes','Buenos Aires'],['ect','Escuela Clima Total','La Plata','Buenos Aires'],
+   ['eon','Escuela de Oficios Norte','Santa Fe','Santa Fe'],['idl','Instituto del Litoral','Paraná','Entre Ríos'],['ctm','Centro Técnico Mediterráneo','Córdoba','Córdoba'],['ict','Instituto Cuyo Técnico','Mendoza','Mendoza'],
+   ['vol','Instituto Voltio','Morón','Buenos Aires'],['ser','Centro Seguridad Electrónica Oeste','Merlo','Buenos Aires']
+  ].map((a,i)=>({id:a[0],nombre:a[1],ciudad:a[2],prov:a[3],hasta:ymd(add(T,[95,400,220,30,300,180,520,260,75,610][i])),mail:'contacto@'+a[0]+'.edu.ar',tel:'(completar)'}));
+  const cursos=[
+   ['Técnico instalador de aire acondicionado','aa',96],['Aire acondicionado con tecnología inverter','aa',48],['Técnico en refrigeración comercial','rf',120],['Refrigeración industrial','rf',160],
+   ['Instalador de cámaras de seguridad','cam',40],['Instalador de sistemas de alarma','cam',36],['Instalador de cercos eléctricos','cer',24],['Instalador de paneles solares','sol',60],
+   ['Electricidad domiciliaria','ele',120],['Instalaciones de gas domiciliario','gas',140]
+  ].map((c,i)=>({id:'c'+i,n:c[0],rub:c[1],h:c[2],centros:inst.filter((_,j)=>(i+j)%3==0).map(x=>x.id)}));
+  const NOM=['Lucía','Martín','Paula','Diego','Sofía','Ramiro','Valentina','Jorge','Camila','Nicolás','Agustina','Hernán','Florencia','Tomás','Gabriel','Micaela','Bruno','Julieta','Iván','Carla','Leandro','Romina','Matías','Natalia','Facundo','Brenda','Ezequiel','Daiana','Cristian','Mariela'];
+  const APE=['Fernández','Acosta','Giménez','Romero','Ledesma','Paz','Sosa','Medina','Herrera','Vera','Ríos','Correa','Molina','Quiroga','Ortiz','Luna','Castro','Navarro','Peralta','Benítez','Godoy','Rojas','Suárez','Aguirre','Domínguez','Ibarra','Cabrera','Ruiz','Ponce','Villalba'];
+  const off=[450,22,-14,600,5,28,310,-60,180,520,12,700,90,-3,240,410,150,660,33,380,-25,270,555,120,8,345,480,200,630,95];
   let n=380;
-  const mat=P.map(p=>{const v=add(T,p[4]);const e=addY(v,-2);return{id:'MAT-'+e.getFullYear()+'-'+String(n++).padStart(5,'0'),nombre:p[0],dni:p[1],esp:ESP[p[2]],inst:p[3],emision:ymd(e),vence:ymd(v),cod:rnd(),susp:false,aviso:null}});
+  const mat=off.map((o,i)=>{const v=add(T,o),e=addY(v,-2),ins=inst[i%inst.length],rub=RUB[i%RUB.length].id;return{id:'MAT-'+e.getFullYear()+'-'+String(n++).padStart(5,'0'),nombre:NOM[i]+' '+APE[i],dni:String(27000000+Math.floor(rr()*16000000)),rub,inst:ins.id,ciudad:ins.ciudad,prov:ins.prov,mail:norm(NOM[i])+'.'+norm(APE[i]).replace(/ /g,'')+'@mail.com',tel:'(completar)',emision:ymd(e),vence:ymd(v),cod:rnd(),susp:false,aviso:null,pub:true}});
   mat[2].aviso=ymd(add(T,-40));mat[1].aviso=ymd(add(T,-8));
+  let cuv=12480;
+  const cert=[];
+  mat.forEach((m,i)=>{const c=cursos.find(c=>c.rub==m.rub);cert.push({id:'CUV-'+(cuv++),nombre:m.nombre,dni:m.dni,curso:c.n,rub:m.rub,inst:m.inst,fecha:ymd(addY(pd(m.emision),0)),cod:rnd()})});
+  for(let i=0;i<14;i++){const c=pick(cursos),a=pick(NOM)+' '+pick(APE);cert.push({id:'CUV-'+(cuv++),nombre:a,dni:String(30000000+Math.floor(rr()*15000000)),curso:c.n,rub:c.rub,inst:pick(c.centros),fecha:ymd(add(T,-Math.floor(rr()*300))),cod:rnd()})}
   const sol=[
-    {id:'T-1088',tipo:'matricula',inst:'cfr',fecha:ymd(T),estado:'revision',d:{nombre:'Carla Benítez',dni:'40118207',mail:'carla.benitez@mail.com',tel:'341 555-0182',esp:ESP[0],curso:'Electricidad domiciliaria · examen '+fmt(ymd(add(T,-16))),adj:['acta_examen.pdf','foto_4x4.jpg','dni.pdf']}},
-    {id:'T-1087',tipo:'certificacion',inst:'its',fecha:ymd(add(T,-1)),estado:'revision',d:{curso:CUR[0],cierre:ymd(add(T,-2)),docente:'Ing. Marcelo Ruiz',alumnos:[['Gabriel Ortiz','38441207'],['Micaela Luna','42110355'],['Bruno Castro','39902114'],['Julieta Navarro','41556780'],['Iván Peralta','37225009']]}},
-    {id:'T-1085',tipo:'renovacion',inst:'its',fecha:ymd(add(T,-3)),estado:'revision',d:{mat:mat[2].id,nombre:mat[2].nombre,dni:mat[2].dni,esp:mat[2].esp,curso:'Actualización 2026 aprobada',adj:['certificado_actualizacion.pdf']}},
-    {id:'T-1079',tipo:'matricula',inst:'eon',fecha:ymd(add(T,-6)),estado:'observada',obs:'Falta la foto 4×4 con fondo blanco.',d:{nombre:'Lautaro Benítez',dni:'43002981',mail:'lautaro.b@mail.com',tel:'342 555-0144',esp:ESP[2],curso:'Energía solar · examen '+fmt(ymd(add(T,-20))),adj:['acta.pdf','dni.pdf']}},
-    {id:'T-1063',tipo:'matricula',inst:'its',fecha:ymd(add(T,-12)),estado:'aprobada',res:mat[0].id,d:{nombre:mat[0].nombre,dni:mat[0].dni,esp:mat[0].esp,curso:'Electricidad domiciliaria',adj:['acta.pdf']}}];
-  const cert=[['Gonzalo Díaz','36410552',2,'eon',-30],['María Aguirre','40221873',0,'cfr',-45],['Pablo Ibarra','35009127',4,'its',-70],['Lucía Fernández','34512876',0,'its',-200]].map((c,i)=>({id:'CERT-'+add(T,c[4]).getFullYear()+'-'+String(1200+i).padStart(5,'0'),nombre:c[0],dni:c[1],curso:CUR[c[2]],inst:c[3],fecha:ymd(add(T,c[4])),cod:rnd()}));
-  return{cfg:{nombre:'Instituto Nacional de Oficios',dominio:'verificar.institucion.org.ar',anios:2,aviso:30},inst,mat,sol,cert,seqM:n,seqT:1089,seqC:1204,cur:'its'};
+   {id:'T-1088',tipo:'matricula',inst:'cfo',fecha:ymd(T),estado:'revision',d:{nombre:'Carla Benítez',dni:'40118207',mail:'carla.benitez@mail.com',tel:'11 5555-0182',rub:'aa',curso:'Técnico instalador de aire acondicionado · examen '+fmt(ymd(add(T,-16))),adj:['acta_examen.pdf','foto_4x4.jpg','dni.pdf']}},
+   {id:'T-1087',tipo:'certificacion',inst:'its',fecha:ymd(add(T,-1)),estado:'revision',d:{curso:cursos[4].n,rub:'cam',cierre:ymd(add(T,-2)),docente:'Ing. Marcelo Ruiz',alumnos:[['Gabriel Ortiz','38441207'],['Micaela Luna','42110355'],['Bruno Castro','39902114'],['Julieta Navarro','41556780'],['Iván Peralta','37225009']]}},
+   {id:'T-1085',tipo:'renovacion',inst:mat[2].inst,fecha:ymd(add(T,-3)),estado:'revision',d:{mat:mat[2].id,nombre:mat[2].nombre,dni:mat[2].dni,rub:mat[2].rub,curso:'Actualización 2026 aprobada',adj:['certificado_actualizacion.pdf']}},
+   {id:'T-1079',tipo:'matricula',inst:'eon',fecha:ymd(add(T,-6)),estado:'observada',obs:'Falta la foto 4×4 con fondo blanco.',d:{nombre:'Lautaro Benítez',dni:'43002981',mail:'lautaro.b@mail.com',tel:'342 555-0144',rub:'sol',curso:'Instalador de paneles solares · examen '+fmt(ymd(add(T,-20))),adj:['acta.pdf','dni.pdf']}}];
+  return{cfg:{nombre:'Red Técnica de Instaladores',dominio:'verificar.tuinstitucion.org.ar',anios:2,aviso:30},inst,cursos,mat,sol,cert,seqM:n,seqT:1089,seqC:cuv,cur:'its',me:mat[0].id,ses:null};
 }
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!S.mat)S=seed();
+if(!S||!S.mat||!S.cursos)S=seed();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
-const instN=id=>(S.inst.find(i=>i.id==id)||{}).nombre||'—';
+const instO=id=>S.inst.find(i=>i.id==id)||{};
+const instN=id=>instO(id).nombre||'—';
 function estado(m){if(m.susp)return['Suspendida','c-gry'];const d=days(m.vence);if(d<0)return['Vencida','c-bad'];if(d<=S.cfg.aviso)return['Vence en '+d+(d==1?' día':' días'),'c-warn'];return['Vigente','c-ok']}
+const vig=m=>!m.susp&&days(m.vence)>=0;
 const chip=e=>`<span class="chip ${e[1]}">${esc(e[0])}</span>`;
 const solE={revision:['En revisión','c-info'],aprobada:['Aprobada','c-ok'],observada:['Observada','c-warn']};
 const tipoN={matricula:'Matrícula',certificacion:'Certificación',renovacion:'Renovación'};
@@ -2454,85 +2503,172 @@ function qrSvg(text){
   return `<svg viewBox="-2 -2 ${n+4} ${n+4}" role="img" aria-label="Código QR"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${d}" fill="#0F172A"/></svg>`;
 }
 const url=code=>'https://'+S.cfg.dominio+'/v/'+code;
+const initials=()=>S.cfg.nombre.split(/\s+/).filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'IN';
 
-let pendV=null,view='panel',filt='todas',q='',sfilt='revision';
-const ADM=[['panel','Panel'],['matriculas','Matrículas'],['solicitudes','Solicitudes'],['vencimientos','Vencimientos'],['certificaciones','Certificaciones'],['institutos','Institutos asociados'],['config','Configuración']];
-const POR=[['portal-matricula','Solicitar matrícula'],['portal-cert','Solicitar certificaciones'],['portal-solicitudes','Mis solicitudes'],['portal-alumnos','Mis matriculados']];
-const role=v=>v.startsWith('portal')?'portal':v=='verificar'?'verif':'admin';
+let pendV=null,view='inicio',filt='todas',q='',sfilt='revision',pq={c:'',p:'',r:'',cert:'',prof:'',profR:'',profP:''},ltab='mat';
+const ADM=[['panel','Panel'],['matriculas','Matrículas'],['solicitudes','Solicitudes'],['vencimientos','Vencimientos'],['adm-cert','Certificaciones'],['institutos','Institutos'],['config','Configuración']];
+const POR=[['portal-matricula','Solicitar matrícula'],['portal-cert','Solicitar certificaciones'],['portal-solicitudes','Mis solicitudes'],['portal-alumnos','Mis egresados']];
+const MAT=[['mi-credencial','Mi credencial'],['mis-certificados','Mis certificados'],['mis-datos','Mis datos']];
+const PUB=[['inicio','Inicio'],['info','Cómo matricularme'],['centros','Centros'],['cursos','Cursos'],['certificaciones','Certificaciones'],['profesionales','Profesionales'],['verificar','Verificar']];
+const area=v=>ADM.some(x=>x[0]==v)?'admin':POR.some(x=>x[0]==v)?'portal':MAT.some(x=>x[0]==v)?'mat':'pub';
+const roleN={admin:'Administración',portal:'Instituto',mat:'Matriculado'};
 
 function render(){
-  document.title='Demo · '+S.cfg.nombre;
-  $('#bname').textContent=S.cfg.nombre;
-  $('#logo').textContent=S.cfg.nombre.split(/\s+/).filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'IN';
-  const r=role(view);
-  document.querySelectorAll('.roles button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==r));
+  document.title=S.cfg.nombre;
+  $('#bname').textContent=S.cfg.nombre;$('#fname').textContent=S.cfg.nombre;$('#logo').textContent=initials();
+  const a=area(view);
+  let nav=PUB.map(([k,t])=>`<a href="#${k}" ${k==view?'aria-current="page"':''}>${t}</a>`).join('');
+  nav+=S.ses?`<a class="btn y" href="#${S.ses=='admin'?'panel':S.ses=='portal'?'portal-solicitudes':'mi-credencial'}">${roleN[S.ses]}</a><button class="btn" style="margin-left:4px;min-height:40px;background:transparent;color:#fff;border-color:#3A5068" data-a="logout">Salir</button>`:`<a class="btn y" href="#ingresar">Ingresar</a>`;
+  $('#pnav').innerHTML=nav;
+  if(a=='pub'){$('#app').style.display='none';$('#pub').style.display='';$('#pub').innerHTML=(P[view]||P.inicio)();return}
+  $('#pub').style.display='none';$('#app').style.display='';
   let side='';
-  if(r=='admin')side=ADM.map(([k,t])=>`<a href="#${k}" ${k==view?'aria-current="page"':''}>${t}${k=='solicitudes'&&pend().length?`<span class="badge">${pend().length}</span>`:''}${k=='vencimientos'?`<span class="badge">${S.mat.filter(m=>!m.susp&&days(m.vence)<=S.cfg.aviso).length}</span>`:''}</a>`).join('');
-  else if(r=='portal')side=`<label style="padding:4px 4px 12px">Entraste como<select id="curinst">${S.inst.map(i=>`<option value="${i.id}" ${i.id==S.cur?'selected':''}>${esc(i.nombre)}</option>`).join('')}</select></label>`+POR.map(([k,t])=>`<a href="#${k}" ${k==view?'aria-current="page"':''}>${t}</a>`).join('');
-  $('#side').innerHTML=side;$('#side').style.display=r=='verif'?'none':'';
+  if(a=='admin')side=ADM.map(([k,t])=>`<a href="#${k}" ${k==view?'aria-current="page"':''}>${t}${k=='solicitudes'&&pend().length?`<span class="badge">${pend().length}</span>`:''}${k=='vencimientos'?`<span class="badge">${S.mat.filter(m=>!m.susp&&days(m.vence)<=S.cfg.aviso).length}</span>`:''}</a>`).join('');
+  else if(a=='portal')side=`<div class="card" style="padding:12px 14px;margin-bottom:8px"><div class="sm mut">Instituto</div><b>${esc(instN(S.cur))}</b></div>`+POR.map(([k,t])=>`<a href="#${k}" ${k==view?'aria-current="page"':''}>${t}</a>`).join('');
+  else{const m=me();side=`<div class="card" style="padding:12px 14px;margin-bottom:8px"><div class="sm mut">Matriculado</div><b>${esc(m.nombre)}</b><div class="sm">${esc(m.id)}</div></div>`+MAT.map(([k,t])=>`<a href="#${k}" ${k==view?'aria-current="page"':''}>${t}</a>`).join('')}
+  $('#side').innerHTML=side;
   $('#main').innerHTML=(V[view]||V.panel)();
 }
 
+/* ---------- sitio público ---------- */
+const P={};
+P.inicio=()=>{
+  const v=S.mat.filter(vig).length,m=S.mat[0];
+  return `<section class="hero"><div class="wrap heroin">
+<div style="flex:1 1 480px;display:flex;flex-direction:column;gap:18px">
+<h1>Instaladores matriculados y certificados en todo el país</h1>
+<p style="margin:0;font-size:18px;color:#D3DEE9;max-width:56ch">Capacitate en un centro asociado, certificá tu oficio y obtené tu matrícula con credencial y código QR que cualquier cliente puede verificar.</p>
+<div class="row"><a class="btn y" href="#profesionales">Buscar un profesional</a><a class="btn" style="background:transparent;color:#fff;border-color:#5A7390" href="#info">Cómo matricularme</a></div>
+<div class="row" style="gap:28px;margin-top:8px"><div class="stat"><b>${v}</b><span class="sm">matriculados vigentes</span></div><div class="stat"><b>${S.inst.length}</b><span class="sm">centros asociados</span></div><div class="stat"><b>${S.cert.length}</b><span class="sm">certificaciones</span></div></div>
+<div class="sm" style="color:#8FA6BD">Cifras de la demo, con datos de ejemplo.</div>
+</div>
+<div style="flex:1 1 380px;display:flex;flex-direction:column;gap:14px">
+<div class="cred" style="transform:rotate(-2deg)"><div class="credh" style="padding:14px 18px"><b>${esc(S.cfg.nombre)}</b><span style="font:600 16px 'Space Grotesk',Inter,sans-serif">${esc(m.id)}</span></div><div class="credb" style="padding:16px 18px;gap:16px;align-items:center"><div style="flex:1 1 140px"><div class="lbl">Titular</div><div style="font:600 20px 'Space Grotesk',Inter,sans-serif">${esc(m.nombre)}</div><div class="lbl" style="margin-top:8px">Especialidad</div><b class="sm">${esc(espN(m.rub))}</b><div class="lbl" style="margin-top:8px">Vence</div><b class="sm">${fmt(m.vence)}</b></div><div class="qr qs">${qrSvg(url(m.id))}</div></div></div>
+<form data-f="ver" class="card" style="color:var(--ink);display:flex;gap:10px;flex-wrap:wrap;align-items:end"><label style="flex:1 1 200px">Verificá una matrícula o certificado<input name="c" placeholder="N° de matrícula, CUV o DNI"></label><button class="p">Verificar</button></form>
+</div></div></section>
+<section class="wrap band"><div class="sec-h"><h2>Rubros</h2><a href="#cursos">Ver todos los cursos</a></div>
+<div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${RUB.map(r=>`<a class="rubro" href="#profesionales" data-a="rub" data-v="${r.id}">${ico(r)}<b>${esc(r.n)}</b><span class="sm mut">${S.mat.filter(m=>m.rub==r.id&&vig(m)).length} matriculados</span></a>`).join('')}</div></section>
+<section style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap band"><div class="sec-h"><h2>Cómo es el camino</h2><a href="#info">Más información</a></div>
+<div class="steps">${STEPS.map((s,i)=>`<div class="step"><b>${i+1}</b><div style="font-weight:700">${s[0]}</div><div class="sm mut">${s[1]}</div></div>`).join('')}</div></div></section>
+<section class="wrap band"><div class="sec-h"><h2>Cursos destacados</h2><a href="#cursos">Ver los ${S.cursos.length} cursos</a></div><div class="grid3">${S.cursos.slice(0,6).map(cursoCard).join('')}</div></section>
+<section class="wrap"><div class="card row between" style="background:var(--navy);color:#fff;border:0;padding:28px"><div><h2 style="font-size:26px">¿Sos un centro de formación?</h2><p style="margin:6px 0 0;color:#C9D6E3">Asociate para certificar a tus egresados y pedir sus matrículas desde el portal.</p></div><div class="row"><a class="btn y" href="#ingresar" data-a="lt" data-v="portal">Ingresar como instituto</a><a class="btn" style="background:transparent;color:#fff;border-color:#5A7390" href="#centros">Ver centros asociados</a></div></div></section>`};
+const STEPS=[['Elegí un curso','En cualquiera de los centros asociados del país.'],['Aprobá el examen','El centro carga tu resultado en el portal.'],['Recibí tu certificación','Con un código único de verificación (CUV).'],['Pedí la matrícula','Tu centro la solicita o la tramitás vos con tus certificaciones.'],['Credencial con QR','Vigente por '+'2 años; te avisamos antes del vencimiento.']];
+function cursoCard(c){const r=RUB.find(x=>x.id==c.rub);return `<div class="card" style="display:flex;flex-direction:column;gap:8px"><div class="row" style="gap:10px"><span style="display:inline-flex;width:40px;height:40px;border-radius:10px;background:var(--okBg);color:var(--acc);align-items:center;justify-content:center;flex:none"><span style="width:24px;height:24px;display:block">${ico(r)}</span></span><span class="sm mut">${esc(r.n)} · ${c.h} h</span></div><b style="font-size:17px">${esc(c.n)}</b><div class="sm mut">Se dicta en: ${c.centros.map(id=>esc(instN(id))).join(', ')}</div><div style="margin-top:auto"><button data-a="curso" data-v="${c.id}">Quiero inscribirme</button></div></div>`}
+
+P.info=()=>`<section class="hero"><div class="wrap" style="padding-block:44px"><h1>Cómo matricularme</h1><p style="color:#D3DEE9;font-size:18px;max-width:60ch;margin:12px 0 0">La matrícula te identifica como instalador registrado y avalado, con una credencial que tus clientes pueden verificar escaneando el QR.</p></div></section>
+<section class="wrap band" style="display:flex;flex-direction:column;gap:28px">
+<div class="steps">${STEPS.map((s,i)=>`<div class="step"><b>${i+1}</b><div style="font-weight:700">${s[0]}</div><div class="sm mut">${s[1]}</div></div>`).join('')}</div>
+<div class="grid2">
+<div class="card"><h2 style="font-size:22px;margin-bottom:10px">Requisitos</h2><ul style="margin:0;padding-left:20px;line-height:1.8"><li>DNI</li><li>Foto 4×4 con fondo blanco</li><li>Certificación del oficio emitida por un centro asociado</li><li>[Completar con los requisitos y aranceles de la institución]</li></ul></div>
+<div class="card"><h2 style="font-size:22px;margin-bottom:10px">Qué te da la matrícula</h2><ul style="margin:0;padding-left:20px;line-height:1.8"><li>Credencial con código QR verificable</li><li>Aparecer en el buscador de profesionales</li><li>Aviso antes del vencimiento y renovación en línea</li><li>[Completar con los beneficios de la institución]</li></ul></div>
+</div>
+<div class="card row between"><div><b style="font-size:18px">¿Ya tenés tus certificaciones?</b><div class="mut">Ingresá con tu email o DNI y pedí la matrícula desde tu cuenta.</div></div><a class="btn p" href="#ingresar">Ingresar</a></div></section>`;
+
+P.centros=()=>{const provs=[...new Set(S.inst.map(i=>i.prov))].sort();const qq=norm(pq.c);
+  const L=S.inst.filter(i=>(!pq.p||i.prov==pq.p)&&(!qq||norm(i.nombre+' '+i.ciudad).includes(qq)));
+  return `<section class="wrap band"><div class="sec-h"><div><h1 style="font-size:40px">Centros asociados</h1><p class="mut" style="margin:6px 0 0">Institutos donde podés capacitarte y certificar tu oficio.</p></div></div>
+<div class="row" style="margin-bottom:18px"><input id="pc" placeholder="Buscar por nombre o localidad" value="${esc(pq.c)}" style="max-width:340px" aria-label="Buscar centro"><select id="pp" style="max-width:240px" aria-label="Provincia"><option value="">Todas las provincias</option>${provs.map(p=>`<option ${p==pq.p?'selected':''}>${esc(p)}</option>`).join('')}</select><span class="mut sm">${L.length} centros</span></div>
+<div class="grid3">${L.map(i=>`<div class="card" style="display:flex;flex-direction:column;gap:6px"><b style="font-size:17px">${esc(i.nombre)}</b><div class="mut">${esc(i.ciudad)}, ${esc(i.prov)}</div><div class="sm">${S.cursos.filter(c=>c.centros.includes(i.id)).map(c=>esc(rubN(c.rub))).filter((v,k,a)=>a.indexOf(v)==k).join(' · ')}</div><div class="sm mut">${esc(i.mail)}</div></div>`).join('')||'<div class="empty">No hay centros con esa búsqueda.</div>'}</div></section>`};
+
+P.cursos=()=>{const L=S.cursos.filter(c=>!pq.r||c.rub==pq.r);
+  return `<section class="wrap band"><div class="sec-h"><div><h1 style="font-size:40px">Cursos</h1><p class="mut" style="margin:6px 0 0">Todos los cursos certifican el oficio y habilitan para pedir la matrícula.</p></div></div>
+<div class="filters" style="margin-bottom:18px"><button data-a="pr" data-v="" aria-pressed="${!pq.r}">Todos</button>${RUB.map(r=>`<button data-a="pr" data-v="${r.id}" aria-pressed="${pq.r==r.id}">${esc(r.n)}</button>`).join('')}</div>
+<div class="grid3">${L.map(cursoCard).join('')}</div></section>`};
+
+P.certificaciones=()=>{const qq=norm(pq.cert);const L=S.cert.slice().reverse().filter(c=>!qq||norm(c.nombre+' '+c.id+' '+c.dni).includes(qq)).slice(0,25);
+  return `<section class="wrap band"><div class="sec-h"><div><h1 style="font-size:40px">Certificaciones emitidas</h1><p class="mut" style="margin:6px 0 0">Cada certificación tiene un código único de verificación (CUV).</p></div></div>
+<div class="card" style="padding:0"><div class="row" style="padding:14px 16px"><input id="pcert" placeholder="Buscar por apellido, DNI o CUV" value="${esc(pq.cert)}" style="max-width:360px" aria-label="Buscar certificación"></div>
+<div class="scroll"><table><thead><tr><th>CUV</th><th>Apellido y nombre</th><th>Oficio</th><th>Centro</th><th>Fecha</th><th></th></tr></thead><tbody>${L.map(c=>`<tr><td><b>${esc(c.id.replace('CUV-',''))}</b></td><td>${esc(c.nombre)}</td><td>${esc(c.curso)}</td><td>${esc(instN(c.inst))}</td><td>${fmt(c.fecha)}</td><td><button data-a="certv" data-v="${c.id}">Ver</button></td></tr>`).join('')}</tbody></table></div>${L.length?'':'<div class="empty">Sin resultados.</div>'}</div></section>`};
+
+P.profesionales=()=>{const qq=norm(pq.prof);const provs=[...new Set(S.mat.map(m=>m.prov))].sort();
+  const L=S.mat.filter(m=>vig(m)&&m.pub&&(!pq.profR||m.rub==pq.profR)&&(!pq.profP||m.prov==pq.profP)&&(!qq||norm(m.nombre+' '+m.ciudad).includes(qq)));
+  return `<section class="wrap band"><div class="sec-h"><div><h1 style="font-size:40px">Buscá un profesional matriculado</h1><p class="mut" style="margin:6px 0 0">Solo aparecen los matriculados con la matrícula vigente.</p></div></div>
+<div class="row" style="margin-bottom:18px"><select id="prr" style="max-width:240px" aria-label="Rubro"><option value="">Todos los rubros</option>${RUB.map(r=>`<option value="${r.id}" ${r.id==pq.profR?'selected':''}>${esc(r.n)}</option>`).join('')}</select><select id="prp" style="max-width:220px" aria-label="Provincia"><option value="">Todas las provincias</option>${provs.map(p=>`<option ${p==pq.profP?'selected':''}>${esc(p)}</option>`).join('')}</select><input id="prq" placeholder="Nombre o localidad" value="${esc(pq.prof)}" style="max-width:260px" aria-label="Buscar"><span class="mut sm">${L.length} resultados</span></div>
+<div class="grid3">${L.map(m=>`<div class="card" style="display:flex;flex-direction:column;gap:6px"><div class="row between"><b style="font-size:17px">${esc(m.nombre)}</b>${chip(['Vigente','c-ok'])}</div><div>${esc(espN(m.rub))}</div><div class="mut sm">${esc(m.ciudad)}, ${esc(m.prov)} · ${esc(m.id)}</div><div><button data-a="vergo" data-v="${m.id}">Ver verificación</button></div></div>`).join('')||'<div class="empty">No encontramos profesionales con esos filtros.</div>'}</div></section>`};
+
+P.verificar=()=>`<section class="wrap band"><div class="phone"><div style="text-align:center"><h1 style="font-size:34px">Verificá una matrícula o una certificación</h1><p class="mut">Es la página que se abre al escanear el QR de la credencial.</p></div>
+<form class="card" data-f="ver" style="display:flex;flex-direction:column;gap:10px"><label>N° de matrícula, CUV o DNI<input name="c" id="vc" required placeholder="MAT-2026-00380"></label><button class="p">Verificar</button>
+<div class="sm mut">Probá con: ${[S.mat[0],S.mat[1],S.mat[2]].map(m=>`<a href="#verificar" data-a="vergo" data-v="${m.id}">${esc(m.id)}</a>`).join(' · ')} · <a href="#verificar" data-a="vergo" data-v="${S.cert[S.cert.length-1].id}">${esc(S.cert[S.cert.length-1].id)}</a></div></form><div id="vout"></div></div></section>`;
+
+P.ingresar=()=>`<section class="wrap band"><div class="phone"><div style="text-align:center"><h1 style="font-size:34px">Ingresar</h1><p class="mut">Usá los datos que te dio tu instituto o la institución.</p></div>
+<div class="tabs">${[['mat','Matriculado / egresado'],['portal','Instituto'],['admin','Administración']].map(([k,t])=>`<button data-a="lt" data-v="${k}" aria-pressed="${ltab==k}">${t}</button>`).join('')}</div>
+<form class="card" data-f="login" style="display:flex;flex-direction:column;gap:12px">
+${ltab=='portal'?`<label>Instituto<select name="inst">${S.inst.map(i=>`<option value="${i.id}" ${i.id==S.cur?'selected':''}>${esc(i.nombre)}</option>`).join('')}</select></label>`:''}
+<label>${ltab=='mat'?'Email o DNI':'Email'}<input name="u" placeholder="${ltab=='mat'?esc(S.mat[0].dni):'usuario@correo.com'}"></label>
+<label>Contraseña<input name="pw" type="password" placeholder="En la demo, cualquiera"></label>
+<button class="p">Ingresar</button><a href="#ingresar" class="sm" data-a="olvide">Olvidé mi contraseña</a></form>
+<p class="mut sm" style="text-align:center">Demo: no hace falta escribir nada. ${ltab=='mat'?'Si ponés el DNI de un matriculado de ejemplo, entrás con su cuenta.':''}</p></div></section>`;
+
+function verify(c){
+  const k=c.trim().toUpperCase().replace(/\./g,'');const kc=/^\d+$/.test(k)&&k.length<7?'CUV-'+k:k;
+  const m=S.mat.find(x=>x.id==k||x.dni==k);const ce=S.cert.find(x=>x.id==kc);
+  let h;
+  if(m){const e=estado(m),d=days(m.vence);const col={'c-ok':['var(--okBg)','var(--ok)','Matrícula vigente'],'c-warn':['var(--okBg)','var(--ok)','Matrícula vigente'],'c-bad':['var(--badBg)','var(--bad)','Matrícula vencida'],'c-gry':['var(--gryBg)','var(--gry)','Matrícula suspendida']}[e[1]];
+    h=`<div class="vres" style="background:${col[0]};color:${col[1]}"><div style="font:700 26px 'Space Grotesk',Inter,sans-serif">${col[2]}</div><div>${m.susp?'No está habilitado para ejercer.':d<0?'Venció el '+fmt(m.vence)+'.':'Vence el '+fmt(m.vence)+' · faltan '+d+' días.'}</div></div>
+<div class="card"><div style="font-weight:700;font-size:18px">${esc(m.nombre)}</div><div class="mut">DNI ***.${esc(dniF(m.dni).slice(-7))}</div>
+<div class="kv"><span class="mut">Matrícula</span><b>${esc(m.id)}</b></div><div class="kv"><span class="mut">Especialidad</span><b>${esc(espN(m.rub))}</b></div><div class="kv"><span class="mut">Emitida</span><b>${fmt(m.emision)}</b></div><div class="kv"><span class="mut">Formación</span><b>${esc(instN(m.inst))}</b></div><div class="kv"><span class="mut">Código de seguridad</span><b>${esc(m.cod)}</b></div></div>`}
+  else if(ce)h=`<div class="vres" style="background:var(--okBg);color:var(--ok)"><div style="font:700 26px 'Space Grotesk',Inter,sans-serif">Certificación válida</div><div>Emitida el ${fmt(ce.fecha)}</div></div><div class="card"><div style="font-weight:700;font-size:18px">${esc(ce.nombre)}</div><div class="kv"><span class="mut">Curso</span><b>${esc(ce.curso)}</b></div><div class="kv"><span class="mut">Centro</span><b>${esc(instN(ce.inst))}</b></div><div class="kv"><span class="mut">CUV</span><b>${esc(ce.id.replace('CUV-',''))}</b></div></div>`;
+  else h=`<div class="vres" style="background:var(--badBg);color:var(--bad)"><div style="font:700 24px 'Space Grotesk',Inter,sans-serif">No encontramos ese registro</div><div>Si alguien te mostró una credencial con ese número, puede ser falsa.</div></div>`;
+  const o=$('#vout');
+  if(o)o.innerHTML=h+`<p class="mut sm" style="text-align:center">Consultado el ${fmt(ymd(T))} a las ${new Date().toTimeString().slice(0,5)}.</p>`;
+}
+
+/* ---------- administración ---------- */
 const V={};
 V.panel=()=>{
-  const act=S.mat.filter(m=>!m.susp&&days(m.vence)>=0).length,pv=S.mat.filter(m=>!m.susp&&days(m.vence)>=0&&days(m.vence)<=S.cfg.aviso),ven=S.mat.filter(m=>!m.susp&&days(m.vence)<0).length,p=pend();
-  const byE=ESP.map(e=>[e,S.mat.filter(m=>m.esp==e&&!m.susp&&days(m.vence)>=0).length]),mx=Math.max(1,...byE.map(x=>x[1]));
+  const act=S.mat.filter(vig).length,pv=S.mat.filter(m=>vig(m)&&days(m.vence)<=S.cfg.aviso),ven=S.mat.filter(m=>!m.susp&&days(m.vence)<0).length,p=pend();
+  const byE=RUB.map(r=>[r.n,S.mat.filter(m=>m.rub==r.id&&vig(m)).length]),mx=Math.max(1,...byE.map(x=>x[1]));
   return `<div><h1 style="font-size:32px">Hoy: ${p.length} solicitudes para revisar y ${pv.length} matrículas por vencer</h1><p class="mut" style="margin:6px 0 0">Resumen al ${fmt(ymd(T))}.</p></div>
 <div class="kpis">
 <div class="card kpi"><span class="mut sm">Matrículas vigentes</span><b>${act}</b></div>
 <div class="card kpi"><span class="mut sm">Vencen en ${S.cfg.aviso} días o menos</span><b style="color:var(--warn)">${pv.length}</b></div>
 <div class="card kpi"><span class="mut sm">Vencidas sin renovar</span><b style="color:var(--bad)">${ven}</b></div>
-<div class="card kpi"><span class="mut sm">Certificados emitidos</span><b>${S.cert.length}</b></div></div>
+<div class="card kpi"><span class="mut sm">Certificaciones emitidas</span><b>${S.cert.length}</b></div></div>
 <div class="row" style="align-items:stretch">
 <section class="card" style="flex:1 1 380px;display:flex;flex-direction:column;gap:12px"><div class="row between"><h2 style="font-size:19px">Solicitudes de institutos</h2><a href="#solicitudes">Ver todas</a></div>
 ${p.length?p.slice(0,3).map(solCard).join(''):'<div class="empty">No hay solicitudes pendientes.</div>'}</section>
 <section class="card" style="flex:1 1 320px;display:flex;flex-direction:column;gap:10px"><div class="row between"><h2 style="font-size:19px">Próximos vencimientos</h2><a href="#vencimientos">Ver todos</a></div>
-${pv.sort((a,b)=>a.vence<b.vence?-1:1).slice(0,5).map(m=>`<div class="row between" style="border-top:1px solid var(--line);padding-top:8px"><div><b>${esc(m.nombre)}</b><div class="mut sm">${esc(m.esp)} · ${fmt(m.vence)}${m.aviso?' · avisado':''}</div></div>${chip(estado(m))}</div>`).join('')||'<div class="empty">Nada por vencer.</div>'}
-<h3 style="font-size:16px;margin-top:10px">Vigentes por especialidad</h3>
+${pv.sort((a,b)=>a.vence<b.vence?-1:1).slice(0,5).map(m=>`<div class="row between" style="border-top:1px solid var(--line);padding-top:8px"><div><b>${esc(m.nombre)}</b><div class="mut sm">${esc(espN(m.rub))} · ${fmt(m.vence)}${m.aviso?' · avisado':''}</div></div>${chip(estado(m))}</div>`).join('')||'<div class="empty">Nada por vencer.</div>'}
+<h3 style="font-size:16px;margin-top:10px">Vigentes por rubro</h3>
 <div class="bars" style="display:flex;flex-direction:column;gap:8px">${byE.map(([e,n])=>`<div><div class="row between sm"><span>${esc(e)}</span><b>${n}</b></div><div class="b" style="width:${n/mx*100}%"></div></div>`).join('')}</div></section></div>`};
 
 function solCard(s){
   const d=s.d;let det='';
   if(s.tipo=='certificacion')det=`${esc(d.curso)} · ${d.alumnos.length} alumnos · docente ${esc(d.docente)}<div class="sm" style="margin-top:4px">${d.alumnos.map(a=>esc(a[0])).join(', ')}</div>`;
-  else det=`<b>${esc(d.nombre)}</b> · DNI ${dniF(d.dni)} · ${esc(d.esp)}<div class="sm">${esc(d.curso||'')}</div>${d.adj?`<div class="sm mut">Adjuntos: ${d.adj.map(esc).join(', ')}</div>`:''}`;
-  const btn=s.estado=='revision'?`<div class="row"><button class="p" data-a="aprobar" data-v="${s.id}">${s.tipo=='certificacion'?'Aprobar y emitir certificados':s.tipo=='renovacion'?'Aprobar renovación':'Aprobar y emitir matrícula'}</button><button data-a="observar" data-v="${s.id}">Observar</button></div>`:s.estado=='aprobada'&&s.res?`<div><button data-a="cred" data-v="${s.res}">Ver credencial</button></div>`:'';
+  else det=`<b>${esc(d.nombre)}</b> · DNI ${dniF(d.dni)} · ${esc(espN(d.rub))}<div class="sm">${esc(d.curso||'')}</div>${d.adj&&d.adj.length?`<div class="sm mut">Adjuntos: ${d.adj.map(esc).join(', ')}</div>`:''}`;
+  const btn=s.estado=='revision'?`<div class="row"><button class="p" data-a="aprobar" data-v="${s.id}">${s.tipo=='certificacion'?'Aprobar y emitir certificaciones':s.tipo=='renovacion'?'Aprobar renovación':'Aprobar y emitir matrícula'}</button><button data-a="observar" data-v="${s.id}">Observar</button></div>`:s.estado=='aprobada'&&s.res?`<div><button data-a="cred" data-v="${s.res}">Ver credencial</button></div>`:'';
   return `<div style="border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px">
-<div class="row between"><b>${tipoN[s.tipo]} · ${esc(instN(s.inst))}</b><span class="row" style="gap:8px"><span class="mut sm">${esc(s.id)} · ${fmt(s.fecha)}</span>${chip(solE[s.estado])}</span></div>
+<div class="row between"><b>${tipoN[s.tipo]} · ${esc(s.inst?instN(s.inst):'Pedido directo del matriculado')}</b><span class="row" style="gap:8px"><span class="mut sm">${esc(s.id)} · ${fmt(s.fecha)}</span>${chip(solE[s.estado])}</span></div>
 <div>${det}</div>${s.obs&&s.estado=='observada'?`<div class="sm" style="color:var(--warn)">Observación: ${esc(s.obs)}</div>`:''}${btn}</div>`;
 }
-
 V.solicitudes=()=>{const L=S.sol.filter(s=>sfilt=='todas'||s.estado==sfilt);
-  return `<div class="row between"><h1 style="font-size:30px">Solicitudes de institutos</h1></div>
+  return `<h1 style="font-size:30px">Solicitudes</h1>
 <div class="filters">${[['revision','En revisión'],['observada','Observadas'],['aprobada','Aprobadas'],['todas','Todas']].map(([k,t])=>`<button data-a="sf" data-v="${k}" aria-pressed="${sfilt==k}">${t} (${k=='todas'?S.sol.length:S.sol.filter(s=>s.estado==k).length})</button>`).join('')}</div>
 <div class="card" style="display:flex;flex-direction:column;gap:12px">${L.length?L.map(solCard).join(''):'<div class="empty">No hay solicitudes en esta lista.</div>'}</div>`};
 
 function matTable(L,actions){
   if(!L.length)return '<div class="empty">No hay matrículas que coincidan.</div>';
-  return `<div class="scroll"><table><thead><tr><th>N° matrícula</th><th>Titular</th><th>Especialidad</th><th>Instituto</th><th>Vence</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>${L.map(m=>`<tr><td><b>${esc(m.id)}</b></td><td>${esc(m.nombre)}<div class="mut sm">DNI ${dniF(m.dni)}</div></td><td>${esc(m.esp)}</td><td>${esc(instN(m.inst))}</td><td>${fmt(m.vence)}</td><td>${chip(estado(m))}</td><td><div class="act"><button data-a="cred" data-v="${m.id}">QR / credencial</button>${actions?`<button data-a="renovar" data-v="${m.id}">Renovar</button><button data-a="susp" data-v="${m.id}">${m.susp?'Rehabilitar':'Suspender'}</button>`:''}</div></td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="scroll"><table><thead><tr><th>N° matrícula</th><th>Titular</th><th>Especialidad</th><th>Instituto</th><th>Vence</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>${L.map(m=>`<tr><td><b>${esc(m.id)}</b></td><td>${esc(m.nombre)}<div class="mut sm">DNI ${dniF(m.dni)}</div></td><td>${esc(espN(m.rub))}</td><td>${esc(instN(m.inst))}</td><td>${fmt(m.vence)}</td><td>${chip(estado(m))}</td><td><div class="act"><button data-a="cred" data-v="${m.id}">QR / credencial</button>${actions?`<button data-a="renovar" data-v="${m.id}">Renovar</button><button data-a="susp" data-v="${m.id}">${m.susp?'Rehabilitar':'Suspender'}</button>`:''}</div></td></tr>`).join('')}</tbody></table></div>`;
 }
 V.matriculas=()=>{
-  const ql=q.toLowerCase().replace(/\./g,'');
-  const L=S.mat.filter(m=>{const e=estado(m)[1];return(filt=='todas'||(filt=='vig'&&e=='c-ok')||(filt=='pv'&&e=='c-warn')||(filt=='ven'&&e=='c-bad')||(filt=='sus'&&e=='c-gry'))&&(!ql||(m.nombre+' '+m.dni+' '+m.id).toLowerCase().includes(ql))}).sort((a,b)=>a.id<b.id?1:-1);
+  const ql=norm(q);
+  const L=S.mat.filter(m=>{const e=estado(m)[1];return(filt=='todas'||(filt=='vig'&&e=='c-ok')||(filt=='pv'&&e=='c-warn')||(filt=='ven'&&e=='c-bad')||(filt=='sus'&&e=='c-gry'))&&(!ql||norm(m.nombre+' '+m.dni+' '+m.id).includes(ql))}).sort((a,b)=>a.id<b.id?1:-1);
   return `<div class="row between"><h1 style="font-size:30px">Matrículas</h1><button class="p" data-a="nueva">+ Nueva matrícula</button></div>
 <div class="card" style="padding:0"><div class="row between" style="padding:14px 16px"><input id="q" placeholder="Buscar por nombre, DNI o N° de matrícula" value="${esc(q)}" style="max-width:380px" aria-label="Buscar">
 <div class="filters">${[['todas','Todas'],['vig','Vigentes'],['pv','Por vencer'],['ven','Vencidas'],['sus','Suspendidas']].map(([k,t])=>`<button data-a="f" data-v="${k}" aria-pressed="${filt==k}">${t}</button>`).join('')}</div></div>
 ${matTable(L,true)}</div>`};
-
 V.vencimientos=()=>{
   const L=S.mat.filter(m=>!m.susp&&days(m.vence)<=S.cfg.aviso).sort((a,b)=>a.vence<b.vence?-1:1);
   return `<div><h1 style="font-size:30px">Control de vencimientos</h1><p class="mut" style="margin:6px 0 0">El sistema real revisa esto solo todas las mañanas y manda el aviso por e-mail ${S.cfg.aviso} días antes. Acá podés mandarlo a mano.</p></div>
 <div class="card" style="padding:0"><div class="row between" style="padding:14px 16px"><b>${L.length} matrículas vencidas o por vencer</b><button class="p" data-a="avisotodos">Avisar a todos los que no tienen aviso</button></div>
-${L.length?`<div class="scroll"><table><thead><tr><th>Titular</th><th>Matrícula</th><th>Vence</th><th>Estado</th><th>Último aviso</th><th>Acciones</th></tr></thead><tbody>${L.map(m=>`<tr><td>${esc(m.nombre)}<div class="mut sm">${esc(instN(m.inst))}</div></td><td>${esc(m.id)}<div class="mut sm">${esc(m.esp)}</div></td><td>${fmt(m.vence)}</td><td>${chip(estado(m))}</td><td>${m.aviso?fmt(m.aviso):'<span class="mut">Sin aviso</span>'}</td><td><div class="act"><button data-a="aviso" data-v="${m.id}">Enviar aviso</button><button data-a="renovar" data-v="${m.id}">Renovar</button></div></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No hay nada por vencer.</div>'}</div>`};
-
-V.certificaciones=()=>`<div><h1 style="font-size:30px">Certificados emitidos</h1><p class="mut" style="margin:6px 0 0">Cada certificado tiene un código propio y su QR para validarlo.</p></div>
-<div class="card" style="padding:0"><div class="scroll"><table><thead><tr><th>Código</th><th>Alumno</th><th>Curso</th><th>Instituto</th><th>Fecha</th><th></th></tr></thead><tbody>${S.cert.slice().reverse().map(c=>`<tr><td><b>${esc(c.id)}</b></td><td>${esc(c.nombre)}<div class="mut sm">DNI ${dniF(c.dni)}</div></td><td>${esc(c.curso)}</td><td>${esc(instN(c.inst))}</td><td>${fmt(c.fecha)}</td><td><button data-a="certv" data-v="${c.id}">Ver certificado</button></td></tr>`).join('')}</tbody></table></div></div>`;
-
-V.institutos=()=>`<div class="row between"><h1 style="font-size:30px">Institutos asociados</h1></div>
-<div class="card" style="padding:0"><div class="scroll"><table><thead><tr><th>Instituto</th><th>Ciudad</th><th>Convenio hasta</th><th>Matriculados</th><th>Pendientes</th></tr></thead><tbody>${S.inst.map(i=>{const d=days(i.hasta);return `<tr><td><b>${esc(i.nombre)}</b><div class="mut sm">${esc(i.mail)}</div></td><td>${esc(i.ciudad)}</td><td>${fmt(i.hasta)} ${d<=60?chip(['Renovar convenio','c-warn']):''}</td><td>${S.mat.filter(m=>m.inst==i.id).length}</td><td>${S.sol.filter(s=>s.inst==i.id&&s.estado=='revision').length}</td></tr>`}).join('')}</tbody></table></div></div>
+${L.length?`<div class="scroll"><table><thead><tr><th>Titular</th><th>Matrícula</th><th>Vence</th><th>Estado</th><th>Último aviso</th><th>Acciones</th></tr></thead><tbody>${L.map(m=>`<tr><td>${esc(m.nombre)}<div class="mut sm">${esc(instN(m.inst))}</div></td><td>${esc(m.id)}<div class="mut sm">${esc(espN(m.rub))}</div></td><td>${fmt(m.vence)}</td><td>${chip(estado(m))}</td><td>${m.aviso?fmt(m.aviso):'<span class="mut">Sin aviso</span>'}</td><td><div class="act"><button data-a="aviso" data-v="${m.id}">Enviar aviso</button><button data-a="renovar" data-v="${m.id}">Renovar</button></div></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No hay nada por vencer.</div>'}</div>`};
+const certTable=L=>`<div class="scroll"><table><thead><tr><th>CUV</th><th>Alumno</th><th>Curso</th><th>Centro</th><th>Fecha</th><th></th></tr></thead><tbody>${L.map(c=>`<tr><td><b>${esc(c.id.replace('CUV-',''))}</b></td><td>${esc(c.nombre)}<div class="mut sm">DNI ${dniF(c.dni)}</div></td><td>${esc(c.curso)}</td><td>${esc(instN(c.inst))}</td><td>${fmt(c.fecha)}</td><td><button data-a="certv" data-v="${c.id}">Ver certificado</button></td></tr>`).join('')}</tbody></table></div>`;
+V['adm-cert']=()=>`<div><h1 style="font-size:30px">Certificaciones emitidas</h1><p class="mut" style="margin:6px 0 0">Cada certificación tiene su CUV y su QR para validarla.</p></div><div class="card" style="padding:0">${certTable(S.cert.slice().reverse())}</div>`;
+V.institutos=()=>`<h1 style="font-size:30px">Institutos asociados</h1>
+<div class="card" style="padding:0"><div class="scroll"><table><thead><tr><th>Instituto</th><th>Localidad</th><th>Convenio hasta</th><th>Matriculados</th><th>Pendientes</th></tr></thead><tbody>${S.inst.map(i=>{const d=days(i.hasta);return `<tr><td><b>${esc(i.nombre)}</b><div class="mut sm">${esc(i.mail)}</div></td><td>${esc(i.ciudad)}, ${esc(i.prov)}</td><td>${fmt(i.hasta)} ${d<=60?chip(['Renovar convenio','c-warn']):''}</td><td>${S.mat.filter(m=>m.inst==i.id).length}</td><td>${S.sol.filter(s=>s.inst==i.id&&s.estado=='revision').length}</td></tr>`}).join('')}</tbody></table></div></div>
 <form class="card" data-f="inst" style="display:flex;flex-direction:column;gap:12px"><h2 style="font-size:19px">Dar de alta un instituto</h2>
-<div class="grid2"><label>Nombre<input name="nombre" required></label><label>Ciudad<input name="ciudad" required></label><label>E-mail de acceso<input name="mail" type="email" required></label><label>Convenio hasta<input name="hasta" type="date" required></label></div>
+<div class="grid2"><label>Nombre<input name="nombre" required></label><label>Localidad<input name="ciudad" required></label><label>Provincia<input name="prov" required></label><label>E-mail de acceso<input name="mail" type="email" required></label><label>Convenio hasta<input name="hasta" type="date" required></label></div>
 <div><button class="p">Agregar instituto</button></div><p class="mut sm" style="margin:0">En el sistema real se le manda un usuario y contraseña al instituto por e-mail.</p></form>`;
-
 V.config=()=>`<h1 style="font-size:30px">Configuración</h1>
 <form class="card" data-f="cfg" style="display:flex;flex-direction:column;gap:14px">
 <div class="grid2"><label>Nombre de la institución<input name="nombre" value="${esc(S.cfg.nombre)}" required></label><label>Dirección para verificar (va dentro del QR)<input name="dominio" value="${esc(S.cfg.dominio)}" required></label>
@@ -2540,108 +2676,122 @@ V.config=()=>`<h1 style="font-size:30px">Configuración</h1>
 <div class="row"><button class="p">Guardar</button></div></form>
 <div class="card row between"><div><b>Reiniciar la demo</b><div class="mut sm">Borra lo que cargaste y vuelve a los datos de ejemplo.</div></div><button data-a="reset">Reiniciar</button></div>`;
 
-const myI=()=>S.inst.find(i=>i.id==S.cur)||S.inst[0];
-V['portal-matricula']=()=>`<div><h1 style="font-size:30px">Solicitar matrícula</h1><p class="mut" style="margin:6px 0 0">${esc(myI().nombre)} · la institución revisa la solicitud y emite la matrícula con su QR.</p></div>
+/* ---------- portal de institutos ---------- */
+const rubSel=n=>`<select name="${n}">${RUB.map(r=>`<option value="${r.id}">${esc(r.esp)}</option>`).join('')}</select>`;
+V['portal-matricula']=()=>`<div><h1 style="font-size:30px">Solicitar matrícula</h1><p class="mut" style="margin:6px 0 0">${esc(instN(S.cur))} · la institución revisa la solicitud y emite la matrícula con su QR.</p></div>
 <form class="card" data-f="pmat" style="display:flex;flex-direction:column;gap:14px">
 <div class="grid2"><label>Apellido y nombre<input name="nombre" required placeholder="Ej.: Benítez, Carla"></label><label>DNI<input name="dni" required inputmode="numeric" placeholder="40118207"></label>
 <label>E-mail<input name="mail" type="email" required></label><label>Teléfono / WhatsApp<input name="tel"></label>
-<label>Matrícula que solicita<select name="esp">${ESP.map(e=>`<option>${e}</option>`).join('')}</select></label><label>Curso aprobado y fecha de examen<input name="curso" required placeholder="Electricidad domiciliaria · 28/11/2026"></label></div>
+<label>Matrícula que solicita${rubSel('rub')}</label><label>Curso aprobado y fecha de examen<input name="curso" required placeholder="Instalador de aire acondicionado · 28/11/2026"></label></div>
 <label>Adjuntos (acta de examen, foto 4×4, DNI)<input name="adj" type="file" multiple></label>
 <div><button class="p">Enviar solicitud</button></div></form>`;
-
-V['portal-cert']=()=>`<div><h1 style="font-size:30px">Solicitar certificaciones</h1><p class="mut" style="margin:6px 0 0">Mandá el lote de alumnos aprobados de un curso. Se emite un certificado con QR por alumno.</p></div>
+V['portal-cert']=()=>`<div><h1 style="font-size:30px">Solicitar certificaciones</h1><p class="mut" style="margin:6px 0 0">Mandá el lote de egresados aprobados de un curso. Se emite una certificación con CUV y QR por cada uno.</p></div>
 <form class="card" data-f="pcert" style="display:flex;flex-direction:column;gap:14px">
-<div class="grid2"><label>Curso o capacitación<select name="curso">${CUR.map(c=>`<option>${c}</option>`).join('')}</select></label><label>Fecha de cierre<input name="cierre" type="date" required value="${ymd(T)}"></label><label>Docente a cargo<input name="docente" required></label></div>
-<label>Alumnos aprobados: uno por renglón, «Apellido y nombre; DNI»<textarea name="alumnos" rows="6" required placeholder="Gabriel Ortiz; 38441207&#10;Micaela Luna; 42110355"></textarea></label>
+<div class="grid2"><label>Curso<select name="curso">${S.cursos.map(c=>`<option value="${c.id}">${esc(c.n)}</option>`).join('')}</select></label><label>Fecha de cierre<input name="cierre" type="date" required value="${ymd(T)}"></label><label>Docente a cargo<input name="docente" required></label></div>
+<label>Egresados aprobados: uno por renglón, «Apellido y nombre; DNI»<textarea name="alumnos" rows="6" required placeholder="Gabriel Ortiz; 38441207&#10;Micaela Luna; 42110355"></textarea></label>
 <label>O cargá una planilla CSV con esas dos columnas<input type="file" id="csv" accept=".csv,.txt"></label>
 <div><button class="p">Enviar lote para certificar</button></div></form>`;
-
 V['portal-solicitudes']=()=>{const L=S.sol.filter(s=>s.inst==S.cur);
-  return `<h1 style="font-size:30px">Mis solicitudes</h1><div class="card" style="padding:0">${L.length?`<div class="scroll"><table><thead><tr><th>Trámite</th><th>Tipo</th><th>Detalle</th><th>Enviada</th><th>Estado</th><th></th></tr></thead><tbody>${L.map(s=>`<tr><td><b>${esc(s.id)}</b></td><td>${tipoN[s.tipo]}</td><td>${s.tipo=='certificacion'?esc(s.d.curso)+' · '+s.d.alumnos.length+' alumnos':esc(s.d.nombre)+' · '+esc(s.d.esp)}${s.estado=='observada'?`<div class="sm" style="color:var(--warn)">${esc(s.obs)}</div>`:''}</td><td>${fmt(s.fecha)}</td><td>${chip(solE[s.estado])}</td><td>${s.estado=='observada'?`<button data-a="reenviar" data-v="${s.id}">Corregir y reenviar</button>`:s.res?`<button data-a="cred" data-v="${s.res}">Credencial</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Este instituto todavía no mandó solicitudes.</div>'}</div>`};
+  return `<h1 style="font-size:30px">Mis solicitudes</h1><div class="card" style="padding:0">${L.length?`<div class="scroll"><table><thead><tr><th>Trámite</th><th>Tipo</th><th>Detalle</th><th>Enviada</th><th>Estado</th><th></th></tr></thead><tbody>${L.map(s=>`<tr><td><b>${esc(s.id)}</b></td><td>${tipoN[s.tipo]}</td><td>${s.tipo=='certificacion'?esc(s.d.curso)+' · '+s.d.alumnos.length+' egresados':esc(s.d.nombre)+' · '+esc(espN(s.d.rub))}${s.estado=='observada'?`<div class="sm" style="color:var(--warn)">${esc(s.obs)}</div>`:''}</td><td>${fmt(s.fecha)}</td><td>${chip(solE[s.estado])}</td><td>${s.estado=='observada'?`<button data-a="reenviar" data-v="${s.id}">Corregir y reenviar</button>`:s.res&&s.tipo!='certificacion'?`<button data-a="cred" data-v="${s.res}">Credencial</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Este instituto todavía no mandó solicitudes.</div>'}</div>`};
+V['portal-alumnos']=()=>`<h1 style="font-size:30px">Mis egresados matriculados</h1><div class="card" style="padding:0">${matTable(S.mat.filter(m=>m.inst==S.cur),false)}</div>
+<h2 style="font-size:22px">Certificaciones de mis egresados</h2><div class="card" style="padding:0">${certTable(S.cert.filter(c=>c.inst==S.cur).reverse())}</div>`;
 
-V['portal-alumnos']=()=>`<h1 style="font-size:30px">Mis matriculados</h1><div class="card" style="padding:0">${matTable(S.mat.filter(m=>m.inst==S.cur),false)}</div>`;
+/* ---------- matriculado ---------- */
+const me=()=>S.mat.find(m=>m.id==S.me)||S.mat[0];
+V['mi-credencial']=()=>{const m=me(),e=estado(m),d=days(m.vence),ren=S.sol.find(s=>s.tipo=='renovacion'&&s.d.mat==m.id&&s.estado=='revision');
+  return `<div><h1 style="font-size:30px">Hola, ${esc(m.nombre.split(' ')[0])}</h1><p class="mut" style="margin:6px 0 0">Tu matrícula está ${chip(e)}</p></div>
+${d<=S.cfg.aviso?`<div class="card row between" style="background:var(--warnBg);border-color:transparent;color:var(--warn)"><b>${d<0?'Tu matrícula venció el '+fmt(m.vence):'Tu matrícula vence el '+fmt(m.vence)}. Renovala para seguir apareciendo en el buscador.</b>${ren?'<span>Renovación en trámite</span>':`<button class="p" data-a="pedirren">Solicitar renovación</button>`}</div>`:''}
+<div class="card">${credHtml(m)}</div>
+<div class="row"><button data-a="vergo" data-v="${m.id}">Ver lo que aparece al escanear el QR</button><button data-a="copiar" data-v="${m.id}">Copiar link de verificación</button></div>`};
+V['mis-certificados']=()=>{const m=me();const L=S.cert.filter(c=>c.dni==m.dni);return `<h1 style="font-size:30px">Mis certificados</h1><div class="card" style="padding:0">${L.length?certTable(L):'<div class="empty">Todavía no tenés certificados.</div>'}</div>`};
+V['mis-datos']=()=>{const m=me();return `<h1 style="font-size:30px">Mis datos</h1>
+<form class="card" data-f="misdatos" style="display:flex;flex-direction:column;gap:14px"><div class="grid2"><label>Apellido y nombre<input value="${esc(m.nombre)}" disabled></label><label>DNI<input value="${dniF(m.dni)}" disabled></label><label>E-mail<input name="mail" type="email" value="${esc(m.mail)}"></label><label>Teléfono / WhatsApp<input name="tel" value="${esc(m.tel)}"></label><label>Localidad<input name="ciudad" value="${esc(m.ciudad)}"></label><label>Provincia<input name="prov" value="${esc(m.prov)}"></label></div>
+<label style="flex-direction:row;align-items:center;gap:10px"><input type="checkbox" name="pub" ${m.pub?'checked':''} style="width:22px;min-height:22px"> Aparecer en el buscador público de profesionales</label>
+<div><button class="p">Guardar cambios</button></div></form>`};
 
-V.verificar=()=>`<div class="phone"><div style="text-align:center"><h1 style="font-size:30px">Verificá una matrícula o un certificado</h1><p class="mut">En la credencial real esto se abre solo al escanear el QR con el celular.</p></div>
-<form class="card" data-f="ver" style="display:flex;flex-direction:column;gap:10px"><label>N° de matrícula, código de certificado o DNI<input name="c" id="vc" required placeholder="MAT-2026-00380"></label><button class="p">Verificar</button>
-<div class="sm mut">Probá con: ${[S.mat[0],S.mat[1],S.mat[2]].filter(Boolean).map(m=>`<a href="#verificar" data-a="try" data-v="${m.id}">${esc(m.id)}</a>`).join(' · ')}</div></form><div id="vout"></div></div>`;
-
-function verify(c){
-  const k=c.trim().toUpperCase().replace(/\./g,'');
-  const m=S.mat.find(x=>x.id==k||x.dni==k);const ce=S.cert.find(x=>x.id==k);
-  let h;
-  if(m){const e=estado(m),d=days(m.vence);const col={'c-ok':['var(--okBg)','var(--ok)','Matrícula vigente'],'c-warn':['var(--okBg)','var(--ok)','Matrícula vigente'],'c-bad':['var(--badBg)','var(--bad)','Matrícula vencida'],'c-gry':['var(--gryBg)','var(--gry)','Matrícula suspendida']}[e[1]];
-    h=`<div class="vres" style="background:${col[0]};color:${col[1]}"><div style="font:700 26px 'Space Grotesk',Inter,sans-serif">${col[2]}</div><div>${m.susp?'No está habilitada para ejercer.':d<0?'Venció el '+fmt(m.vence)+'.':'Vence el '+fmt(m.vence)+' · faltan '+d+' días.'}</div></div>
-<div class="card"><div style="font-weight:700;font-size:18px">${esc(m.nombre)}</div><div class="mut">DNI ***.${esc(dniF(m.dni).slice(-7))}</div>
-<div class="kv"><span class="mut">Matrícula</span><b>${esc(m.id)}</b></div><div class="kv"><span class="mut">Especialidad</span><b>${esc(m.esp)}</b></div><div class="kv"><span class="mut">Emitida</span><b>${fmt(m.emision)}</b></div><div class="kv"><span class="mut">Formación</span><b>${esc(instN(m.inst))}</b></div><div class="kv"><span class="mut">Código de seguridad</span><b>${esc(m.cod)}</b></div></div>`}
-  else if(ce)h=`<div class="vres" style="background:var(--okBg);color:var(--ok)"><div style="font:700 26px 'Space Grotesk',Inter,sans-serif">Certificado válido</div><div>Emitido el ${fmt(ce.fecha)}</div></div><div class="card"><div style="font-weight:700;font-size:18px">${esc(ce.nombre)}</div><div class="kv"><span class="mut">Curso</span><b>${esc(ce.curso)}</b></div><div class="kv"><span class="mut">Instituto</span><b>${esc(instN(ce.inst))}</b></div><div class="kv"><span class="mut">Código</span><b>${esc(ce.id)}</b></div></div>`;
-  else h=`<div class="vres" style="background:var(--badBg);color:var(--bad)"><div style="font:700 24px 'Space Grotesk',Inter,sans-serif">No encontramos ese registro</div><div>Si alguien te mostró una credencial con ese número, puede ser falsa.</div></div>`;
-  $('#vout').innerHTML=h+`<p class="mut sm" style="text-align:center">Consultado el ${fmt(ymd(T))} a las ${new Date().toTimeString().slice(0,5)}.</p>`;
-}
+/* ---------- credenciales y certificados ---------- */
+function credHtml(m){return `<div class="cred"><div class="credh"><div class="row"><div class="logo">${esc(initials())}</div><div><b>${esc(S.cfg.nombre)}</b><div style="font-size:13px;color:#B7C6D6">Credencial de matrícula profesional</div></div></div><div style="text-align:right"><div style="font-size:12px;color:#B7C6D6">Matrícula N°</div><div style="font:600 24px 'Space Grotesk',Inter,sans-serif">${esc(m.id)}</div></div></div>
+<div class="credb"><div class="foto">Foto</div><div style="flex:1 1 220px;display:flex;flex-direction:column;gap:12px"><div><div class="lbl">Titular</div><div style="font:600 26px 'Space Grotesk',Inter,sans-serif">${esc(m.nombre)}</div><div>DNI ${dniF(m.dni)}</div></div><div><div class="lbl">Especialidad</div><b>${esc(espN(m.rub))}</b></div><div class="row" style="gap:24px"><div><div class="lbl">Emisión</div><b>${fmt(m.emision)}</b></div><div><div class="lbl">Vence</div><b>${fmt(m.vence)}</b></div><div><div class="lbl">Centro</div><b>${esc(instN(m.inst))}</b></div></div></div>
+<div class="qr">${qrSvg(url(m.id))}<div style="margin-top:6px">Escaneá para verificar si está vigente</div></div></div>
+<div class="credf"><span>Código de seguridad: ${esc(m.cod)}</span><span>${esc(S.cfg.dominio)}</span></div></div>`}
+function cred(id){const m=S.mat.find(x=>x.id==id);if(!m)return;
+  modal(`<h2 style="font-size:22px;margin-bottom:14px">Credencial de matrícula</h2>${credHtml(m)}
+<div class="row" style="margin-top:16px"><span>Estado hoy: ${chip(estado(m))}</span><button class="p" data-a="vergo" data-v="${m.id}">Ver lo que aparece al escanear el QR</button></div>
+<p class="mut sm">El QR lleva a ${esc(url(m.id))}. En el sistema real esa página consulta la base de datos en el momento, así que si la matrícula vence o se suspende, el mismo QR lo muestra.</p>`)}
+function certv(id){const c=S.cert.find(x=>x.id==id);if(!c)return;
+  modal(`<div style="background:#fff;color:#0F172A;border:1px solid #E2E6EB;border-radius:14px;padding:32px;display:flex;flex-wrap:wrap;gap:24px;align-items:center">
+<div style="flex:1 1 320px"><div class="lbl">${esc(S.cfg.nombre)} certifica que</div><div style="font:700 32px 'Space Grotesk',Inter,sans-serif;margin:8px 0">${esc(c.nombre)}</div><div>DNI ${dniF(c.dni)} aprobó el curso</div><div style="font:600 22px 'Space Grotesk',Inter,sans-serif;margin:6px 0">${esc(c.curso)}</div><div class="sm" style="color:#4B5563">dictado por ${esc(instN(c.inst))} · ${fmt(c.fecha)}</div><div class="sm" style="color:#4B5563;margin-top:14px">CUV ${esc(c.id.replace('CUV-',''))} · ${esc(c.cod)}</div></div>
+<div class="qr">${qrSvg(url(c.id))}<div style="margin-top:6px">Validá esta certificación</div></div></div>
+<div class="row" style="margin-top:14px"><button class="p" data-a="vergo" data-v="${c.id}">Ver la validación</button></div>`)}
 
 function modal(h){$('#dlgc').innerHTML=h;$('#ov').classList.add('on');$('.x').focus()}
 const close=()=>$('#ov').classList.remove('on');
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3200)}
-
-function cred(id){const m=S.mat.find(x=>x.id==id);if(!m)return;const e=estado(m);
-  modal(`<h2 style="font-size:22px;margin-bottom:14px">Credencial de matrícula</h2>
-<div class="cred"><div class="credh"><div class="row"><div class="logo">${esc($('#logo').textContent)}</div><div><b>${esc(S.cfg.nombre)}</b><div style="font-size:13px;color:#B7C6D6">Credencial de matrícula profesional</div></div></div><div style="text-align:right"><div style="font-size:12px;color:#B7C6D6">Matrícula N°</div><div style="font:600 24px 'Space Grotesk',Inter,sans-serif">${esc(m.id)}</div></div></div>
-<div class="credb"><div class="foto">Foto</div><div style="flex:1 1 220px;display:flex;flex-direction:column;gap:12px"><div><div class="lbl">Titular</div><div style="font:600 26px 'Space Grotesk',Inter,sans-serif">${esc(m.nombre)}</div><div>DNI ${dniF(m.dni)}</div></div><div><div class="lbl">Especialidad</div><b>${esc(m.esp)}</b></div><div class="row" style="gap:24px"><div><div class="lbl">Emisión</div><b>${fmt(m.emision)}</b></div><div><div class="lbl">Vence</div><b>${fmt(m.vence)}</b></div><div><div class="lbl">Instituto</div><b>${esc(instN(m.inst))}</b></div></div></div>
-<div class="qr">${qrSvg(url(m.id))}<div style="margin-top:6px">Escaneá para verificar si está vigente</div></div></div>
-<div class="credf"><span>Código de seguridad: ${esc(m.cod)}</span><span>${esc(S.cfg.dominio)}</span></div></div>
-<div class="row" style="margin-top:16px"><span>Estado hoy: ${chip(e)}</span><button class="p" data-a="vergo" data-v="${m.id}">Ver lo que aparece al escanear el QR</button></div>
-<p class="mut sm">El QR lleva a ${esc(url(m.id))}. En el sistema real esa página consulta la base de datos en el momento, así que si la matrícula vence o se suspende, el mismo QR lo muestra.</p>`)}
-
-function certv(id){const c=S.cert.find(x=>x.id==id);if(!c)return;
-  modal(`<div style="background:#fff;color:#0F172A;border:1px solid #E2E6EB;border-radius:14px;padding:32px;display:flex;flex-wrap:wrap;gap:24px;align-items:center">
-<div style="flex:1 1 320px"><div class="lbl">${esc(S.cfg.nombre)} certifica que</div><div style="font:700 32px 'Space Grotesk',Inter,sans-serif;margin:8px 0">${esc(c.nombre)}</div><div>DNI ${dniF(c.dni)} aprobó el curso</div><div style="font:600 22px 'Space Grotesk',Inter,sans-serif;margin:6px 0">${esc(c.curso)}</div><div class="sm" style="color:#4B5563">dictado por ${esc(instN(c.inst))} · ${fmt(c.fecha)}</div><div class="sm" style="color:#4B5563;margin-top:14px">Código ${esc(c.id)} · ${esc(c.cod)}</div></div>
-<div class="qr">${qrSvg(url(c.id))}<div style="margin-top:6px">Validá este certificado</div></div></div>
-<div class="row" style="margin-top:14px"><button class="p" data-a="vergo" data-v="${c.id}">Ver la validación</button></div>`)}
-
-function newMat(d,inst){const y=T.getFullYear();const m={id:'MAT-'+y+'-'+String(S.seqM++).padStart(5,'0'),nombre:d.nombre,dni:String(d.dni).replace(/\D/g,''),esp:d.esp,inst,emision:ymd(T),vence:ymd(addY(T,+S.cfg.anios)),cod:rnd(),susp:false,aviso:null};S.mat.push(m);return m}
+function newMat(d,inst){const y=T.getFullYear(),io=instO(inst);const m={id:'MAT-'+y+'-'+String(S.seqM++).padStart(5,'0'),nombre:d.nombre,dni:String(d.dni).replace(/\D/g,''),rub:d.rub,inst,ciudad:io.ciudad||'',prov:io.prov||'',mail:d.mail||'',tel:d.tel||'',emision:ymd(T),vence:ymd(addY(T,+S.cfg.anios)),cod:rnd(),susp:false,aviso:null,pub:true};S.mat.push(m);return m}
+const go=h=>{if(location.hash=='#'+h)route();else location.hash=h};
 
 document.addEventListener('click',e=>{
   if(e.target==$('#ov')){close();return}
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
-  if(a=='role'){location.hash=v=='admin'?'panel':v=='portal'?'portal-matricula':'verificar';return}
   if(a=='close')return close();
+  if(a=='logout'){S.ses=null;save();go('inicio');toast('Sesión cerrada');return}
+  if(a=='lt'){e.preventDefault();ltab=v;go('ingresar');return}
+  if(a=='olvide'){e.preventDefault();toast('Se envía un link para cambiar la contraseña al e-mail (simulado)');return}
+  if(a=='rub'){e.preventDefault();pq.profR=v;go('profesionales');return}
+  if(a=='pr'){pq.r=v;render();return}
+  if(a=='curso'){const c=S.cursos.find(x=>x.id==v);modal(`<h2 style="font-size:22px;margin-bottom:10px">${esc(c.n)}</h2><p class="mut">${c.h} horas · ${esc(rubN(c.rub))}. Elegí el centro más cercano y comunicate para inscribirte:</p>${c.centros.map(id=>{const i=instO(id);return `<div class="kv"><span><b>${esc(i.nombre)}</b><div class="sm mut">${esc(i.ciudad)}, ${esc(i.prov)}</div></span><span class="sm">${esc(i.mail)}</span></div>`}).join('')}`);return}
   if(a=='f'){filt=v;render();return}
   if(a=='sf'){sfilt=v;render();return}
   if(a=='cred')return cred(v);
   if(a=='certv')return certv(v);
-  if(a=='vergo'||a=='try'){e.preventDefault();pendV=v;if(location.hash!='#verificar')location.hash='verificar';else route();return}
+  if(a=='vergo'){e.preventDefault();pendV=v;close();go('verificar');return}
+  if(a=='copiar'){const t=url(v);try{navigator.clipboard.writeText(t).then(()=>toast('Link copiado'),()=>toast(t))}catch(x){toast(t)}return}
+  if(a=='pedirren'){const m=me();S.sol.unshift({id:'T-'+(S.seqT++),tipo:'renovacion',inst:m.inst,fecha:ymd(T),estado:'revision',d:{mat:m.id,nombre:m.nombre,dni:m.dni,rub:m.rub,curso:'Pedido de renovación desde la cuenta del matriculado',adj:[]}});save();render();toast('Pedido de renovación enviado');return}
   if(a=='aprobar'){const s=S.sol.find(x=>x.id==v);s.estado='aprobada';
-    if(s.tipo=='certificacion'){s.d.alumnos.forEach(al=>S.cert.push({id:'CERT-'+T.getFullYear()+'-'+String(S.seqC++).padStart(5,'0'),nombre:al[0],dni:al[1],curso:s.d.curso,inst:s.inst,fecha:ymd(T),cod:rnd()}));save();render();toast(s.d.alumnos.length+' certificados emitidos con su código QR')}
-    else if(s.tipo=='renovacion'){const m=S.mat.find(x=>x.id==s.d.mat);if(m){m.vence=ymd(addY(T,+S.cfg.anios));m.emision=ymd(T);m.aviso=null;s.res=m.id}save();render();if(m)cred(m.id);toast('Matrícula renovada hasta '+fmt(m.vence))}
+    if(s.tipo=='certificacion'){s.d.alumnos.forEach(al=>S.cert.push({id:'CUV-'+(S.seqC++),nombre:al[0],dni:al[1],curso:s.d.curso,rub:s.d.rub,inst:s.inst,fecha:ymd(T),cod:rnd()}));s.res=1;save();render();toast(s.d.alumnos.length+' certificaciones emitidas con su CUV y QR')}
+    else if(s.tipo=='renovacion'){const m=S.mat.find(x=>x.id==s.d.mat);if(m){m.vence=ymd(addY(T,+S.cfg.anios));m.emision=ymd(T);m.aviso=null;s.res=m.id}save();render();if(m){cred(m.id);toast('Matrícula renovada hasta '+fmt(m.vence))}}
     else{const m=newMat(s.d,s.inst);s.res=m.id;save();render();cred(m.id);toast('Matrícula '+m.id+' emitida')}return}
-  if(a=='observar'){modal(`<form data-f="obs" data-v="${esc(v)}" style="display:flex;flex-direction:column;gap:12px"><h2 style="font-size:22px">Observar solicitud ${esc(v)}</h2><label>¿Qué tiene que corregir el instituto?<textarea name="o" rows="4" required></textarea></label><div><button class="p">Enviar observación</button></div></form>`);return}
+  if(a=='observar'){modal(`<form data-f="obs" data-v="${esc(v)}" style="display:flex;flex-direction:column;gap:12px"><h2 style="font-size:22px">Observar solicitud ${esc(v)}</h2><label>¿Qué hay que corregir?<textarea name="o" rows="4" required></textarea></label><div><button class="p">Enviar observación</button></div></form>`);return}
   if(a=='reenviar'){const s=S.sol.find(x=>x.id==v);s.estado='revision';s.fecha=ymd(T);s.obs='';save();render();toast('Solicitud reenviada para revisión');return}
   if(a=='renovar'){const m=S.mat.find(x=>x.id==v);m.vence=ymd(addY(T,+S.cfg.anios));m.emision=ymd(T);m.aviso=null;m.susp=false;save();render();toast(m.nombre+': renovada hasta '+fmt(m.vence));return}
   if(a=='susp'){const m=S.mat.find(x=>x.id==v);m.susp=!m.susp;save();render();toast(m.susp?'Matrícula suspendida: el QR lo va a mostrar':'Matrícula rehabilitada');return}
   if(a=='aviso'){const m=S.mat.find(x=>x.id==v);m.aviso=ymd(T);save();render();toast('Aviso de vencimiento enviado a '+m.nombre+' (simulado)');return}
   if(a=='avisotodos'){let n=0;S.mat.forEach(m=>{if(!m.susp&&days(m.vence)<=S.cfg.aviso&&!m.aviso){m.aviso=ymd(T);n++}});save();render();toast(n?n+' avisos enviados (simulado)':'Todos ya tenían aviso');return}
-  if(a=='nueva'){modal(`<form data-f="nueva" style="display:flex;flex-direction:column;gap:14px"><h2 style="font-size:22px">Nueva matrícula</h2><div class="grid2"><label>Apellido y nombre<input name="nombre" required></label><label>DNI<input name="dni" required inputmode="numeric"></label><label>Especialidad<select name="esp">${ESP.map(e=>`<option>${e}</option>`).join('')}</select></label><label>Instituto de formación<select name="inst">${S.inst.map(i=>`<option value="${i.id}">${esc(i.nombre)}</option>`).join('')}</select></label></div><p class="mut sm" style="margin:0">Vence en ${S.cfg.anios} años. Se genera el número, el código de seguridad y el QR.</p><div><button class="p">Emitir matrícula</button></div></form>`);return}
-  if(a=='reset'){try{localStorage.removeItem(KEY)}catch(x){}S=seed();save();render();toast('Demo reiniciada');return}
+  if(a=='nueva'){modal(`<form data-f="nueva" style="display:flex;flex-direction:column;gap:14px"><h2 style="font-size:22px">Nueva matrícula</h2><div class="grid2"><label>Apellido y nombre<input name="nombre" required></label><label>DNI<input name="dni" required inputmode="numeric"></label><label>Especialidad${rubSel('rub')}</label><label>Centro de formación<select name="inst">${S.inst.map(i=>`<option value="${i.id}">${esc(i.nombre)}</option>`).join('')}</select></label></div><p class="mut sm" style="margin:0">Vence en ${S.cfg.anios} años. Se genera el número, el código de seguridad y el QR.</p><div><button class="p">Emitir matrícula</button></div></form>`);return}
+  if(a=='reset'){try{localStorage.removeItem(KEY)}catch(x){}S=seed();S.ses='admin';save();render();toast('Demo reiniciada');return}
 });
 
 document.addEventListener('submit',e=>{
   const f=e.target,k=f.dataset.f;if(!k)return;e.preventDefault();const d=Object.fromEntries(new FormData(f));
-  if(k=='ver')return verify(d.c);
-  if(k=='obs'){const s=S.sol.find(x=>x.id==f.dataset.v);s.estado='observada';s.obs=d.o;save();close();render();toast('Observación enviada al instituto');return}
+  if(k=='ver'){if(view!='verificar'){pendV=d.c;go('verificar')}else verify(d.c);return}
+  if(k=='login'){S.ses=ltab;
+    if(ltab=='portal')S.cur=d.inst||S.cur;
+    if(ltab=='mat'){const u=String(d.u||'').trim().toLowerCase().replace(/\./g,'');const m=S.mat.find(x=>x.dni==u||x.mail==u);if(m)S.me=m.id}
+    save();go(ltab=='admin'?'panel':ltab=='portal'?'portal-solicitudes':'mi-credencial');toast('Ingresaste como '+roleN[ltab].toLowerCase());return}
+  if(k=='obs'){const s=S.sol.find(x=>x.id==f.dataset.v);s.estado='observada';s.obs=d.o;save();close();render();toast('Observación enviada');return}
   if(k=='nueva'){const m=newMat(d,d.inst);save();close();filt='todas';render();cred(m.id);toast('Matrícula '+m.id+' emitida');return}
   if(k=='cfg'){S.cfg.nombre=d.nombre.trim()||S.cfg.nombre;S.cfg.dominio=d.dominio.trim().replace(/^https?:\/\//,'').replace(/\/$/,'')||S.cfg.dominio;S.cfg.anios=Math.max(1,+d.anios||2);S.cfg.aviso=Math.max(1,+d.aviso||30);save();render();toast('Configuración guardada');return}
-  if(k=='inst'){S.inst.push({id:'i'+Date.now(),nombre:d.nombre,ciudad:d.ciudad,hasta:d.hasta,mail:d.mail});save();render();toast('Instituto agregado');return}
-  if(k=='pmat'){const adj=[...f.adj.files].map(x=>x.name);S.sol.unshift({id:'T-'+(S.seqT++),tipo:'matricula',inst:S.cur,fecha:ymd(T),estado:'revision',d:{nombre:d.nombre,dni:d.dni.replace(/\D/g,''),mail:d.mail,tel:d.tel,esp:d.esp,curso:d.curso,adj}});save();location.hash='portal-solicitudes';toast('Solicitud enviada. La institución la va a revisar.');return}
-  if(k=='pcert'){const al=d.alumnos.split(/\n/).map(l=>l.split(/[;,\t]/).map(x=>x.trim())).filter(x=>x[0]&&x[1]&&/\d/.test(x[1])).map(x=>[x[0],x[1].replace(/\D/g,'')]);if(!al.length){toast('Cargá al menos un alumno con su DNI');return}
-    S.sol.unshift({id:'T-'+(S.seqT++),tipo:'certificacion',inst:S.cur,fecha:ymd(T),estado:'revision',d:{curso:d.curso,cierre:d.cierre,docente:d.docente,alumnos:al}});save();location.hash='portal-solicitudes';toast('Lote de '+al.length+' alumnos enviado');return}
+  if(k=='inst'){S.inst.push({id:'i'+Date.now(),nombre:d.nombre,ciudad:d.ciudad,prov:d.prov,hasta:d.hasta,mail:d.mail,tel:''});save();render();toast('Instituto agregado');return}
+  if(k=='pmat'){const adj=[...f.adj.files].map(x=>x.name);S.sol.unshift({id:'T-'+(S.seqT++),tipo:'matricula',inst:S.cur,fecha:ymd(T),estado:'revision',d:{nombre:d.nombre,dni:d.dni.replace(/\D/g,''),mail:d.mail,tel:d.tel,rub:d.rub,curso:d.curso,adj}});save();go('portal-solicitudes');toast('Solicitud enviada. La institución la va a revisar.');return}
+  if(k=='pcert'){const al=d.alumnos.split(/\n/).map(l=>l.split(/[;,\t]/).map(x=>x.trim())).filter(x=>x[0]&&x[1]&&/\d/.test(x[1])).map(x=>[x[0],x[1].replace(/\D/g,'')]);if(!al.length){toast('Cargá al menos un egresado con su DNI');return}
+    const c=S.cursos.find(x=>x.id==d.curso);S.sol.unshift({id:'T-'+(S.seqT++),tipo:'certificacion',inst:S.cur,fecha:ymd(T),estado:'revision',d:{curso:c.n,rub:c.rub,cierre:d.cierre,docente:d.docente,alumnos:al}});save();go('portal-solicitudes');toast('Lote de '+al.length+' egresados enviado');return}
+  if(k=='misdatos'){const m=me();m.mail=d.mail;m.tel=d.tel;m.ciudad=d.ciudad;m.prov=d.prov;m.pub=!!d.pub;save();render();toast('Datos guardados');return}
 });
 
-document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;const p=e.target.selectionStart;render();const i=$('#q');i.focus();i.setSelectionRange(p,p)}});
+const keep=(id,fn)=>document.addEventListener('input',e=>{if(e.target.id==id){fn(e.target.value);const p=e.target.selectionStart;render();const i=document.getElementById(id);if(i){i.focus();i.setSelectionRange(p,p)}}});
+keep('q',v=>q=v);keep('pc',v=>pq.c=v);keep('pcert',v=>pq.cert=v);keep('prq',v=>pq.prof=v);
 document.addEventListener('change',e=>{
-  if(e.target.id=='curinst'){S.cur=e.target.value;save();render()}
-  if(e.target.id=='csv'&&e.target.files[0]){const r=new FileReader();r.onload=()=>{const ta=document.querySelector('textarea[name=alumnos]');ta.value=String(r.result).split(/\r?\n/).filter(l=>/\d{6,}/.test(l)).map(l=>l.split(/[;,\t]/).slice(0,2).join('; ')).join('\n')};r.readAsText(e.target.files[0])}
+  const id=e.target.id;
+  if(id=='pp'){pq.p=e.target.value;render()}
+  if(id=='prr'){pq.profR=e.target.value;render()}
+  if(id=='prp'){pq.profP=e.target.value;render()}
+  if(id=='csv'&&e.target.files[0]){const r=new FileReader();r.onload=()=>{const ta=document.querySelector('textarea[name=alumnos]');ta.value=String(r.result).split(/\r?\n/).filter(l=>/\d{6,}/.test(l)).map(l=>l.split(/[;,\t]/).slice(0,2).join('; ')).join('\n')};r.readAsText(e.target.files[0])}
 });
 document.addEventListener('keydown',e=>{if(e.key=='Escape')close()});
-const route=()=>{const h=location.hash.slice(1);view=V[h]?h:'panel';close();render();window.scrollTo(0,0);if(view=='verificar'&&pendV){$('#vc').value=pendV;verify(pendV);pendV=null}};
+const route=()=>{const h=location.hash.slice(1);view=(P[h]||V[h])?h:'inicio';
+  const a=area(view);if(a!='pub'&&S.ses!=a){if(!S.ses||S.ses!=a){ltab=a;view='ingresar'}}
+  close();render();window.scrollTo(0,0);
+  if(view=='verificar'&&pendV){$('#vc').value=pendV;verify(pendV);pendV=null}};
 addEventListener('hashchange',route);
 route();
 }
