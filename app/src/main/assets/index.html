@@ -175,13 +175,13 @@ S.onpointerup=S.onpointerleave=S.onpointercancel=()=>clearTimeout(tt);
 addEventListener('contextmenu',e=>e.preventDefault());
 
 /* ---------- ajustes ocultos: mantener apretada la esquina de arriba a la izquierda ---------- */
-const OP={dedo:'abajo',vuelve:true,siempre:true};try{Object.assign(OP,JSON.parse(localStorage.getItem('arana-op')||'{}'))}catch(e){}
+const OP={dedo:'derecha',vuelve:true,siempre:true};try{Object.assign(OP,JSON.parse(localStorage.getItem('arana-op2')||'{}'))}catch(e){}
 let t2=0;const S2=$('secreto2');
 S2.onpointerdown=()=>{if(vista==='camara')t2=setTimeout(()=>{
   document.querySelectorAll('[name=dedo]').forEach(r=>r.checked=r.value===OP.dedo);$('opVuelve').checked=OP.vuelve;$('opSiempre').checked=OP.siempre;$('panel').hidden=false},1000)};
 S2.onpointerup=S2.onpointerleave=S2.onpointercancel=()=>clearTimeout(t2);
 $('cerrarP').onclick=()=>{OP.dedo=document.querySelector('[name=dedo]:checked').value;OP.vuelve=$('opVuelve').checked;OP.siempre=$('opSiempre').checked;armada=true;
-  try{localStorage.setItem('arana-op',JSON.stringify(OP))}catch(e){}$('panel').hidden=true};
+  try{localStorage.setItem('arana-op2',JSON.stringify(OP))}catch(e){}$('panel').hidden=true};
 
 /* ---------- el dedo: un índice renderizado en 3D, que toma el color de piel de la foto ----------
    Modelo de mano: WebXR Input Profiles, Copyright (c) 2019 Amazon, licencia MIT. */
