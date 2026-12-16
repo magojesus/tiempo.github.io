@@ -1,5 +1,5 @@
 // Guarda la app en el teléfono para que abra sin internet
-const C='arana-3',L=['./','index.html','manifest.webmanifest','icono-180.png','icono-192.png','icono-512.png'];
+const C='arana-4',L=['./','index.html','manifest.webmanifest','icono-180.png','icono-192.png','icono-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(L)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('arana-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
