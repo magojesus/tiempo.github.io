@@ -1,0 +1,10 @@
+ARAÑA - cómo sacar el APK
+
+Opción 1: GitHub (no hay que instalar nada)
+1. Creá un repositorio nuevo, por ejemplo "arana-android".
+2. Subí TODO el contenido de esta carpeta, incluida la carpeta .github.
+3. Entrá en la pestaña Actions y esperá a que "Armar APK" termine en verde.
+4. Abrí esa ejecución y bajá "Arana-apk". Adentro del zip está Arana.apk.
+
+Opción 2: Android Studio
+Abrí esta carpeta y elegí Build > Build APK(s).

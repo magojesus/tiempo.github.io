@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Araña</title>
+<meta name="claude:search" content="App de cámara para el celular con una sorpresa: se le saca una foto a la palma de la mano y una araña negra entra caminando desde arriba, se queda dos segundos en el centro, se va mientras el teléfono vibra y después vuelve a cruzar la mano de abajo hacia arriba. Pantalla negra con botón de disparo, como la cámara del teléfono.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta name="apple-mobile-web-app-title" content="Araña">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;background:#000;color:#fff;font:16px/1.4 system-ui,-apple-system,Roboto,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
+#app{position:fixed;inset:0;overflow:hidden;background:#000}
+video,canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+video{object-fit:cover}
+video.espejo{transform:scaleX(-1)}
+#fx{pointer-events:none}
+[hidden]{display:none!important}
+#grilla{position:absolute;inset:0;pointer-events:none;opacity:.22;background:
+ linear-gradient(90deg,transparent calc(33.33% - .5px),#fff calc(33.33% - .5px),#fff calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),#fff calc(66.66% - .5px),#fff calc(66.66% + .5px),transparent calc(66.66% + .5px)),
+ linear-gradient(transparent calc(33.33% - .5px),#fff calc(33.33% - .5px),#fff calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),#fff calc(66.66% - .5px),#fff calc(66.66% + .5px),transparent calc(66.66% + .5px))}
+#aviso{position:absolute;left:32px;right:32px;top:40%;text-align:center;color:#d8d8d8;text-wrap:balance}
+#barra{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;padding:22px 20px calc(30px + env(safe-area-inset-bottom));background:rgba(0,0,0,.42)}
+button{appearance:none;border:0;padding:0;margin:0;background:none;color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid #6bb1ff;outline-offset:3px}
+#disparo{width:76px;height:76px;border-radius:50%;border:4px solid #fff;display:grid;place-items:center}
+#disparo::after{content:"";width:60px;height:60px;border-radius:50%;background:#fff;transition:transform .12s}
+#disparo:active::after{transform:scale(.88)}
+#galeria{width:50px;height:50px;border-radius:50%;background:#2a2a2a center/cover;border:2px solid rgba(255,255,255,.75);display:grid;place-items:center}
+#girar{width:50px;height:50px;border-radius:50%;background:rgba(60,60,60,.7);display:grid;place-items:center}
+#volver{position:absolute;left:10px;top:calc(10px + env(safe-area-inset-top));width:48px;height:48px;display:grid;place-items:center;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
+#flash{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+#secreto{position:absolute;right:0;top:0;width:96px;height:120px}
+#punto{position:absolute;right:16px;top:calc(16px + env(safe-area-inset-top));width:6px;height:6px;border-radius:50%;background:#fff;opacity:0;pointer-events:none;transition:opacity .2s}
+#punto.si{opacity:.8}
+</style>
+</head>
+<body>
+<div id="app">
+  <video id="video" playsinline muted autoplay hidden></video>
+  <div id="grilla" hidden></div>
+  <p id="aviso" hidden>Tocá el botón y sacale una foto a la palma de la mano</p>
+  <canvas id="foto" hidden></canvas>
+  <canvas id="fx" hidden></canvas>
+  <div id="secreto"></div><i id="punto"></i>
+  <button id="volver" aria-label="Volver a la cámara" hidden><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div id="barra">
+    <button id="galeria" aria-label="Elegir una foto de la galería"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 17l5-5 4 4 4-5 5 6"/></svg></button>
+    <button id="disparo" aria-label="Sacar foto"></button>
+    <button id="girar" aria-label="Cambiar de cámara"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 0 1 14-4.5L20 9M20 4v5h-5M20 13a8 8 0 0 1-14 4.5L4 15M4 20v-5h5"/></svg></button>
+  </div>
+  <div id="flash"></div>
+  <input id="inCam" type="file" accept="image/*" capture="environment" hidden>
+  <input id="inGal" type="file" accept="image/*" hidden>
+</div>
+<script>
+{
+/* ======== AJUSTES: cambiá estos números a gusto ======== */
+const ESPERA   = 1.3;   // segundos con la foto quieta antes de que entre
+const ENTRADA  = 2.6;   // segundos que tarda en llegar al centro
+const QUIETA   = 2.0;   // segundos que se queda en la palma
+const SALIDA   = 1.0;   // segundos que tarda en irse
+const VUELVE   = true;  // true: vuelve a aparecer desde abajo · false: no vuelve
+const AFUERA   = 1.5;   // segundos que pasan hasta que vuelve
+const ENTRADA2 = 2.0;   // segundos que tarda en volver a la palma
+const QUIETA2  = 1.2;   // segundos que se queda la segunda vez
+const SALIDA2  = 0.9;   // segundos que tarda en irse por arriba
+const TAMANO   = 0.56;  // largo de la araña respecto del ancho de la pantalla
+const VIBRA    = [80,40,80,40,80,40,350]; // milisegundos: vibra, pausa, vibra...
+/* ======================================================= */
+
+const $=i=>document.getElementById(i);
+const video=$('video'),foto=$('foto'),fx=$('fx'),F=foto.getContext('2d'),X=fx.getContext('2d');
+let flujo=null,lado='environment',armada=true,vista='camara',raf=0,fuente=null,tinte=[90,70,60];
+
+/* ---------- cámara ---------- */
+async function abrir(){
+  cerrar();
+  try{
+    flujo=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:lado},width:{ideal:1920},height:{ideal:1080}}});
+    if(vista!=='camara'){cerrar();return}
+    video.srcObject=flujo;video.className=lado==='user'?'espejo':'';
+    await video.play().catch(()=>{});
+  }catch(e){flujo=null}
+  pintarCamara();
+}
+function cerrar(){if(flujo)flujo.getTracks().forEach(t=>t.stop());flujo=null}
+function pintarCamara(){
+  const c=vista==='camara';
+  video.hidden=$('grilla').hidden=!(c&&flujo);
+  $('aviso').hidden=!(c&&!flujo);
+  $('barra').hidden=!c;$('girar').style.visibility=flujo?'visible':'hidden';
+  foto.hidden=fx.hidden=$('volver').hidden=c;
+}
+$('disparo').onclick=()=>{
+  if(flujo&&video.videoWidth){
+    const c=document.createElement('canvas');c.width=video.videoWidth;c.height=video.videoHeight;
+    const g=c.getContext('2d');if(lado==='user'){g.translate(c.width,0);g.scale(-1,1)}
+    g.drawImage(video,0,0);
+    $('flash').animate([{opacity:1},{opacity:0}],{duration:220});
+    mostrar(c);
+  }else $('inCam').click();
+};
+$('galeria').onclick=()=>$('inGal').click();
+$('girar').onclick=()=>{lado=lado==='user'?'environment':'user';abrir()};
+for(const id of ['inCam','inGal'])$(id).onchange=e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const im=new Image(),u=URL.createObjectURL(f);
+  im.onload=()=>{mostrar(im);setTimeout(()=>URL.revokeObjectURL(u),500)};
+  im.src=u;
+};
+$('volver').onclick=()=>{cancelAnimationFrame(raf);vista='camara';pintarCamara();abrir()};
+document.addEventListener('visibilitychange',()=>{if(vista==='camara'){document.hidden?cerrar():abrir()}});
+
+/* ---------- foto ---------- */
+let W=0,H=0,esc=1;
+function medir(){
+  const d=Math.min(devicePixelRatio||1,2.5),r=$('app').getBoundingClientRect();
+  W=Math.round(r.width*d);H=Math.round(r.height*d);
+  foto.width=fx.width=W;foto.height=fx.height=H;
+  esc=Math.min(W,H)*TAMANO/360;
+}
+function dibujarFoto(){
+  const w=fuente.naturalWidth||fuente.width,h=fuente.naturalHeight||fuente.height;
+  const k=Math.max(W/w,H/h);
+  F.imageSmoothingQuality='high';
+  F.drawImage(fuente,(W-w*k)/2,(H-h*k)/2,w*k,h*k);
+}
+function mostrar(src){
+  vista='foto';pintarCamara();medir();
+  // copia propia, por si la imagen original se libera
+  const w=src.naturalWidth||src.width,h=src.naturalHeight||src.height,k=Math.min(1,2600/Math.max(w,h));
+  const c=document.createElement('canvas');c.width=w*k;c.height=h*k;c.getContext('2d').drawImage(src,0,0,c.width,c.height);
+  fuente=c;cerrar();dibujarFoto();X.clearRect(0,0,W,H);
+  // color medio del centro de la foto, para que la araña tome esa luz
+  const m=document.createElement('canvas');m.width=m.height=8;const g=m.getContext('2d');
+  g.drawImage(foto,W*.2,H*.3,W*.6,H*.4,0,0,8,8);
+  const p=g.getImageData(0,0,8,8).data;tinte=[0,0,0];
+  for(let i=0;i<p.length;i+=4)for(let j=0;j<3;j++)tinte[j]+=p[i+j]/64;
+  const t=document.createElement('canvas');t.width=t.height=100;
+  t.getContext('2d').drawImage(foto,0,(H-W)/2,W,W,0,0,100,100);
+  $('galeria').style.backgroundImage=`url(${t.toDataURL('image/jpeg',.8)})`;$('galeria').innerHTML='';
+  if(armada)soltar();
+}
+addEventListener('resize',()=>{if(vista==='foto'&&fuente){medir();dibujarFoto()}});
+
+/* ---------- gesto secreto: volver a armarla ---------- */
+let tt=0;const S=$('secreto');
+S.onpointerdown=()=>{tt=setTimeout(()=>{armada=true;navigator.vibrate?.(35);$('punto').className='si';setTimeout(()=>$('punto').className='',700)},1000)};
+S.onpointerup=S.onpointerleave=S.onpointercancel=()=>clearTimeout(tt);
+addEventListener('contextmenu',e=>e.preventDefault());
+
+/* ---------- piezas de la araña (dibujadas una sola vez) ---------- */
+let sem=7;const R=()=>(sem=(sem*16807)%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*R();
+const Q=3; // resolución de las piezas
+function lienzo(w,h){const c=document.createElement('canvas');c.width=w*Q;c.height=h*Q;const g=c.getContext('2d');g.scale(Q,Q);g.lineCap='round';return[c,g]}
+const PELO=['#050404','#0c0a0a','#191515','#2c2624','#463e3b','#6a605c'];
+function pelo(g,x,y,a,l,w,claro){
+  g.strokeStyle=PELO[Math.min(5,Math.floor(Math.pow(R(),claro?1.1:2)*6))];g.globalAlpha=rr(.3,.85);g.lineWidth=w;
+  g.beginPath();g.moveTo(x,y);const b=a+rr(-.35,.35);
+  g.quadraticCurveTo(x+Math.cos(a)*l*.5,y+Math.sin(a)*l*.5,x+Math.cos(b)*l,y+Math.sin(b)*l);g.stroke();g.globalAlpha=1;
+}
+/* tramo de pata: nace en (P,P) y va hacia +x */
+const P=12;
+function tramo(L,a,b,bulto){
+  const[c,g]=lienzo(L+P*2,P*2+4),cy=P+2;
+  const an=t=>{ // semiancho a lo largo
+    const base=a+(b-a)*t+bulto*Math.sin(Math.PI*Math.min(1,t*1.15));
+    return base*Math.min(1,Math.sqrt(Math.max(0,(t*L+2.5)/7)),Math.sqrt(Math.max(0,((1-t)*L+2)/5)));
+  };
+  g.beginPath();
+  for(let i=0;i<=40;i++)g.lineTo(P+L*i/40,cy-an(i/40));
+  for(let i=40;i>=0;i--)g.lineTo(P+L*i/40,cy+an(i/40));
+  g.closePath();
+  const m=Math.max(a,b)+bulto,q=g.createLinearGradient(0,cy-m,0,cy+m);
+  q.addColorStop(0,'#0a0808');q.addColorStop(.36,'#322b29');q.addColorStop(.55,'#1d1817');q.addColorStop(1,'#050404');
+  g.fillStyle=q;g.fill();
+  for(let i=0;i<L*8;i++){
+    const t=R(),s=rr(-1,1),w=an(t);
+    pelo(g,P+t*L,cy+s*w,s*.55,rr(2.5,5),rr(.25,.6),Math.abs(s+.25)<.3);
+  }
+  for(let i=0;i<L*2.2;i++){ // pelitos que sobresalen
+    const t=rr(.04,1),s=R()<.5?-1:1;
+    pelo(g,P+t*L,cy+s*an(t)*.9,s*rr(.5,1.1),rr(2.5,5.5),.28,false);
+  }
+  return c;
+}
+let PZ=null;
+function piezas(){
+  const femur=tramo(54,8.2,8,1.7),tibia=tramo(64,7.6,6.6,1.3),tarso=tramo(58,6.2,5.2,.6),
+        pf=tramo(17,4.6,4.2,.5),pt=tramo(19,4,3.6,.5);
+  // abdomen: centro (60,75)
+  const[ab,g]=lienzo(120,150);
+  let q=g.createRadialGradient(54,52,4,60,76,62);
+  q.addColorStop(0,'#4a4341');q.addColorStop(.28,'#2b2523');q.addColorStop(.65,'#151111');q.addColorStop(1,'#050404');
+  g.fillStyle=q;g.beginPath();
+  g.moveTo(60,18);g.bezierCurveTo(92,18,101,52,100,82);g.bezierCurveTo(99,112,80,133,60,133);
+  g.bezierCurveTo(40,133,21,112,20,82);g.bezierCurveTo(19,52,28,18,60,18);g.fill();
+  for(let i=0;i<3600;i++){
+    const a=rr(0,6.283),r=Math.sqrt(R()),x=60+Math.cos(a)*39*r,y=76+Math.sin(a)*56*r;
+    pelo(g,x,y,Math.PI/2-(x-60)/39*.5,rr(3,7),rr(.25,.65),y<70&&r<.6);
+  }
+  for(let i=0;i<420;i++){
+    const a=rr(0,6.283),x=60+Math.cos(a)*38.5,y=76+Math.sin(a)*55.5;
+    pelo(g,x,y,Math.atan2(Math.sin(a)+.7,Math.cos(a)),rr(3,7),.3,false);
+  }
+  g.globalCompositeOperation='source-atop'; // sombreado final de volumen
+  q=g.createRadialGradient(54,54,10,60,76,60);q.addColorStop(0,'rgba(150,140,138,.16)');q.addColorStop(.4,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.72)');
+  g.fillStyle=q;g.fillRect(0,0,120,150);
+  // cefalotórax: centro (45,50), frente hacia arriba
+  const[ce,h]=lienzo(90,100);
+  for(const s of[-1,1]){ // quelíceros
+    q=h.createRadialGradient(45+s*7,17,1,45+s*7,20,11);q.addColorStop(0,'#3a3230');q.addColorStop(1,'#080606');
+    h.fillStyle=q;h.beginPath();h.ellipse(45+s*7.5,19,6.8,10,s*.12,0,7);h.fill();
+    for(let i=0;i<150;i++)pelo(h,45+s*7.5+rr(-6,6),19+rr(-8,6),-Math.PI/2+s*.2,rr(2,5),.35,false);
+  }
+  q=h.createRadialGradient(42,44,3,45,52,36);
+  q.addColorStop(0,'#5a5352');q.addColorStop(.35,'#332d2c');q.addColorStop(.75,'#171313');q.addColorStop(1,'#060505');
+  h.fillStyle=q;h.beginPath();
+  h.moveTo(45,19);h.bezierCurveTo(60,19,63,28,65,38);h.bezierCurveTo(75,48,74,68,63,79);
+  h.bezierCurveTo(54,87,36,87,27,79);h.bezierCurveTo(16,68,15,48,25,38);h.bezierCurveTo(27,28,30,19,45,19);h.fill();
+  h.strokeStyle='rgba(0,0,0,.5)';h.lineWidth=1.5; // surcos
+  for(const a of[.35,.95,1.6,2.2])for(const s of[-1,1]){h.beginPath();h.moveTo(45+s*2,57);h.quadraticCurveTo(45+s*14*Math.sin(a),57-12*Math.cos(a),45+s*25*Math.sin(a),57-25*Math.cos(a));h.stroke()}
+  h.fillStyle='rgba(0,0,0,.65)';h.beginPath();h.ellipse(45,57,2,5,0,0,7);h.fill();
+  for(let i=0;i<1300;i++){
+    const a=rr(0,6.283),r=Math.sqrt(R()),x=45+Math.cos(a)*27*r,y=53+Math.sin(a)*31*r;
+    pelo(h,x,y,Math.atan2(y-57,x-45)+rr(-.4,.4),rr(2,4.5),rr(.2,.5),y<50);
+  }
+  h.fillStyle='#020202';for(const[x,y,r]of[[-4,25,2.5],[4,25,2.5],[-9.5,27,1.7],[9.5,27,1.7],[-5,30.5,1.6],[5,30.5,1.6]]){
+    h.fillStyle='#020202';h.beginPath();h.arc(45+x,y,r,0,7);h.fill();
+    h.fillStyle='rgba(255,255,255,.75)';h.beginPath();h.arc(45+x-r*.3,y-r*.35,r*.3,0,7);h.fill();
+  }
+  PZ={femur,tibia,tarso,pf,pt,ab,ce};
+}
+
+/* ---------- cuerpo y patas: medidas tomadas de la foto ---------- */
+const PATAS=[ // cadera x,y · pie x,y · grupo de paso
+  [-15,-46,-90,-164,0],[-17,-32,-141,-120,1],[-17,-19,-133,130,0],[-13,-8,-72,180,1],
+  [15,-46,76,-178,1],[17,-32,130,-142,0],[17,-19,130,104,1],[13,-8,84,168,0]];
+const suave=t=>t*t*(3-2*t);
+let A=null;
+// ida: de arriba hacia abajo · vuelta: lo mismo, girado media vuelta
+const IDA={e:ENTRADA,q:QUIETA,s:SALIDA,g:1},VUELTA={e:ENTRADA2,q:QUIETA2,s:SALIDA2,g:-1};
+const dura=D=>D.e+D.q+D.s;
+function soltar(){
+  if(!PZ)piezas();
+  const u=1/esc,alto=H*u;
+  armada=false; // una sola vez
+  A={t0:0,ult:0,D:IDA,x:-12,y:-alto/2-230,ang:Math.PI,vibro:false,
+     ini:-alto/2-230,fin:alto/2+260,pies:null,turno:0,fase:0};
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(cuadro);
+}
+/* avance a los tirones, como caminan de verdad */
+function avance(t){const n=t+ .045*Math.sin(t*Math.PI*6)*(1-t);return 1-Math.pow(1-Math.max(0,Math.min(1,n)),1.35)}
+function lugar(t){
+  const D=A.D;
+  if(t<D.e){const p=avance(t/D.e),y=A.ini*(1-p);
+    return{x:Math.sin(p*5.2)*26*(1-p)-14*(1-p),y,g:Math.cos(p*5.2)*-.13*(1-p)+.05*p}}
+  t-=D.e;
+  if(t<D.q)return{x:0,y:0,g:.05+ .16*suave(Math.max(0,Math.min(1,(t-D.q*.68)/.16)))};
+  t=(t-D.q)/D.s;const p=Math.pow(t,1.45);
+  return{x:-70*p*Math.min(1,t*1.4),y:A.fin*p,g:.21-.1*t};
+}
+function mundo(x,y,c){const s=Math.sin(A.ang),k=Math.cos(A.ang);return[c.x+x*k-y*s,c.y+x*s+y*k]}
+function cuadro(ms){
+  if(!A.t0)A.t0=A.ult=ms;
+  const T=(ms-A.t0)/1000;
+  let t=T-ESPERA;
+  if(t<0){A.ult=ms;raf=requestAnimationFrame(cuadro);return}
+  if(A.D===IDA&&t>=dura(IDA)){
+    X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,W,H);
+    if(!VUELVE){A=null;return}
+    if(t<dura(IDA)+AFUERA){A.ult=ms;raf=requestAnimationFrame(cuadro);return}
+    A.D=VUELTA;A.vibro=false;A.pies=null;A.x=0;A.y=-A.ini;
+  }
+  if(A.D===VUELTA)t-=dura(IDA)+AFUERA;
+  // vibra justo cuando empieza a salir de la pantalla
+  if(!A.vibro&&t>=A.D.e+A.D.q+A.D.s*.72){A.vibro=true;navigator.vibrate?.(VIBRA)}
+  if(t>=dura(A.D)){X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,W,H);A=null;return}
+  let dt=Math.min(.05,(ms-A.ult)/1000);A.ult=ms;
+  const n=3;for(let i=n-1;i>=0;i--)mover(t-dt*i/n,dt/n);
+  pintar(t);
+  raf=requestAnimationFrame(cuadro);
+}
+function mover(t,dt){
+  const l=lugar(Math.max(0,t)),sg=A.D.g;l.x*=sg;l.y*=sg;const vx=dt?(l.x-A.x)/dt:0,vy=dt?(l.y-A.y)/dt:0,v=Math.min(2600,Math.hypot(vx,vy));
+  A.x=l.x;A.y=l.y;A.v=v;A.ang=(sg>0?Math.PI:0)+l.g+Math.sin(t*23)*.014*Math.min(1,v/200);
+  if(!A.pies)A.pies=PATAS.map(p=>{const[x,y]=mundo(p[2],p[3],A);return{x,y,k:1,ax:x,ay:y,bx:x,by:y,z:0}});
+  const dur=Math.max(.05,Math.min(.13,62/(v+1)+.03));
+  const mvx=v?vx/Math.hypot(vx,vy)*v:0,mvy=v?vy/Math.hypot(vx,vy)*v:0;
+  const volando=[0,0];A.pies.forEach((f,i)=>{if(f.k<1)volando[PATAS[i][4]]++});
+  let peor=[0,0];
+  A.pies.forEach((f,i)=>{const p=PATAS[i],[x,y]=mundo(p[2],p[3],A);f.rx=x;f.ry=y;f.e=Math.hypot(x-f.x,y-f.y);if(f.k>=1)peor[p[4]]=Math.max(peor[p[4]],f.e)});
+  const lim=14+Math.min(26,v*.04);
+  if(!volando[0]&&!volando[1]){
+    const gr=peor[0]>peor[1]?0:1;
+    if(peor[gr]>lim)A.pies.forEach((f,i)=>{if(PATAS[i][4]===gr&&f.e>4){f.k=-((i*37%5)/5)*.22;f.ax=f.x;f.ay=f.y}});
+  }
+  A.pies.forEach(f=>{
+    if(f.k>=1){f.z=0;return}
+    f.k=Math.min(1,f.k+dt/dur);const k=Math.max(0,f.k),s=suave(k);
+    const ad=Math.min(48,v*dur*.85),h=v||1; // apoya un poco más adelante
+    f.bx=f.rx+mvx/h*ad;f.by=f.ry+mvy/h*ad;
+    f.x=f.ax+(f.bx-f.ax)*s;f.y=f.ay+(f.by-f.ay)*s;f.z=Math.sin(k*Math.PI)*16;
+  });
+  // quieta: tantea con una pata delantera y reacomoda otra
+  const q=t-A.D.e,tic=(i,a,d,dx,dy)=>{if(q>a&&q<a+d){const f=A.pies[i],k=Math.sin((q-a)/d*Math.PI),[x,y]=mundo(PATAS[i][2]+dx*k,PATAS[i][3]+dy*k,A);if(f.k>=1){f.x+=(x-f.x)*Math.min(1,dt*30);f.y+=(y-f.y)*Math.min(1,dt*30);f.z=k*14}}};
+  tic(4,.45,.5,14,-12);tic(1,.95,.3,-8,-10);
+}
+function pata(i){
+  const p=PATAS[i],f=A.pies[i],lado=p[0]<0?-1:1,[hx,hy]=mundo(p[0],p[1],A);
+  let dx=f.x-hx,dy=f.y-hy,d=Math.hypot(dx,dy)||1;
+  const a=60,b=120*(1-f.z*.004);let k=1;
+  if(d>(a+b)*.985)k=d/((a+b)*.985);
+  if(d<b-a+6)d=b-a+6;
+  const A1=a*k,B1=b*k,c=Math.max(-1,Math.min(1,(A1*A1+d*d-B1*B1)/(2*A1*d))),an=Math.acos(c),base=Math.atan2(dy,dx);
+  // rodilla hacia afuera del cuerpo
+  const ex=Math.cos(A.ang)*lado,ey=Math.sin(A.ang)*lado;
+  const u=[base+an,base-an].map(q=>[q,Math.cos(q)*ex+Math.sin(q)*ey]).sort((m,n)=>n[1]-m[1])[0][0];
+  const rx=hx+Math.cos(u)*A1,ry=hy+Math.sin(u)*A1;
+  // segundo quiebre, más suave, a mitad de la canilla
+  const tx=f.x-rx,ty=f.y-ry,tl=Math.hypot(tx,ty)||1;let nx=-ty/tl,ny=tx/tl;
+  if(nx*ex+ny*ey<0){nx=-nx;ny=-ny}
+  const mx=rx+tx*.52+nx*5,my=ry+ty*.52+ny*5;
+  return{h:[hx,hy,12],r:[rx,ry,30+f.z*.5],m:[mx,my,20+f.z*.8],f:[f.x,f.y,f.z]};
+}
+function pieza(img,p,q,L){
+  const a=Math.atan2(q[1]-p[1],q[0]-p[0]),d=Math.hypot(q[0]-p[0],q[1]-p[1]);
+  X.save();X.translate(p[0],p[1]);X.rotate(a);X.scale((d+5)/L,1);
+  X.drawImage(img,-P-2,-P-2,img.width/Q,img.height/Q);X.restore();
+}
+let som=null,SX;
+function pintar(t){
+  X.setTransform(1,0,0,1,0,0);X.globalCompositeOperation='source-over';X.globalAlpha=1;X.clearRect(0,0,W,H);
+  const base=()=>X.setTransform(esc,0,0,esc,W/2,H/2);base();
+  X.imageSmoothingQuality='high';
+  const ps=PATAS.map((_,i)=>pata(i)),q=t-A.D.e;
+  // palpos
+  for(const s of[-1,1]){
+    const o=Math.sin(t*(A.v>30?22:7)+s)*(q>0&&q<A.D.q?3.2:1.6);
+    const a=mundo(s*12,-66,A),b=mundo(s*17,-76+o*.5,A),c=mundo(s*14+s*o*.4,-90+o,A);
+    pieza(PZ.pf,a,b,17);pieza(PZ.pt,b,c,19);
+  }
+  for(const i of[3,7,2,6,1,5,0,4]){const p=ps[i];pieza(PZ.tarso,p.m,p.f,58);pieza(PZ.tibia,p.r,p.m,64);pieza(PZ.femur,p.h,p.r,54)}
+  // cuerpo
+  X.save();X.translate(A.x,A.y);X.rotate(A.ang);
+  const re=1+Math.sin(t*5)*.008;
+  X.save();X.translate(0,52);X.rotate(Math.sin(t*19)*.02*Math.min(1,A.v/200));X.scale(re,re);X.drawImage(PZ.ab,-60,-76,120,150);X.restore();
+  X.drawImage(PZ.ce,-45,-88,90,100);X.restore();
+  // toma un poco de la luz de la foto
+  X.setTransform(1,0,0,1,0,0);X.globalCompositeOperation='source-atop';
+  const lum=(tinte[0]+tinte[1]+tinte[2])/765;
+  X.fillStyle=`rgba(${tinte.map(v=>v|0).join()},${(.02+.07*lum).toFixed(3)})`;X.fillRect(0,0,W,H);
+  // sombra: a baja resolución, así queda difusa
+  const K=7;if(!som||som.width!==Math.ceil(W/K)||som.height!==Math.ceil(H/K)){som=document.createElement('canvas');som.width=Math.ceil(W/K);som.height=Math.ceil(H/K);SX=som.getContext('2d')}
+  SX.setTransform(1,0,0,1,0,0);SX.clearRect(0,0,som.width,som.height);
+  SX.setTransform(esc/K,0,0,esc/K,som.width/2,som.height/2);SX.lineCap=SX.lineJoin='round';
+  const Lx=.42,Ly=.62,o=p=>[p[0]+p[2]*Lx,p[1]+p[2]*Ly];
+  for(const[w,al]of[[30,.07],[19,.12],[10,.2]]){
+    SX.strokeStyle=`rgba(18,8,4,${al})`;SX.fillStyle=SX.strokeStyle;
+    for(const p of ps){SX.lineWidth=w;SX.beginPath();SX.moveTo(...o(p.h));SX.lineTo(...o(p.r));SX.lineTo(...o(p.m));SX.lineTo(...o(p.f));SX.stroke()}
+    SX.save();SX.translate(A.x+24*Lx,A.y+24*Ly);SX.rotate(A.ang);
+    SX.beginPath();SX.ellipse(0,52,32+w*.55,48+w*.55,0,0,7);SX.fill();SX.beginPath();SX.ellipse(0,-35,18+w*.5,26+w*.5,0,0,7);SX.fill();SX.restore();
+  }
+  X.globalCompositeOperation='destination-over';X.drawImage(som,0,0,som.width*K,som.height*K);
+  X.globalCompositeOperation='source-over';
+}
+pintarCamara();abrir();
+try{navigator.serviceWorker?.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
