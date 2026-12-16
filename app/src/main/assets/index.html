@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Araña</title>
-<meta name="claude:search" content="App de cámara para el celular con una sorpresa: se le saca una foto a la palma de la mano y una araña negra entra caminando desde arriba, se queda dos segundos en el centro, se va mientras el teléfono vibra y después vuelve a cruzar la mano de abajo hacia arriba. Pantalla negra con botón de disparo, como la cámara del teléfono.">
+<meta name="claude:search" content="App de cámara para el celular con una sorpresa: se le saca una foto a la palma de la mano y una araña negra entra caminando desde arriba, se queda dos segundos en el centro, un dedo del mismo color de piel la espanta, se va mientras el teléfono vibra y después vuelve a cruzar la mano de abajo hacia arriba. Pantalla negra con botón de disparo, como la cámara del teléfono.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.webmanifest">
@@ -38,6 +38,11 @@ button:focus-visible{outline:3px solid #6bb1ff;outline-offset:3px}
 #volver{position:absolute;left:10px;top:calc(10px + env(safe-area-inset-top));width:48px;height:48px;display:grid;place-items:center;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
 #flash{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
 #secreto{position:absolute;right:0;top:0;width:96px;height:120px}
+#secreto2{position:absolute;left:0;top:0;width:96px;height:120px}
+#panel{position:absolute;inset:0;background:#111;padding:calc(28px + env(safe-area-inset-top)) 22px 28px;overflow:auto}
+#panel h1{font-size:22px;margin:0 0 18px}#panel fieldset{border:0;padding:0;margin:0 0 22px}#panel legend{font-weight:600;margin-bottom:8px}
+#panel label{display:flex;align-items:center;gap:12px;min-height:46px;border-bottom:1px solid #333}#panel input{width:22px;height:22px;accent-color:#e2321c;margin:0}
+#cerrarP{background:#e2321c;border-radius:14px;min-height:50px;width:100%;font:600 17px system-ui,sans-serif}
 #punto{position:absolute;right:16px;top:calc(16px + env(safe-area-inset-top));width:6px;height:6px;border-radius:50%;background:#fff;opacity:0;pointer-events:none;transition:opacity .2s}
 #punto.si{opacity:.8}
 </style>
@@ -50,6 +55,7 @@ button:focus-visible{outline:3px solid #6bb1ff;outline-offset:3px}
   <canvas id="foto" hidden></canvas>
   <canvas id="fx" hidden></canvas>
   <div id="secreto"></div><i id="punto"></i>
+  <div id="secreto2"></div>
   <button id="volver" aria-label="Volver a la cámara" hidden><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div id="barra">
     <button id="galeria" aria-label="Elegir una foto de la galería"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 17l5-5 4 4 4-5 5 6"/></svg></button>
@@ -57,6 +63,17 @@ button:focus-visible{outline:3px solid #6bb1ff;outline-offset:3px}
     <button id="girar" aria-label="Cambiar de cámara"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 0 1 14-4.5L20 9M20 4v5h-5M20 13a8 8 0 0 1-14 4.5L4 15M4 20v-5h5"/></svg></button>
   </div>
   <div id="flash"></div>
+  <div id="panel" hidden>
+    <h1>Ajustes de la araña</h1>
+    <fieldset><legend>El dedo que la espanta entra</legend>
+      <label><input type="radio" name="dedo" value="abajo">Desde abajo</label>
+      <label><input type="radio" name="dedo" value="derecha">Desde la derecha</label>
+      <label><input type="radio" name="dedo" value="izquierda">Desde la izquierda</label>
+      <label><input type="radio" name="dedo" value="no">Sin dedo, se va sola</label></fieldset>
+    <fieldset><legend>Después de irse</legend>
+      <label><input type="checkbox" id="opVuelve">La araña vuelve a aparecer</label></fieldset>
+    <button id="cerrarP">Listo</button>
+  </div>
   <input id="inCam" type="file" accept="image/*" capture="environment" hidden>
   <input id="inGal" type="file" accept="image/*" hidden>
 </div>
@@ -67,7 +84,6 @@ const ESPERA   = 1.3;   // segundos con la foto quieta antes de que entre
 const ENTRADA  = 2.6;   // segundos que tarda en llegar al centro
 const QUIETA   = 2.0;   // segundos que se queda en la palma
 const SALIDA   = 1.0;   // segundos que tarda en irse
-const VUELVE   = true;  // true: vuelve a aparecer desde abajo · false: no vuelve
 const AFUERA   = 1.5;   // segundos que pasan hasta que vuelve
 const ENTRADA2 = 2.0;   // segundos que tarda en volver a la palma
 const QUIETA2  = 1.2;   // segundos que se queda la segunda vez
@@ -141,7 +157,7 @@ function mostrar(src){
   fuente=c;cerrar();dibujarFoto();X.clearRect(0,0,W,H);
   // color medio del centro de la foto, para que la araña tome esa luz
   const m=document.createElement('canvas');m.width=m.height=8;const g=m.getContext('2d');
-  g.drawImage(foto,W*.2,H*.3,W*.6,H*.4,0,0,8,8);
+  g.drawImage(foto,W*.36,H*.42,W*.28,H*.16,0,0,8,8);
   const p=g.getImageData(0,0,8,8).data;tinte=[0,0,0];
   for(let i=0;i<p.length;i+=4)for(let j=0;j<3;j++)tinte[j]+=p[i+j]/64;
   const t=document.createElement('canvas');t.width=t.height=100;
@@ -156,6 +172,89 @@ let tt=0;const S=$('secreto');
 S.onpointerdown=()=>{tt=setTimeout(()=>{armada=true;navigator.vibrate?.(35);$('punto').className='si';setTimeout(()=>$('punto').className='',700)},1000)};
 S.onpointerup=S.onpointerleave=S.onpointercancel=()=>clearTimeout(tt);
 addEventListener('contextmenu',e=>e.preventDefault());
+
+/* ---------- ajustes ocultos: mantener apretada la esquina de arriba a la izquierda ---------- */
+const OP={dedo:'abajo',vuelve:true};try{Object.assign(OP,JSON.parse(localStorage.getItem('arana-op')||'{}'))}catch(e){}
+let t2=0;const S2=$('secreto2');
+S2.onpointerdown=()=>{if(vista==='camara')t2=setTimeout(()=>{
+  document.querySelectorAll('[name=dedo]').forEach(r=>r.checked=r.value===OP.dedo);$('opVuelve').checked=OP.vuelve;$('panel').hidden=false},1000)};
+S2.onpointerup=S2.onpointerleave=S2.onpointercancel=()=>clearTimeout(t2);
+$('cerrarP').onclick=()=>{OP.dedo=document.querySelector('[name=dedo]:checked').value;OP.vuelve=$('opVuelve').checked;
+  try{localStorage.setItem('arana-op',JSON.stringify(OP))}catch(e){}$('panel').hidden=true};
+
+/* ---------- el dedo: punta en (110,0), se alarga hacia abajo ---------- */
+let DEDO=null;const DW=220,DH=700,DQ=2;
+function hacerDedo(){
+  let[r0,g0,b0]=tinte;const L=(r0+g0+b0)/3;
+  if(!(r0>g0&&g0>=b0*.92&&r0-b0>12&&L>45)){const k=Math.max(.45,Math.min(1.1,L/150));r0=205*k;g0=155*k;b0=128*k}
+  // semiancho en cada altura
+  const K=[[0,0],[5,17],[14,28],[28,37],[48,42.5],[78,44],[104,45.5],[130,43.5],[165,44.5],[205,50],[232,51],[270,48],[330,49.5],[400,55],[470,66],[560,88],[700,108]];
+  const an=y=>{let i=0;while(i<K.length-2&&y>K[i+1][0])i++;const[a,b]=[K[i],K[i+1]],p=K[Math.max(0,i-1)],q=K[Math.min(K.length-1,i+2)],t=(y-a[0])/(b[0]-a[0]),d=b[0]-a[0];
+    const m0=i?(b[1]-p[1])/(b[0]-p[0])*d:(b[1]-a[1])*1.6,m1=(q[1]-a[1])/((q[0]-a[0])||1)*d;
+    return(2*t*t*t-3*t*t+1)*a[1]+(t*t*t-2*t*t+t)*m0+(-2*t*t*t+3*t*t)*b[1]+(t*t*t-t*t)*m1};
+  const N=64,ru=new Float32Array(N*N);for(let i=0;i<N*N;i++)ru[i]=Math.random();
+  const no=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),u=x-xi,v=y-yi,g=(a,b)=>ru[((b%N+N)%N)*N+((a%N+N)%N)],su=u*u*(3-2*u),sv=v*v*(3-2*v);
+    return(g(xi,yi)*(1-su)+g(xi+1,yi)*su)*(1-sv)+(g(xi,yi+1)*(1-su)+g(xi+1,yi+1)*su)*sv-.5};
+  const c=document.createElement('canvas');c.width=DW*DQ;c.height=DH*DQ;const g=c.getContext('2d'),im=g.createImageData(c.width,c.height),d=im.data;
+  const sm=(a,b,v)=>{v=Math.max(0,Math.min(1,(v-a)/(b-a)));return v*v*(3-2*v)};
+  // arrugas: [altura, largo, hondura]
+  const AR=[[92,.6,.5],[98,.8,.9],[104,.85,1],[110,.75,.7],[117,.5,.35],[198,.6,.45],[206,.8,.8],[214,.9,1],[222,.9,1],[230,.8,.75],[239,.55,.4]];
+  for(let j=0;j<c.height;j++){const y=(j+.5)/DQ,w=an(y),pu=sm(40,0,y);
+    for(let i=0;i<c.width;i++){
+      const x=(i+.5)/DQ-DW/2,ax=Math.abs(x);if(ax>w+1)continue;
+      const u=x/Math.max(1,w),nx=u*Math.abs(u)*.5+u*.36,ny=-pu*.75,nz=Math.sqrt(Math.max(.02,1-nx*nx-ny*ny));
+      let l=.36+.78*Math.max(0,nx*-.34+ny*-.36+nz*.87); // luz desde arriba a la izquierda
+      l*=1-.10*Math.pow(Math.abs(u),6);
+      const n1=no(x*.045,y*.03),n2=no(x*.22+9,y*.16),n3=no(x*.9+3,y*.9);
+      l*=1+n1*.10+n2*.05+n3*.055;
+      let rojo=.05*Math.pow(Math.abs(u),3)+.05*sm(60,0,y)+n1*.04;
+      for(const[ay,lg,h]of AR){const q=y-ay-u*u*5*(ay>150?1:.6)-no(x*.07,ay)*5,e=sm(lg,lg*.45,Math.abs(u));
+        l-=h*e*.17*Math.exp(-q*q/1.5);l+=h*e*.05*Math.exp(-(q-2.6)*(q-2.6)/3)}
+      const nud=Math.exp(-((y-219)**2)/700)+.6*Math.exp(-((y-104)**2)/260);rojo+=nud*.035;l-=nud*.02;
+      let R0=r0*l*(1+rojo),G0=g0*l*(1-rojo*.6),B0=b0*l*(1-rojo*.5);
+      // uña
+      const uy=(y-41)/31,ux=x/(27.5-Math.max(0,-uy)*2),dn=Math.pow(Math.abs(ux),3.2)+Math.pow(Math.abs(uy),uy>0?2.5:3.4);
+      if(dn<1.5){
+        const k=1-sm(.93,1.03,dn),bo=Math.exp(-((dn-1.06)**2)/.012);
+        R0*=1-bo*.2;G0*=1-bo*.26;B0*=1-bo*.26;
+        const cu=1-ux*ux*.22,lun=sm(1.02,.8,(x/15)**2+((y-73)/12)**2),pt=sm(16.5,13,y-ux*ux*-2.5),br=Math.exp(-((ux+.36)**2)/.018)*sm(-.95,-.5,uy)*sm(.85,.3,uy);
+        const lz=(r0+g0+b0)/3,b=cu*(1+n3*.02+Math.sin(x*1.9)*.008);
+        let a=(r0*.80+lz*.30)*b,e=(g0*.74+lz*.30)*b,z=(b0*.74+lz*.32)*b;
+        const t=lun*.28+pt*.5;a+=(lz*1.32-a)*t;e+=(lz*1.25-e)*t;z+=(lz*1.16-z)*t;
+        a+=br*lz*.34;e+=br*lz*.34;z+=br*lz*.34;
+        R0+=(a-R0)*k;G0+=(e-G0)*k;B0+=(z-B0)*k;
+      }
+      const o=(j*c.width+i)*4;d[o]=R0;d[o+1]=G0;d[o+2]=B0;d[o+3]=255*sm(w+.5,w-.9,ax);
+    }}
+  g.putImageData(im,0,0);
+  const so=document.createElement('canvas');so.width=DW/5;so.height=DH/5;const h=so.getContext('2d');h.drawImage(c,0,0,so.width,so.height);
+  h.globalCompositeOperation='source-in';h.fillStyle='#1a0a05';h.fillRect(0,0,so.width,so.height);
+  DEDO={c,so};
+}
+/* avance del dedo: 0 = afuera · 1 = tocándola. q = segundos desde que la araña frenó */
+const ANTES=.95,LUEGO=.95;
+function avanceDedo(q){
+  const t=q-(A.D.q-ANTES);if(t<=0||t>=ANTES+LUEGO)return 0;
+  if(t<.6)return .8*(1-Math.pow(1-t/.6,2.4));
+  if(t<.82)return .8-.05*suave((t-.6)/.22);
+  if(t<ANTES)return .75+.25*Math.pow((t-.82)/(ANTES-.82),1.6);
+  if(t<ANTES+.28)return 1+.035*Math.sin((t-ANTES)/.28*Math.PI);
+  return 1-suave((t-ANTES-.28)/(LUEGO-.28));
+}
+function pintarDedo(t){
+  if(A.D!==IDA||OP.dedo==='no')return;
+  const q=t-A.D.e,p=avanceDedo(q);if(p<=0)return;
+  if(!DEDO)hacerDedo();
+  const k=Math.min(W,H)*.185/96,lado=OP.dedo==='derecha'?1:-1,ab=OP.dedo==='abajo';
+  const borde=(ab?H/2:W/2)+30*k,fin=(ab?84:62)*esc,dist=borde+(fin-borde)*p,tiembla=Math.sin(q*9)*1.5*k;
+  // la punta, y hacia dónde apunta
+  const px=ab?W/2+(26+(1-p)*40)*esc+tiembla:W/2+lado*dist,py=ab?H/2+dist:H/2+(18+(1-p)*46)*esc+tiembla;
+  const gi=ab?-.13+(1-p)*.06:-lado*Math.PI/2+lado*(.16-(1-p)*.05);
+  const dib=(im,dx,dy,al,ens)=>{X.setTransform(1,0,0,1,0,0);X.translate(px+dx,py+dy);X.rotate(gi);X.scale(k*ens,k);X.globalAlpha=al;X.drawImage(im,-DW/2,0,DW,DH)};
+  X.globalCompositeOperation='source-over';
+  for(const[a,b,e]of[[13,20,1.14],[17,26,1.04],[21,32,.95]])dib(DEDO.so,a*k,b*k,.15,e);
+  dib(DEDO.c,0,0,1,1);X.globalAlpha=1;X.setTransform(1,0,0,1,0,0);
+}
 
 /* ---------- piezas de la araña (dibujadas una sola vez) ---------- */
 let sem=7;const R=()=>(sem=(sem*16807)%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*R();
@@ -249,8 +348,10 @@ let A=null;
 // ida: de arriba hacia abajo · vuelta: lo mismo, girado media vuelta
 const IDA={e:ENTRADA,q:QUIETA,s:SALIDA,g:1},VUELTA={e:ENTRADA2,q:QUIETA2,s:SALIDA2,g:-1};
 const dura=D=>D.e+D.q+D.s;
+const huyeArriba=()=>A.D===IDA&&OP.dedo==='abajo'; // si el dedo viene de abajo, da media vuelta y escapa hacia arriba
 function soltar(){
   if(!PZ)piezas();
+  if(OP.dedo!=='no')hacerDedo();
   const u=1/esc,alto=H*u;
   armada=false; // una sola vez
   A={t0:0,ult:0,D:IDA,x:-12,y:-alto/2-230,ang:Math.PI,vibro:false,
@@ -266,7 +367,9 @@ function lugar(t){
   t-=D.e;
   if(t<D.q)return{x:0,y:0,g:.05+ .16*suave(Math.max(0,Math.min(1,(t-D.q*.68)/.16)))};
   t=(t-D.q)/D.s;const p=Math.pow(t,1.45);
-  return{x:-70*p*Math.min(1,t*1.4),y:A.fin*p,g:.21-.1*t};
+  if(huyeArriba())return{x:-46*Math.sin(Math.min(1,t*1.6)*Math.PI*.5),y:A.ini*Math.pow(t,1.25),g:.21-(Math.PI+.21)*suave(Math.min(1,t/.24))-.1*Math.max(0,t-.24)};
+  const es=D===IDA&&OP.dedo==='izquierda'?-1:1;
+  return{x:-70*es*p*Math.min(1,t*1.4),y:A.fin*p,g:.21-.1*t+(D===IDA&&OP.dedo!=='no'?es*.35*Math.sin(Math.min(1,t*1.5)*Math.PI):0)};
 }
 function mundo(x,y,c){const s=Math.sin(A.ang),k=Math.cos(A.ang);return[c.x+x*k-y*s,c.y+x*s+y*k]}
 function cuadro(ms){
@@ -276,14 +379,16 @@ function cuadro(ms){
   if(t<0){A.ult=ms;raf=requestAnimationFrame(cuadro);return}
   if(A.D===IDA&&t>=dura(IDA)){
     X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,W,H);
-    if(!VUELVE){A=null;return}
+    if(!OP.vuelve){A=null;return}
     if(t<dura(IDA)+AFUERA){A.ult=ms;raf=requestAnimationFrame(cuadro);return}
-    A.D=VUELTA;A.vibro=false;A.pies=null;A.x=0;A.y=-A.ini;
+    A.D={...VUELTA,g:OP.dedo==='abajo'?1:-1};A.vibro=false;A.pies=null;A.x=0;A.y=A.ini*A.D.g;
   }
-  if(A.D===VUELTA)t-=dura(IDA)+AFUERA;
+  if(A.D!==IDA)t-=dura(IDA)+AFUERA;
   // vibra justo cuando empieza a salir de la pantalla
   if(!A.vibro&&t>=A.D.e+A.D.q+A.D.s*.72){A.vibro=true;navigator.vibrate?.(VIBRA)}
   if(t>=dura(A.D)){X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,W,H);A=null;return}
+  // toquecito casi imperceptible: avisa que el dedo está por entrar, para acompañarlo con el propio
+  if(A.D===IDA&&OP.dedo!=='no'&&!A.aviso&&t>=A.D.e+A.D.q-ANTES-.45){A.aviso=true;navigator.vibrate?.(18)}
   let dt=Math.min(.05,(ms-A.ult)/1000);A.ult=ms;
   const n=3;for(let i=n-1;i>=0;i--)mover(t-dt*i/n,dt/n);
   pintar(t);
@@ -293,7 +398,8 @@ function mover(t,dt){
   const l=lugar(Math.max(0,t)),sg=A.D.g;l.x*=sg;l.y*=sg;const vx=dt?(l.x-A.x)/dt:0,vy=dt?(l.y-A.y)/dt:0,v=Math.min(2600,Math.hypot(vx,vy));
   A.x=l.x;A.y=l.y;A.v=v;A.ang=(sg>0?Math.PI:0)+l.g+Math.sin(t*23)*.014*Math.min(1,v/200);
   if(!A.pies)A.pies=PATAS.map(p=>{const[x,y]=mundo(p[2],p[3],A);return{x,y,k:1,ax:x,ay:y,bx:x,by:y,z:0}});
-  const dur=Math.max(.05,Math.min(.13,62/(v+1)+.03));
+  const giro=dt?Math.abs(A.ang-(A.ap??A.ang))/dt:0;A.ap=A.ang;
+  const dur=giro>4?.06:Math.max(.05,Math.min(.13,62/(v+1)+.03));
   const mvx=v?vx/Math.hypot(vx,vy)*v:0,mvy=v?vy/Math.hypot(vx,vy)*v:0;
   const volando=[0,0];A.pies.forEach((f,i)=>{if(f.k<1)volando[PATAS[i][4]]++});
   let peor=[0,0];
@@ -371,6 +477,7 @@ function pintar(t){
   }
   X.globalCompositeOperation='destination-over';X.drawImage(som,0,0,som.width*K,som.height*K);
   X.globalCompositeOperation='source-over';
+  pintarDedo(t);
 }
 pintarCamara();abrir();
 try{navigator.serviceWorker?.register('sw.js').catch(()=>{})}catch(e){}
