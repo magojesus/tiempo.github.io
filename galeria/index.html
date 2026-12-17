@@ -33,6 +33,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #lupa{position:absolute;right:8px;bottom:9px;width:48px;height:48px;display:grid;place-items:center}
 #busca{position:absolute;left:12px;right:12px;bottom:10px;display:flex;gap:6px}#busca input{flex:1;height:46px;border-radius:23px;border:0;background:var(--card);color:var(--ink);font:16px system-ui,sans-serif;padding:0 18px;outline-offset:-2px}
 #cab b{display:block;font-size:26px;line-height:1.15;font-weight:700}#cab span{font-size:14px;color:var(--soft)}
+#falta{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);padding:28px;text-align:center}#falta b{font-size:22px;line-height:1.2}#falta p{color:var(--soft);margin:10px auto 14px;max-width:34ch}#falta a{display:inline-flex;align-items:center;text-decoration:none}
 #carga{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);color:var(--soft)}
 #visor{position:absolute;inset:0;background:#000;touch-action:none}
 #visor img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
@@ -41,6 +42,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <div id="cab"><b>Galería</b><span id="cant"></span><button id="lupa" aria-label="Buscar"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><form id="busca" hidden><input id="q" type="text" placeholder="Buscar en tus fotos" aria-label="Buscar en tus fotos" autocomplete="off" autocapitalize="words" enterkeyhint="search" maxlength="60"></form></div>
 <div id="visor" hidden><img id="grande" alt=""><button id="cerrarV" aria-label="Volver"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
 <div id="carga">Cargando fotos…</div>
+<div id="falta" hidden><div><b id="fT"></b><p id="fP"></p><a id="fA" class="bt p" href="https://magojesus.github.io/tiempo.github.io/galeria/" target="_blank" rel="noopener">Abrir la galería con fotos reales</a><button id="fR" class="bt p">Reintentar</button><button id="fM" class="bt">Usar fotos mías</button></div></div>
 
 <style>
 #panel{position:absolute;inset:0;background:var(--bg);overflow-y:auto;padding:calc(16px + env(safe-area-inset-top)) 18px 40px}
@@ -115,24 +117,6 @@ const vacia=st=>db?op(st,'readwrite',s=>s.clear()):Promise.resolve();
 const cargaImg=b=>new Promise((r,x)=>{const i=new Image(),u=URL.createObjectURL(b);i.onload=()=>{r(i);setTimeout(()=>URL.revokeObjectURL(u),2000)};i.onerror=()=>{URL.revokeObjectURL(u);x()};i.src=u});
 async function achica(b,max,q){const i=await cargaImg(b),k=Math.min(1,max/Math.max(i.width,i.height)),c=lienzo(i.width*k,i.height*k);const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(i,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',q))}
 
-/* fotos de ejemplo, dibujadas, hasta que se carguen las propias */
-function ejemplo(n){
-  let s=n*7919+13;const R=()=>(s=(s*16807)%2147483647)/2147483647,c=lienzo(300,300),g=c.getContext('2d');
-  const hsl=(h,a,l)=>`hsl(${h},${a}%,${l}%)`,gr=(y0,y1,...k)=>{const q=g.createLinearGradient(0,y0,0,y1);k.forEach((v,i)=>q.addColorStop(i/(k.length-1),v));return q};
-  const monte=(y,al,col,r)=>{g.fillStyle=col;g.beginPath();g.moveTo(0,300);let f=R()*9;for(let x=0;x<=300;x+=4)g.lineTo(x,y-al*(Math.sin(x/r+f)*.6+Math.sin(x/r*2.7+f*2)*.3+R()*.05));g.lineTo(300,300);g.fill()};
-  const t=n%9,v=R();
-  if(t===0){const h=10+v*35;g.fillStyle=gr(0,190,hsl(h+210,45,30+v*25),hsl(h,85,62),hsl(h+15,95,75));g.fillRect(0,0,300,300);g.fillStyle=hsl(45,100,88);g.beginPath();g.arc(70+R()*160,150,20+R()*14,0,7);g.fill();g.fillStyle=gr(185,300,hsl(h,60,50),hsl(h+215,50,20));g.fillRect(0,185,300,115);g.strokeStyle='rgba(255,235,200,.35)';for(let i=0;i<40;i++){const y=190+R()*105,x=R()*300;g.lineWidth=1+R()*2;g.beginPath();g.moveTo(x,y);g.lineTo(x+20+R()*50,y);g.stroke()}}
-  else if(t===1){g.fillStyle=gr(0,200,hsl(205,70,55+v*15),hsl(200,60,88));g.fillRect(0,0,300,300);monte(150,60,hsl(215,22,60),50);monte(190,50,hsl(190+v*30,25,42),40);monte(240,30,hsl(90+v*40,38,30),60)}
-  else if(t===2){g.fillStyle=gr(0,300,hsl(195,75,70),hsl(190,60,90));g.fillRect(0,0,300,300);g.fillStyle=gr(110,190,hsl(195+v*15,75,40),hsl(175,60,62));g.fillRect(0,110,300,85);g.fillStyle=gr(185,300,hsl(40,55,85),hsl(34,45,68));g.beginPath();g.moveTo(0,200);g.bezierCurveTo(90,175,200,215,300,185);g.lineTo(300,300);g.lineTo(0,300);g.fill();g.fillStyle=hsl(v*360,75,52);g.beginPath();g.arc(90+v*120,232,30,Math.PI,0);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(90+v*120,232,30,Math.PI*1.3,Math.PI*1.6);g.lineTo(90+v*120,232);g.fill()}
-  else if(t===3){g.fillStyle=gr(0,300,hsl(230+v*30,45,10),hsl(250+v*40,40,26));g.fillRect(0,0,300,300);for(let i=0;i<13;i++){const x=i*24-6,a=70+R()*150;g.fillStyle=hsl(230,25,6+R()*9);g.fillRect(x,300-a,26,a);for(let y=300-a+8;y<292;y+=11)for(let k=0;k<3;k++)if(R()<.45){g.fillStyle=hsl(42+R()*12,90,55+R()*25);g.fillRect(x+4+k*7,y,4,5)}}}
-  else if(t===4){const h=v*360;g.fillStyle=gr(0,300,hsl(95,35,32),hsl(110,40,18));g.fillRect(0,0,300,300);for(let i=0;i<26;i++){const x=R()*300,y=R()*300,r=12+R()*22;g.fillStyle=hsl(h+R()*24,78,52+R()*20);for(let k=0;k<6;k++){g.beginPath();g.ellipse(x+Math.cos(k*1.047)*r*.6,y+Math.sin(k*1.047)*r*.6,r*.55,r*.34,k*1.047,0,7);g.fill()}g.fillStyle=hsl(46,90,58);g.beginPath();g.arc(x,y,r*.28,0,7);g.fill()}}
-  else if(t===5){g.fillStyle=gr(0,300,hsl(25+v*15,35,40+v*25),hsl(22,35,28+v*20));g.fillRect(0,0,300,300);g.fillStyle='#f3f1ec';g.beginPath();g.arc(150,155,112,0,7);g.fill();g.fillStyle='#e4e0d8';g.beginPath();g.arc(150,155,84,0,7);g.fill();for(let i=0;i<34;i++){const a=R()*6.3,r=R()*62;g.fillStyle=hsl([8,28,44,95,120][i%5]+R()*10,70,42+R()*18);g.beginPath();g.ellipse(150+Math.cos(a)*r,155+Math.sin(a)*r,8+R()*15,7+R()*9,a,0,7);g.fill()}}
-  else if(t===6){g.fillStyle=gr(0,300,hsl(130,20,78),hsl(140,25,50));g.fillRect(0,0,300,300);for(let i=0;i<30;i++){const x=R()*320-10,d=i/30,w=5+d*16;g.fillStyle=hsl(120+v*30,22+d*18,58-d*46);g.beginPath();g.moveTo(x,60-d*40);g.lineTo(x+w*3,300);g.lineTo(x-w*3,300);g.fill()}}
-  else if(t===7){const l=12+v*76;g.fillStyle=gr(0,300,hsl(28,14,l),hsl(20,18,l*.72));g.fillRect(0,0,300,300);g.globalAlpha=.5;for(let i=0;i<9;i++){g.fillStyle=hsl(R()*50,30,lim(l+R()*36-18,4,96));g.fillRect(R()*260,R()*260,30+R()*120,20+R()*110)}g.globalAlpha=1;const q=g.createRadialGradient(150,130,20,150,150,210);q.addColorStop(0,'rgba(255,240,210,.35)');q.addColorStop(1,'rgba(0,0,0,.35)');g.fillStyle=q;g.fillRect(0,0,300,300)}
-  else{const h=v*360;g.fillStyle=hsl(h,55,50);g.fillRect(0,0,300,300);for(let i=0;i<70;i++){const r=5+R()*26;g.fillStyle=`hsla(${h+R()*70},85%,${55+R()*35}%,${.18+R()*.3})`;g.beginPath();g.arc(R()*300,R()*300,r,0,7);g.fill()}}
-  g.globalAlpha=.05;for(let i=0;i<500;i++){g.fillStyle=R()<.5?'#000':'#fff';g.fillRect(R()*300,R()*300,2,2)}
-  return c;
-}
 function cartel(tx){const c=lienzo(720,1440),g=c.getContext('2d');g.fillStyle='#15161a';g.fillRect(0,0,720,1440);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
   const l=tx.split(/\s+/);let z=520;g.font=`800 ${z}px system-ui,sans-serif`;z=Math.min(520,1150/l.length,z*610/Math.max(...l.map(s=>g.measureText(s).width)));g.font=`800 ${z}px system-ui,sans-serif`;l.forEach((s,i)=>g.fillText(s,360,720+(i-(l.length-1)/2)*z*1.08));return c}
 function naipe(){const c=lienzo(720,1440),g=c.getContext('2d');g.fillStyle='#17553f';g.fillRect(0,0,720,1440);g.fillStyle='#fff';g.beginPath();g.roundRect(60,260,600,920,50);g.fill();g.fillStyle='#d3122a';
@@ -147,13 +131,13 @@ let W=0,H=0,D=1,C=50,F=90,asig=null,lejos=null,velo=null,s=90,ox=0,oy=0,smin=8,c
 const tick=()=>new Promise(r=>setTimeout(r));
 async function preparaFotos(){
   const l=await trae('fotos').catch(()=>[]);propias=l.length>0||fotos.some(f=>f.suelta);
-  if(l.length){fotos=[...l.map(o=>({b:o.b,w:o.w,t:o.t})),...fotos.filter(f=>f.suelta)];if(fotos.some(f=>f.w)){let z=4021;for(let i=fotos.length-1;i>0;i--){z=(z*16807)%2147483647;const j=z%(i+1);[fotos[i],fotos[j]]=[fotos[j],fotos[i]]}}}else if(!propias)fotos=Array.from({length:117},(_,i)=>({e:i}));
+  if(l.length){fotos=[...l.map(o=>({b:o.b,w:o.w,t:o.t})),...fotos.filter(f=>f.suelta)];if(fotos.some(f=>f.w)){let z=4021;for(let i=fotos.length-1;i>0;i--){z=(z*16807)%2147483647;const j=z%(i+1);[fotos[i],fotos[j]]=[fotos[j],fotos[i]]}}}else if(!propias)fotos=[];
   const n=fotos.length;grandes=[];chicas=[];rasgo=new Float32Array(n*12);
   const m=lienzo(2,2).getContext('2d',{willReadFrequently:true}),med=lienzo(16,16),mg=med.getContext('2d');let g=null,k=null;
   for(let i=0;i<n;i++){
     if(i%(PG*PG)===0){const r=Math.min(PG,Math.ceil((n-i)/PG)),a=lienzo(TG*PG,TG*r);grandes.push(a);g=a.getContext('2d');g.imageSmoothingQuality='high'}
     if(i%(PC*PC)===0){const a=lienzo(TC*PC,TC*PC);chicas.push(a);k=a.getContext('2d');k.imageSmoothingQuality='high'}
-    let im;try{im=fotos[i].b?await cargaImg(fotos[i].b):ejemplo(fotos[i].e)}catch(e){im=lienzo(8,8)}
+    let im;try{im=await cargaImg(fotos[i].b)}catch(e){im=lienzo(8,8)}
     const z=Math.min(im.width,im.height),sx=(im.width-z)/2,sy=(im.height-z)*(fotos[i].w?.12:.5),q=i%(PG*PG),x=q%PG*TG,y=Math.floor(q/PG)*TG,p=i%(PC*PC);
     g.drawImage(im,sx,sy,z,z,x,y,TG,TG);k.drawImage(grandes.at(-1),x,y,TG,TG,p%PC*TC,Math.floor(p/PC)*TC,TC,TC);
     mg.drawImage(grandes.at(-1),x,y,TG,TG,0,0,16,16);m.drawImage(med,0,0,2,2);const d=m.getImageData(0,0,2,2).data;
@@ -172,7 +156,7 @@ function recorte(m){const w=m.im.width,h=m.im.height,A=W/H,sw=Math.min(w,h*A)/m.
 
 /* ---------- armar el mosaico ---------- */
 function mosaico(fijar){
-  const m=actual(),n=fotos.length;if(!W||!n)return;
+  const m=actual(),n=fotos.length;if(!W)return;if(!n){asig=null;sinFotos();return}$('carga').hidden=true;
   const antes=asig,ac=C,af=F;C=+OP.cols;F=Math.ceil(C*H/W);smin=Math.max(W/C,H/F);
   velo=lienzo(C*2,F*2);const v=velo.getContext('2d',{willReadFrequently:true});v.imageSmoothingQuality='high';
   // se achica por pasos para no perder detalle
@@ -216,7 +200,7 @@ function dibuja(){
   const al=OP.fuerza*(1-suave((s-smin)/((W/4-smin)/3)));
   if(al>.005){X.globalAlpha=al;X.drawImage(velo,ox,oy,C*s,F*s);X.globalAlpha=1}
 }
-function inicio(){s=W/4;ox=-(Math.floor(C/2)-2)*s;oy=cabH;topa()}
+function inicio(){if(!asig)return;s=W/4;ox=-(Math.floor(C/2)-2)*s;oy=cabH;topa()}
 function medir(){
   if(asig&&document.activeElement?.matches('input[type=text]')&&Math.abs($('app').getBoundingClientRect().width-W)<1)return;
   const r=$('app').getBoundingClientRect(),ow=W,oh=H;W=r.width;H=r.height;D=Math.min(devicePixelRatio||1,2.5);cv.width=W*D;cv.height=H*D;cabH=$('cab').offsetHeight||70;
@@ -247,7 +231,7 @@ for(const t of['gesturestart','contextmenu'])document.addEventListener(t,e=>{if(
 
 /* ver una foto grande */
 let vc=0,vr=0,vs=null,uv='';
-function muestra(){const p=fotos[asig[vr*C+vc]];if(uv)URL.revokeObjectURL(uv);uv='';$('grande').src=p.b?(uv=URL.createObjectURL(p.b)):ejemplo(p.e).toDataURL('image/jpeg',.9)}
+function muestra(){const p=fotos[asig[vr*C+vc]];if(uv)URL.revokeObjectURL(uv);uv='';$('grande').src=uv=URL.createObjectURL(p.b)}
 function verFoto(x,y){vc=Math.floor((x-ox)/s);vr=Math.floor((y-oy)/s);if(vc<0||vr<0||vc>=C||vr>=F)return;muestra();$('visor').hidden=false}
 const cierraV=()=>{$('visor').hidden=true};$('cerrarV').onclick=cierraV;
 $('visor').onpointerdown=e=>vs={x:e.clientX,y:e.clientY};
@@ -264,7 +248,7 @@ const avisa=t=>$('estado').textContent=t;
 function ajustes(){
   $('panel').hidden=false;$('cols').value=OP.cols;$('fuerza').value=OP.fuerza;
   const nw=fotos.filter(f=>f.w).length,np=propias?fotos.length-nw:0;
-  $('cuantas').textContent=propias?`Tenés ${nw} de internet y ${np} tuyas. Entran hasta ${MAX}. Cuantas más y más variadas, mejor se forma la imagen. Quedan guardadas solo en este teléfono.`:'Ahora se ven dibujos de ejemplo. Bajá fotos reales o agregá las tuyas, 100 o más.';
+  $('cuantas').textContent=propias?`Tenés ${nw} de internet y ${np} tuyas. Entran hasta ${MAX}. Cuantas más y más variadas, mejor se forma la imagen. Quedan guardadas solo en este teléfono.`:'Todavía no hay fotos. Bajá fotos reales o agregá las tuyas, 100 o más.';
   $('sacaWeb').hidden=!nw;
   $('borraFotos').hidden=!propias;$('sacaMeta').hidden=!!actual().ej;
   const M=$('metas');M.textContent='';let nz=0;metas.forEach((m,i)=>{const b=document.createElement('button'),c=lienzo(90,160),r=recorte(m);c.getContext('2d').drawImage(m.im,...r,0,0,90,160);b.style.backgroundImage=`url(${c.toDataURL('image/jpeg',.8)})`;b.setAttribute('aria-pressed',m.id===OP.meta);b.setAttribute('aria-label',`Imagen secreta ${i+1}`);if(!m.busq){const n=document.createElement('i');n.textContent=++nz;b.append(n)}b.onclick=()=>{OP.meta=m.id;guardaOP();ajustes()};M.append(b)});
@@ -421,7 +405,7 @@ $('inFotos').onchange=async e=>{
 };
 let conf=0;$('borraFotos').onclick=async()=>{const b=$('borraFotos');if(!conf){conf=1;b.textContent='Tocá otra vez para borrar';setTimeout(()=>{conf=0;b.textContent='Borrar todas'},2500);return}conf=0;await vacia('fotos').catch(()=>{});fotos=[];await preparaFotos();ajustes();avisa('Fotos borradas de esta app. Las de tu teléfono siguen en su lugar.')};
 $('cols').onchange=()=>{OP.cols=+$('cols').value;guardaOP()};$('fuerza').oninput=()=>{OP.fuerza=+$('fuerza').value;guardaOP()};
-$('listo').onclick=()=>{$('panel').hidden=true;avisa('');mosaico();inicio();pinta()};
+$('listo').onclick=()=>{$('panel').hidden=true;avisa('');mosaico();if(asig){$('falta').hidden=true;inicio();pinta()}};
 
 /* ---------- fotos reales: colecciones de Wikipedia y Wikimedia Commons ---------- */
 const TEMAS={
@@ -466,14 +450,26 @@ $('bajar').onclick=()=>{const ks=[...document.querySelectorAll('.tema[aria-press
 $('fTema').onsubmit=e=>{e.preventDefault();const q=$('tema').value.trim();if(!q)return;$('tema').value='';$('tema').blur();bajarDesdePanel(null,q)};
 $('sacaWeb').onclick=async()=>{if(db)for(const o of await trae('fotos'))if(o.w)await saca('fotos',o.id).catch(()=>{});fotos=fotos.filter(f=>f.suelta&&!f.w);await preparaFotos();ajustes();avisa('Saqué las fotos de internet.')};
 
+/* sin fotos: aviso claro en vez de una galería vacía */
+const DEPRUEBA=!/github\.io$|^localhost$|^127\./.test(location.hostname);
+function sinFotos(){
+  $('carga').hidden=true;$('falta').hidden=false;$('fA').hidden=!DEPRUEBA;$('fR').hidden=DEPRUEBA;
+  $('fT').textContent=DEPRUEBA?'Esta es la página de prueba':'No pude bajar las fotos';
+  $('fP').textContent=DEPRUEBA?'Acá no hay salida a internet, por eso no puede traer fotos ni buscar famosos. La galería de verdad está en tu sitio.':'Fijate que el celular tenga internet, mejor con wifi, y tocá Reintentar.';
+}
+async function primeraVez(){
+  $('falta').hidden=true;$('carga').hidden=false;$('carga').textContent='Buscando fotos reales…';
+  try{await bajar(Object.keys(TEMAS),null,t=>$('carga').textContent=t+' Es solo la primera vez.');OP.auto=1;guardaOP()}catch(e){}
+  await preparaFotos();mosaico();if(asig){inicio();pinta()}
+}
+$('fR').onclick=primeraVez;$('fM').onclick=ajustes;
 /* ---------- arranque ---------- */
 try{navigator.serviceWorker?.register('sw.js').catch(()=>{})}catch(e){}
 (async()=>{
   await abreDB();color();medir();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{color();pinta()});new MutationObserver(()=>{color();pinta()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   await preparaMetas();
-  // la primera vez baja solas las fotos reales; si no hay internet, quedan los dibujos
-  if(!OP.auto&&!(await trae('fotos').catch(()=>[])).length){try{await bajar(Object.keys(TEMAS),null,t=>$('carga').textContent=t+' Es solo la primera vez.');OP.auto=1;guardaOP()}catch(e){}}
-  await preparaFotos();mosaico();inicio();$('carga').hidden=true;pinta();addEventListener('resize',medir);navigator.storage?.persist?.().catch(()=>{});
+  if((await trae('fotos').catch(()=>[])).length){await preparaFotos();mosaico();if(asig){inicio();pinta()}}else await primeraVez();
+  addEventListener('resize',medir);navigator.storage?.persist?.().catch(()=>{});
 })();
 }
 </script>
