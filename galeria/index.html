@@ -242,6 +242,7 @@ cv.onpointerup=cv.onpointercancel=e=>{
   let a=performance.now();const f=n=>{const dt=Math.min(40,n-a);a=n;ox+=vx*dt;oy+=vy*dt;const q=Math.pow(.996,dt);vx*=q;vy*=q;topa();dibuja();if(Math.hypot(vx,vy)>.02)an=requestAnimationFrame(f)};an=requestAnimationFrame(f);
 };
 cv.addEventListener('wheel',e=>{e.preventDefault();para();if(e.ctrlKey||e.deltaMode||Math.abs(e.deltaY)>=50)zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0022)),e.clientX,e.clientY);else{ox-=e.deltaX;oy-=e.deltaY;topa();pinta()}},{passive:false});
+addEventListener('keydown',e=>{if(e.target.matches('input,select')||!$('panel').hidden)return;if(e.key==='-')haciaMin();else if(e.key==='+'){para();inicio();pinta()}});
 for(const t of['gesturestart','contextmenu'])document.addEventListener(t,e=>{if(!e.target.closest?.('input[type=text]'))e.preventDefault()});
 
 /* ver una foto grande */
