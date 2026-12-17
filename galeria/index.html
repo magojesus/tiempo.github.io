@@ -56,7 +56,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #marco{display:block;width:min(52vw,220px);border-radius:12px;margin:14px 0 6px;touch-action:none;cursor:grab}
 .campo{display:block;margin:14px 0;font-weight:600;font-size:15px}.campo input[type=range]{width:100%;accent-color:#0b6e5f;height:34px;display:block}
 .campo select,.campo input[type=text]{display:block;width:100%;margin-top:6px;font:400 16px system-ui,sans-serif;min-height:46px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-#temas{display:flex;flex-wrap:wrap;gap:0}.tema{min-height:44px;border-radius:22px}.tema[aria-pressed=true]{background:light-dark(#d5efe9,#174a42);border-color:var(--acc)}#estado{font-weight:600;color:var(--acc);min-height:24px}
+#temas{display:flex;flex-wrap:wrap;gap:0}.tema{min-height:44px;border-radius:22px}.tema[aria-pressed=true]{background:light-dark(#d5efe9,#174a42);border-color:var(--acc)}#verHoja{display:block;width:min(70vw,300px);margin:16px 0 8px;box-shadow:0 2px 14px rgba(0,0,0,.28)}#listaHoja a{display:inline-flex;align-items:center;text-decoration:none}.sw{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px;font-weight:600;font-size:15px}.sw input{width:24px;height:24px;accent-color:#0b6e5f;flex:none}#estado{font-weight:600;color:var(--acc);min-height:24px}
 </style>
 <div id="panel" hidden>
   <h1>Ajustes del truco</h1>
@@ -87,6 +87,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <label class="campo">Cantidad de fotos<select id="cols"><option value="36">Menos, más grandes</option><option value="50">Intermedia</option><option value="68">Muchas, más detalle</option></select></label>
   <label class="campo">Nitidez de la imagen al achicar<input type="range" id="fuerza" min="0" max="0.85" step="0.05"></label>
   <p>Más a la derecha se reconoce mejor. Más a la izquierda se nota más que son fotos.</p>
+  <h2>Para tenerla en papel</h2>
+  <p>Se guarda la imagen secreta elegida, hecha con todas las fotos y en alta calidad.</p>
+  <label class="campo">Medida de la hoja<select id="hoja"></select></label>
+  <label class="campo">Tamaño de cada foto en el papel<select id="detalle"><option value="1.35">Grandes: se ven bien las fotos de cerca</option><option value="1" selected>Intermedias</option><option value=".75">Chicas: se reconoce mejor la cara</option></select></label>
+  <label class="sw">Dejar borde blanco de medio centímetro<input type="checkbox" id="borde" checked></label>
+  <button class="bt p" id="armaHoja">Armar la hoja</button>
+  <div id="listaHoja" hidden><img id="verHoja" alt="Vista previa de la hoja"><p id="datoHoja"></p><a class="bt p" id="bajaHoja">Descargar</a><button class="bt" id="comparteHoja">Compartir o imprimir</button></div>
   <h2>Durante el show: un famoso que no tenés</h2>
   <p>En la galería tocá la lupa, escribí el nombre y apretá buscar. Las fotos no cambian. Donde dice la cantidad vas a leer "Actualizando…". Cuando vuelve a aparecer la cantidad ya está listo, y el Android vibra apenas. Si dice "Sin resultados" o "Sin conexión", queda la imagen anterior. Necesita internet.</p>
   <h2>Durante el show: uno que ya cargaste</h2>
@@ -155,6 +162,16 @@ const actual=()=>metas.find(m=>m.id===OP.meta)||metas[0];
 function recorte(m){const w=m.im.width,h=m.im.height,A=W/H,sw=Math.min(w,h*A)/m.z,sh=sw/A,x=lim(m.x*w-sw/2,0,w-sw),y=lim(m.y*h-sh/2,0,h-sh);return[x,y,sw,sh]}
 
 /* ---------- armar el mosaico ---------- */
+function reparte(asig,C,F,d){
+  const n=fotos.length,N=C*F;
+  const ord=Array.from({length:N},(_,i)=>i);let z=77;for(let i=N-1;i>0;i--){z=(z*16807)%2147483647;const j=z%(i+1);[ord[i],ord[j]]=[ord[j],ord[i]]}
+  const rad=lim(Math.floor((Math.sqrt(n*.55)-1)/2),0,6),veda=new Int32Array(n).fill(-1),usos=new Float32Array(n),me=new Float32Array(12);
+  for(const i of ord){if(asig[i]>=0)continue;const x=i%C,y=(i/C)|0;
+    for(let b=-rad;b<=rad;b++)for(let a=-rad;a<=rad;a++){const X1=x+a,Y1=y+b;if(X1>=0&&X1<C&&Y1>=0&&Y1<F){const q=asig[Y1*C+X1];if(q>=0)veda[q]=i}}
+    for(let a=0;a<4;a++){const o=((y*2+(a>>1))*C*2+x*2+(a&1))*4;for(let b=0;b<3;b++)me[a*3+b]=d[o+b]}
+    let mj=-1,ve=1e12;for(let p=0;p<n;p++){if(veda[p]===i)continue;let e=usos[p]*260;for(let a=0;a<12;a++){const q=rasgo[p*12+a]-me[a];e+=q*q}if(e<ve){ve=e;mj=p}}
+    if(mj<0)mj=i%n;asig[i]=mj;usos[mj]++}
+}
 function mosaico(fijar){
   const m=actual(),n=fotos.length;if(!W)return;if(!n){asig=null;sinFotos();return}$('carga').hidden=true;
   const antes=asig,ac=C,af=F;C=+OP.cols;F=Math.ceil(C*H/W);smin=Math.max(W/C,H/F);
@@ -166,13 +183,7 @@ function mosaico(fijar){
   const c0=Math.floor(C/2)-3,fin=Math.ceil(H/(W/4))+2;let k=0;
   if(fijar&&antes&&ac===C&&af===F&&s>smin*1.5){const a=Math.floor(-ox/s)-1,b=Math.ceil((W-ox)/s)+1,e=Math.floor(-oy/s)-1,f=Math.ceil((H-oy)/s)+1;for(let y=Math.max(0,e);y<Math.min(F,f);y++)for(let x=Math.max(0,a);x<Math.min(C,b);x++)asig[y*C+x]=antes[y*C+x]}
   for(let y=0;y<fin&&y<F;y++)for(let x=c0;x<c0+6;x++){if(asig[y*C+x]<0)asig[y*C+x]=k%n;k++}
-  const ord=Array.from({length:N},(_,i)=>i);let z=77;for(let i=N-1;i>0;i--){z=(z*16807)%2147483647;const j=z%(i+1);[ord[i],ord[j]]=[ord[j],ord[i]]}
-  const rad=lim(Math.floor((Math.sqrt(n*.55)-1)/2),0,6),veda=new Int32Array(n).fill(-1),usos=new Float32Array(n),me=new Float32Array(12);
-  for(const i of ord){if(asig[i]>=0)continue;const x=i%C,y=(i/C)|0;
-    for(let b=-rad;b<=rad;b++)for(let a=-rad;a<=rad;a++){const X1=x+a,Y1=y+b;if(X1>=0&&X1<C&&Y1>=0&&Y1<F){const q=asig[Y1*C+X1];if(q>=0)veda[q]=i}}
-    for(let a=0;a<4;a++){const o=((y*2+(a>>1))*C*2+x*2+(a&1))*4;for(let b=0;b<3;b++)me[a*3+b]=d[o+b]}
-    let mj=-1,ve=1e12;for(let p=0;p<n;p++){if(veda[p]===i)continue;let e=usos[p]*260;for(let a=0;a<12;a++){const q=rasgo[p*12+a]-me[a];e+=q*q}if(e<ve){ve=e;mj=p}}
-    if(mj<0)mj=i%n;asig[i]=mj;usos[mj]++}
+  reparte(asig,C,F,d);
   const L=lim(Math.floor(1500/C),16,30);lejos=lienzo(C*L,F*L);const g=lejos.getContext('2d');
   for(let i=0;i<N;i++){const p=asig[i],q=p%(PC*PC);g.drawImage(chicas[(p/(PC*PC))|0],q%PC*TC,((q/PC)|0)*TC,TC,TC,i%C*L,((i/C)|0)*L,L,L)}
   $('cant').textContent=N.toLocaleString('es-AR')+' fotos';
@@ -246,6 +257,7 @@ B.onpointerleave=B.onpointercancel=()=>{clearTimeout(hold);hold=0};
 /* ---------- ajustes ---------- */
 const avisa=t=>$('estado').textContent=t;
 function ajustes(){
+  $('listaHoja').hidden=true;
   $('panel').hidden=false;$('cols').value=OP.cols;$('fuerza').value=OP.fuerza;
   const nw=fotos.filter(f=>f.w).length,np=propias?fotos.length-nw:0;
   $('cuantas').textContent=propias?`Tenés ${nw} de internet y ${np} tuyas. Entran hasta ${MAX}. Cuantas más y más variadas, mejor se forma la imagen. Quedan guardadas solo en este teléfono.`:'Todavía no hay fotos. Bajá fotos reales o agregá las tuyas, 100 o más.';
@@ -449,6 +461,50 @@ for(const k in TEMAS){const b=document.createElement('button');b.className='bt t
 $('bajar').onclick=()=>{const ks=[...document.querySelectorAll('.tema[aria-pressed=true]')].map(b=>b.dataset.k);ks.length?bajarDesdePanel(ks):avisa('Elegí por lo menos un tema.')};
 $('fTema').onsubmit=e=>{e.preventDefault();const q=$('tema').value.trim();if(!q)return;$('tema').value='';$('tema').blur();bajarDesdePanel(null,q)};
 $('sacaWeb').onclick=async()=>{if(db)for(const o of await trae('fotos'))if(o.w)await saca('fotos',o.id).catch(()=>{});fotos=fotos.filter(f=>f.suelta&&!f.w);await preparaFotos();ajustes();avisa('Saqué las fotos de internet.')};
+
+/* ---------- hoja para imprimir ---------- */
+// nombre, ancho y alto en cm, ancho de cada foto en cm
+const HOJAS=[['Foto 10 x 15 cm',10,15,.23],['Foto 13 x 18 cm',13,18,.28],['Foto 15 x 20 cm',15,20,.31],['Foto 20 x 30 cm',20,30,.38],['A5 (14,8 x 21 cm)',14.8,21,.3],['A4 (21 x 29,7 cm)',21,29.7,.4],['Carta (21,6 x 27,9 cm)',21.6,27.9,.41],['Oficio (21,6 x 35,6 cm)',21.6,35.6,.41],['A3 (29,7 x 42 cm)',29.7,42,.5],['A2 (42 x 59,4 cm)',42,59.4,.66],['Póster 50 x 70 cm',50,70,.78],['Póster 60 x 90 cm',60,90,.92],['Cuadrada 20 x 20 cm',20,20,.36],['A4 acostada (29,7 x 21 cm)',29.7,21,.45]];
+HOJAS.forEach((h,i)=>{const o=document.createElement('option');o.value=i;o.textContent=h[0];$('hoja').append(o)});$('hoja').value=5;
+function recorteHoja(m,A){ // en papel, la cabeza siempre entera
+  const w=m.im.width,h=m.im.height,e=encuadra(m.im,OP.corte);let c=null;try{c=caras(m.im)[0]}catch(x){}
+  if(c&&!m.ej&&Math.abs(e.x-m.x)+Math.abs(e.y-m.y)+Math.abs(e.z-m.z)<.02){
+    const sc=OP.corte==='cara';let b=Math.max(c.z*(sc?1.75:2.7),c.z*(sc?1.25:2.2)/A),a=b*A;const k=Math.min(1,w/a,h/b);a*=k;b*=k;
+    return[lim(c.x+c.z/2-a/2,0,w-a),lim(c.y-c.z*.42-b*.05,0,h-b),a,b];
+  }
+  // encuadre hecho a mano o imagen sin cara: mismo centro que en pantalla
+  const[x,y,sw,sh]=recorte(m);let a=sw,b=a/A;if(m.ej||m.z===1){b=sh;a=b*A}const k=Math.min(1,w/a,h/b);a*=k;b*=k;
+  return[lim(x+sw/2-a/2,0,w-a),lim(y+sh/2-b/2,0,h-b),a,b];
+}
+let hojaB=null,hojaU='',armando=false;
+async function armaHoja(){
+  if(armando)return;if(!fotos.length){avisa('Primero hacen falta fotos en la galería.');$('panel').scrollTop=0;return}
+  armando=true;const bt=$('armaHoja'),di=t=>bt.textContent=t;$('listaHoja').hidden=true;di('Armando…');await espera(40);
+  try{
+    const[nom,cmW,cmH,cel]=HOJAS[+$('hoja').value],m=actual(),mb=$('borde').checked?.5:0,
+      // hasta 300 puntos por pulgada, sin pasar el tamaño que aguantan los celulares
+      pc=Math.min(Math.max(300/2.54,cmW<=13?450/2.54:0),Math.sqrt(16.2e6/(cmW*cmH))),iw=cmW-mb*2,ih=cmH-mb*2,
+      c=lim(Math.round(iw/(cel*+$('detalle').value)),28,96),f=Math.max(1,Math.round(c*ih/iw)),T=iw*pc/c,U=ih*pc/f,o=lienzo(cmW*pc,cmH*pc),g=o.getContext('2d'),M=mb*pc;
+    const r=recorteHoja(m,iw/ih),t=lienzo(c*8,f*8),u=lienzo(c*4,f*4),v=lienzo(c*2,f*2);for(const q of[t,u,v])q.getContext('2d').imageSmoothingQuality='high';
+    t.getContext('2d').drawImage(m.im,...r,0,0,t.width,t.height);u.getContext('2d').drawImage(t,0,0,u.width,u.height);const vg=v.getContext('2d',{willReadFrequently:true});vg.drawImage(u,0,0,v.width,v.height);
+    const as=new Int32Array(c*f).fill(-1);reparte(as,c,f,vg.getImageData(0,0,v.width,v.height).data);
+    g.fillStyle='#fff';g.fillRect(0,0,o.width,o.height);g.imageSmoothingQuality='high';
+    for(let y=0;y<f;y++){for(let x=0;x<c;x++){const p=as[y*c+x],q=p%(PG*PG),X0=Math.round(M+x*T),Y0=Math.round(M+y*U);g.drawImage(grandes[(p/(PG*PG))|0],q%PG*TG,((q/PG)|0)*TG,TG,TG,X0,Y0,Math.round(M+(x+1)*T)-X0,Math.round(M+(y+1)*U)-Y0)}if(y%12===11){di(`Armando… ${Math.round(y/f*100)} %`);await espera(0)}}
+    g.globalAlpha=OP.fuerza;g.drawImage(v,M,M,c*T,f*U);g.globalAlpha=1;
+    const b=await new Promise(r=>o.toBlob(r,'image/jpeg',.92));if(!b)throw 0;
+    // anota en el archivo los puntos por pulgada, para que se imprima en su medida
+    const by=new Uint8Array(await b.arrayBuffer()),pp=Math.round(pc*2.54);if(by[6]===0x4a&&by[7]===0x46){by[13]=1;by[14]=by[16]=pp>>8;by[15]=by[17]=pp&255}
+    const nf='Mosaico '+nom.replace(/\(.*\)/,'').replace(/ó/g,'o').replace(/[^A-Za-z0-9 ]/g,'').trim().replace(/ +/g,' ')+'.jpg';
+    hojaB=new File([by],nf,{type:'image/jpeg'});if(hojaU)URL.revokeObjectURL(hojaU);hojaU=URL.createObjectURL(hojaB);
+    const k=Math.min(1,700/o.width),pv=lienzo(o.width*k,o.height*k);pv.getContext('2d').drawImage(o,0,0,pv.width,pv.height);$('verHoja').src=pv.toDataURL('image/jpeg',.85);o.width=o.height=1;
+    $('bajaHoja').href=hojaU;$('bajaHoja').download=nf;$('comparteHoja').hidden=!navigator.canShare?.({files:[hojaB]});
+    $('datoHoja').textContent=`${nom}: ${(c*f).toLocaleString('es-AR')} fotos de ${T/pc<1?Math.round(T/pc*100)/10+' mm':Math.round(T/pc*10)/10+' cm'}. Al imprimir elegí esa hoja y "tamaño real" o 100 %.`;
+    $('listaHoja').hidden=false;$('listaHoja').scrollIntoView({block:'nearest'});
+  }catch(e){avisa('No pude armar la hoja: al celular no le alcanzó la memoria. Probá con una medida más chica.');$('panel').scrollTop=0}
+  di('Armar la hoja');armando=false;
+}
+$('armaHoja').onclick=armaHoja;for(const i of['hoja','detalle','borde'])$(i).onchange=()=>{$('listaHoja').hidden=true};
+$('comparteHoja').onclick=()=>navigator.share({files:[hojaB]}).catch(()=>{});
 
 /* sin fotos: aviso claro en vez de una galería vacía */
 const DEPRUEBA=!/github\.io$|^localhost$|^127\./.test(location.hostname);
