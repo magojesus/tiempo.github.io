@@ -367,8 +367,22 @@ async function famosos(q){
   }
   return[];
 }
+/* si la foto principal no es de frente, prueba la del mismo artículo en otros idiomas */
+async function masDeFrente(f,b){
+  const mira=async x=>{const i=await cargaImg(x),c=caras(i)[0];return c?c.z/Math.min(i.width,i.height*.6):0};
+  try{
+    let mejor=b,nota=await mira(b);if(nota>.2)return b;
+    const base='&format=json&formatversion=2&origin=*',j=await pide(`https://${f.l}.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(f.t)}&prop=langlinks&lllimit=500${base}`,8000,'json');
+    const ll=j.query?.pages?.[0]?.langlinks||[],ls=['en','es','pt','fr','it','de','nl','pl','sv','ca'].map(k=>ll.find(x=>x.lang===k)).filter(Boolean),arch=u=>u.split('?')[0].split('/').pop().replace(/^\d+px-/,''),ya=new Set([arch(f.s)]);
+    const rs=await Promise.allSettled(ls.map(x=>pide(`https://${x.lang}.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(x.title)}&prop=pageimages&piprop=thumbnail&pithumbsize=960${base}`,8000,'json')));
+    const us=rs.map(r=>r.value?.query?.pages?.[0]?.thumbnail).filter(t=>t&&t.width>=200&&!/\.svg/i.test(t.source)&&!ya.has(arch(t.source))&&ya.add(arch(t.source))).map(t=>t.source).slice(0,5);
+    for(const r of await Promise.allSettled(us.map(u=>pide(u,12000,'blob'))))if(r.value)try{const n=await mira(r.value);if(n>nota+.04){nota=n;mejor=r.value}}catch(e){}
+    return mejor;
+  }catch(e){return b}
+}
 async function ponFamoso(f,busq){
-  return nuevaMeta(await achica(await pide(f.s,20000,'blob'),1600,.9),{t:f.t,u:`https://${f.l}.wikipedia.org/wiki/${encodeURIComponent(f.t.replace(/ /g,'_'))}`,...(busq?{busq:1}:{})});
+  const b=await masDeFrente(f,await pide(f.s,20000,'blob'));
+  return nuevaMeta(await achica(b,1600,.9),{t:f.t,u:`https://${f.l}.wikipedia.org/wiki/${encodeURIComponent(f.t.replace(/ /g,'_'))}`,...(busq?{busq:1}:{})});
 }
 function credito(m){const c=$('credito');c.textContent='';if(!m.t)return;c.append('Foto de Wikipedia: ');const a=document.createElement('a');a.href=m.u;a.target='_blank';a.rel='noopener';a.textContent=m.t;a.style.color='inherit';c.append(a)}
 const FALLA='No pude bajar la foto. Fijate que haya internet. En la página de prueba de Claude no funciona: anda en la app instalada.';
