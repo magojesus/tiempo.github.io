@@ -78,7 +78,7 @@ section>h2{font-size:clamp(28px,5vw,40px)}
  </div>
 </div>
 <div class="why">
- <div><div class="letters">F S V</div><p>Las 80 palabras tienen una de estas letras en la <b>tercera</b> posición y otra (o la misma) en la <b>anteúltima</b>. Por eso no importa cuál elijan.</p></div>
+ <div><div class="letters">F S V</div><p>Las 60 palabras tienen una de estas letras en la <b>tercera</b> posición y otra (o la misma) en la <b>anteúltima</b>. Por eso no importa cuál elijan.</p></div>
  <div><h3>Salidas</h3><p><b>Fruta con N:</b> si querés ir a lo 100 %, pedí “un número del uno al diez” → <b>Nueve</b>. <b>Setiembre</b> también tiene E. Si te da miedo la nuez, usá el <b>gambito de Sincoff</b> (pestaña Variantes). Decí siempre “país <b>de Sudamérica</b>”.</p></div>
  <div><h3>Con un solo espectador</h3><p>Dale a elegir “¿país de Sudamérica o provincia?”. Las dos ramas funcionan y su elección te dice cuál siguió.</p></div>
 </div></section>
@@ -109,7 +109,7 @@ input{font:16px Inter,sans-serif;padding:10px 12px;min-height:44px;border:1px so
 .wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 16px;margin:10px 0 28px;font-family:"Crimson Pro",serif;font-size:21px}
 .wl i{font-style:normal;color:var(--red);font-weight:600}
 </style>
-<section id="palabras"><h2>Las 80 palabras</h2><p class="lead">En rojo, la tercera letra y la anteúltima. En la tarjeta impresa no se marca nada.</p>
+<section id="palabras"><h2>Las 60 palabras</h2><p class="lead">En rojo, la tercera letra y la anteúltima. En la tarjeta impresa no se marca nada.</p>
 <h3>Lado A</h3><div class="wl" id="wa"></div><h3>Lado B</h3><div class="wl" id="wb"></div></section>
 
 <section id="variantes"><h2>Variantes de los suplementos</h2><p class="lead">Ideas de otros magos sobre el original, ya adaptadas a la versión argentina.</p><div id="vars"></div></section>
@@ -118,24 +118,24 @@ input{font:16px Inter,sans-serif;padding:10px 12px;min-height:44px;border:1px so
 .sheet{background:#fff;color:#1d1416;width:100%;max-width:640px;aspect-ratio:210/297;margin:12px 0 28px;box-shadow:0 2px 14px #0003;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);padding:7% 7.1%;container-type:inline-size}
 .tc{border:1px dashed #aaa;padding:2cqw 2.4cqw;text-align:center;font-family:"Crimson Pro",serif;overflow:hidden}
 .tc b{display:block;font-size:2.9cqw}.tc em{display:block;font-size:1.9cqw;color:#555;border-bottom:1px solid #333;padding-bottom:.5cqw;margin-bottom:.7cqw}
-.tc>div{display:flex;flex-wrap:wrap;justify-content:space-evenly;align-content:space-evenly;height:100%;font-size:2.15cqw;letter-spacing:.06em;line-height:1.25}.tc span{position:relative}
+.tc>div{display:flex;flex-wrap:wrap;justify-content:space-evenly;align-content:space-evenly;height:100%;font-size:2.6cqw;letter-spacing:.06em;line-height:1.25}.tc span{position:relative}
 .how{max-width:62ch}
 @media print{@page{size:A4;margin:0}
  body{background:#fff}header,main>section:not(#imprimir),#imprimir>*:not(.sheets){display:none!important}
  main{padding:0;max-width:none}#imprimir{display:block}
  .sheet{max-width:none;width:210mm;height:297mm;margin:0;box-shadow:none;padding:28.5mm 15mm;grid-template-columns:90mm 90mm;grid-template-rows:repeat(4,60mm);page-break-after:always}
- .tc{padding:3mm 4mm}.tc b{font-size:9.5pt}.tc em{font-size:6.5pt}.tc>div{font-size:7.3pt;line-height:1.25}}
+ .tc{padding:3mm 4mm}.tc b{font-size:9.5pt}.tc em{font-size:6.5pt}.tc>div{font-size:8.8pt;line-height:1.25}}
 </style>
 <section id="imprimir"><h2>Tarjetas para imprimir</h2>
-<div class="how"><p>Una hoja A4 en cartulina, <b>doble faz girando por el borde largo</b>. Salen 8 tarjetas de 9 × 6 cm, todas distintas: cada una tiene las mismas 80 palabras (40 por lado) en otro orden. El dorso ya está ubicado para que cada tarjeta coincida con su frente al imprimir doble faz. Cortá por las líneas punteadas.</p>
+<div class="how"><p>Una hoja A4 en cartulina, <b>doble faz girando por el borde largo</b>. Salen 8 tarjetas de 9 × 6 cm, todas distintas: cada una tiene las mismas 60 palabras (30 por lado) en otro orden. El dorso ya está ubicado para que cada tarjeta coincida con su frente al imprimir doble faz. Cortá por las líneas punteadas.</p>
 <div class="tools"><button class="btn" id="pr">Imprimir las tarjetas</button></div><p id="prmsg" class="note" hidden></p></div>
 <div class="sheets"><div class="sheet" id="sa"></div><div class="sheet" id="sb"></div></div></section>
 </main>
 
 <script>
 {
-const A=["liso","casa","distintivo","envase","pesa","bife","musa","reverso","sofá","gasa","masivo","tofu","gaseosa","lava","tasa","sustantivo","discurso","anverso","masa","nave","festivo","descenso","visa","novedoso","rifa","cosa","suspenso","desastroso","positivo","defensa","adverso","definitivo","fase","caso","mofa","obsesivo","gustoso","festiva","invasivo","costoso"];
-const B=["misa","pavo","reserva","musculoso","elfo","base","pasivo","foso","misterioso","instintivo","posesivo","alfalfa","despensa","deseoso","inverso","vaso","defectuoso","respetuoso","viscoso","paso","desuso","ansioso","jefe","divisa","piso","envidioso","vistoso","risa","peso","yeso","diva","café","reflexivo","beso","alfa","rosa","mesa","losa","descanso","diverso"];
+const A=["rosa", "leve", "café", "despensa", "pose", "vestirse", "ansioso", "nave", "casa", "sofá", "ruso", "piso", "pesa", "costoso", "diva", "bife", "yeso", "reserva", "lava", "messi", "visa", "festivo", "gaseosa", "misterioso", "wifi", "nasa", "tasa", "sosa", "vaso", "cosa"];
+const B=["vivo", "rifa", "fifa", "misa", "risa", "peso", "gustavo", "novedoso", "fosa", "masivo", "beso", "casarse", "descanso", "positivo", "jefe", "caso", "masa", "envase", "moverse", "fase", "liso", "jefa", "gasa", "lavarse", "base", "paso", "suspenso", "defensa", "mesa", "pavo"];
 const tabs=[["rutina","Rutina"],["cadena","Cadena"],["practica","Práctica"],["palabras","Palabras"],["variantes","Variantes"],["imprimir","Imprimir"]];
 const nav=document.getElementById('nav');
 nav.innerHTML=tabs.map(([id,t])=>`<button role="tab" data-id="${id}">${t}</button>`).join('');
@@ -166,9 +166,9 @@ const VR=[
 ["Pausa con esfuerzo","Giani","Mientras deletrean: “Esperá… volvé a esa letra”. Muestra que te cuesta captarla."],
 ["Palabras al azar","Derek Robbins","“Esta lista la generó una computadora: una persona nunca elige palabras realmente al azar, siempre tiene sesgos.” Le quita sospecha a la tarjeta."],
 ["Nada escrito","Bill Fritz","Dales tarjetas para que anoten su palabra final y arrepentite: “Mejor no, que nadie diga que espié. Guárdenlo en la mente.” Usás esas mismas tarjetas para escribir tus predicciones."],
-["Varias tarjetas","Laurence Morland","Las 8 tarjetas de la hoja tienen las mismas 80 palabras en otro orden. Abrilas en abanico y que cada uno saque la que quiera: parecen listas distintas. Después juntalas y guardalas."],
-["Libretitas antiguas","Bobby Warren","Dos libretitas viejas con 40 palabras escritas a mano en cada una, presentadas como restos de un estudio psicológico de los años 40."],
-["Escenario con pre-show","Ray Noble","Antes del show hacé la rutina con un espectador hasta <b>Río Negro</b>: “Esa es tu palabra especial, nadie más la sabe”. En el show subí a otra persona, mostrá las 80 palabras en grande, llevala a <b>Naranja</b> y revelala en una pizarra. Después del aplauso: “Siento otra conexión, alguien más está pensando una palabra…”. Que se pare el del pre-show, que la grite con la mente, y de golpe: “¡Río Negro!”."],
+["Varias tarjetas","Laurence Morland","Las 8 tarjetas de la hoja tienen las mismas 60 palabras en otro orden. Abrilas en abanico y que cada uno saque la que quiera: parecen listas distintas. Después juntalas y guardalas."],
+["Libretitas antiguas","Bobby Warren","Dos libretitas viejas con 30 palabras escritas a mano en cada una, presentadas como restos de un estudio psicológico de los años 40."],
+["Escenario con pre-show","Ray Noble","Antes del show hacé la rutina con un espectador hasta <b>Río Negro</b>: “Esa es tu palabra especial, nadie más la sabe”. En el show subí a otra persona, mostrá las 60 palabras en grande, llevala a <b>Naranja</b> y revelala en una pizarra. Después del aplauso: “Siento otra conexión, alguien más está pensando una palabra…”. Que se pare el del pre-show, que la grite con la mente, y de golpe: “¡Río Negro!”."],
 ["En una mesa","Greg Arce","Cuando el espectador llega a <b>Naranja</b>: “Llevemos esto a lo físico. Deletreá tu palabra… sentí la segunda letra (A)”. Pedile que piense en algo de la mesa que empiece con esa letra (azúcar, aceite…) y señalalo vos. Elegí antes la letra de NARANJA que te convenga según lo que haya."],
 ["Con un solo espectador","Stephen Yachanin","En el paso 6 dale a elegir: “¿un país o capital de Sudamérica, o una provincia?”. Las dos ramas funcionan y su elección te dice cuál siguió."]];
 document.getElementById('vars').innerHTML=VR.map(([t,a,x])=>`<div class="step"><div class="n" style="font-size:16px">✦</div><div><h3>${t}</h3><p style="margin:.2em 0">${x}</p><p class="note">Idea de ${a}</p></div></div>`).join('');
@@ -179,7 +179,7 @@ document.getElementById('wb').innerHTML=B.map(w=>`<span>${mark(w)}</span>`).join
 const month={f:"Febrero",s:"Septiembre",v:"Verano (estación)"};
 const ALL=A.concat(B);
 const sim=()=>{
- const p=[ALL[Math.random()*80|0],ALL[Math.random()*80|0]];
+ const p=[ALL[Math.random()*ALL.length|0],ALL[Math.random()*ALL.length|0]];
  const r=[[p[0].length-2,"anteúltima","país de Sudamérica","Ecuador","Última letra: R → provincia","Río Negro"],[2,"tercera","provincia argentina","Entre Ríos","Segunda letra: N → fruta","Naranja"]];
  document.getElementById('sim').innerHTML=p.map((w,k)=>{const [pos,pn,c2,a2,c3,a3]=r[k];const L=w[pos];
  const wm=[...w].map((c,i)=>i==pos?`<i>${c}</i>`:c).join('');
@@ -197,8 +197,8 @@ let js=5;const jr=()=>(js=(js*48271)%2147483647)/2147483647;
 const card=L=>`<div class="tc"><div>${L.map(w=>`<span style="margin:0 ${(jr()*1.6).toFixed(2)}em;top:${((jr()-.5)*.5).toFixed(2)}em">${w.toUpperCase()}</span>`).join('')}</div></div>`;
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const decks=[ALL];for(let i=1;i<8;i++){const d=ALL.slice();for(let j=d.length-1;j>0;j--){const k=rnd()*(j+1)|0;[d[j],d[k]]=[d[k],d[j]]}decks.push(d)}
-document.getElementById('sa').innerHTML=decks.map(d=>card(d.slice(0,40))).join('');
-document.getElementById('sb').innerHTML=[1,0,3,2,5,4,7,6].map(i=>card(decks[i].slice(40))).join('');
+document.getElementById('sa').innerHTML=decks.map(d=>card(d.slice(0,30))).join('');
+document.getElementById('sb').innerHTML=[1,0,3,2,5,4,7,6].map(i=>card(decks[i].slice(30))).join('');
 document.getElementById('pr').addEventListener('click',()=>{
  const m=document.getElementById('prmsg');
  try{window.print()}catch(e){}
