@@ -27,7 +27,17 @@ form{width:100%;max-width:560px}
 .op input:checked+span{background:#fffaf3;color:#12343b}
 .op input:focus-visible+span{outline:3px solid #f3cf9f}
 footer{margin-top:auto;padding-top:40px;font-size:14px;color:#3a2413}
-body.va form{opacity:.6;pointer-events:none}
+#g{display:none;position:fixed;left:0;right:0;top:calc(66px + env(safe-area-inset-top));bottom:0;width:100%;height:calc(100% - 66px - env(safe-area-inset-top));border:0;background:#fff}
+#p{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:9px;background:#fff3df}
+#p.ok{background:#1f7a45}
+/* Con resultados: la barra queda arriba y Google abajo */
+body.res{padding:calc(9px + env(safe-area-inset-top)) 10px 0;background:#12343b}
+body.res #hora,body.res #dia,body.res .op,body.res footer{display:none}
+body.res form{max-width:none}
+body.res #caja{height:48px;border-radius:14px;padding:0 4px 0 16px;box-shadow:none}
+body.res #ir{width:40px;height:40px;border-radius:11px}
+body.res #q{font-size:17px}
+body.res #g{display:block}
 </style></head><body>
 <div id="hora"></div><div id="dia"></div>
 <form id="f" action="#" autocomplete="off">
@@ -35,22 +45,57 @@ body.va form{opacity:.6;pointer-events:none}
 <button id="ir" aria-label="Buscar"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#fffaf3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h14M12 5l6 6-6 6"/></svg></button></div>
 <div class="op"><label><input type="radio" name="t" value="" checked><span>Todo</span></label><label><input type="radio" name="t" value="2"><span>Imágenes</span></label></div>
 </form>
-<footer>Los resultados se abren en Google</footer>
+<footer><span id="p"></span>Los resultados se abren en Google</footer>
+<iframe id="g" title="Resultados"></iframe>
 <script>
-var CANAL='https://ntfy.sh/mj0a8e753e5c8b3d434cbfb',$=function(i){return document.getElementById(i)};
+var SALE='https://ntfy.sh/mj0a8e753e5c8b3d434cbfb',ENTRA='https://ntfy.sh/mj0a8e753e5c8b3d434cbf',$=function(i){return document.getElementById(i)},
+desde=0,es=null,fin=false,traba=null,vistos={},g=$('g');
 function reloj(){var d=new Date();
   $('hora').textContent=d.getHours()+':'+('0'+d.getMinutes()).slice(-2);
   $('dia').textContent=d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'})}
 reloj();setInterval(reloj,5000);
+
+function url(d){
+  // Solo se arman búsquedas de Google: no se acepta ninguna otra dirección
+  var u='https://www.google.com/search?q='+encodeURIComponent(d.q.slice(0,300));
+  if(/^[0-9]{1,3}$/.test(d.udm||''))u+='&udm='+d.udm;
+  if(/^[a-z]{2,6}$/.test(d.tbm||''))u+='&tbm='+d.tbm;
+  return u;
+}
+function mostrar(d){
+  var h=/^[\w=&%.:~,+\/;-]{4,900}$/.test(d.h||'')?'#'+d.h:'';
+  if(d.fin===true){fin=true;if(es)es.close();location.replace(url(d)+h);return}
+  $('q').value=d.q;document.body.className='res';
+  var n=g.cloneNode();n.src=url(d)+'&igu=1'+h;g.replaceWith(n);g=n; // no suma pasos al botón Atrás
+}
+// El espectador busca: va al celular del mago y acá se ven los resultados
 $('f').addEventListener('submit',function(e){
-  e.preventDefault();
-  var q=$('q').value.trim(),udm=document.querySelector('[name=t]:checked').value;
-  if(!q||document.body.className)return;
-  document.body.className='va';$('q').blur();
-  var ido=false;
-  function ir(){if(ido)return;ido=true;location.replace('https://www.google.com/search?q='+encodeURIComponent(q)+(udm?'&udm='+udm:''))}
-  function mandar(n){return fetch(CANAL,{method:'POST',body:JSON.stringify({q:q,udm:udm,tbm:''}),keepalive:true}).then(function(r){if(!r.ok)throw 0}).catch(function(){if(n&&!ido)return mandar(n-1)})}
-  mandar(2).then(ir);setTimeout(ir,2500);
+  e.preventDefault();despierta();
+  var q=$('q').value.trim(),d={q:q,udm:document.querySelector('[name=t]:checked').value,tbm:''};
+  if(!q)return;
+  $('q').blur();mostrar(d);
+  (function mandar(n){fetch(SALE,{method:'POST',body:JSON.stringify(d),keepalive:true}).then(function(r){if(!r.ok)throw 0}).catch(function(){if(n)setTimeout(function(){mandar(n-1)},1000)})})(6);
 });
-window.addEventListener('pageshow',function(){document.body.className=''});
+// El mago busca: llega acá
+function linea(t){var o,d;try{o=JSON.parse(t)}catch(e){return}
+  if(o.event=='open'&&!desde)desde=o.time;
+  if(o.event!='message'||vistos[o.id]||fin)return;
+  vistos[o.id]=1;desde=Math.max(desde,o.time);
+  try{d=JSON.parse(o.message)}catch(e){return}
+  if(d&&typeof d.q=='string'&&d.q)mostrar(d)}
+function conectar(){
+  if(fin)return;if(es)es.close();
+  es=new EventSource(ENTRA+'/sse'+(desde?'?since='+desde:''));
+  es.addEventListener('open',function(e){$('p').className='ok';if(e.data)linea(e.data)});
+  es.onmessage=function(e){linea(e.data)};
+  es.onerror=function(){$('p').className='';es.close();clearTimeout(conectar.t);conectar.t=setTimeout(conectar,1500)};
+}
+function despierta(){
+  if(!navigator.wakeLock||traba||document.hidden)return;
+  navigator.wakeLock.request('screen').then(function(w){traba=w;w.addEventListener('release',function(){traba=null})}).catch(function(){});
+}
+document.addEventListener('click',despierta);
+document.addEventListener('visibilitychange',function(){if(!document.hidden){despierta();conectar()}});
+window.addEventListener('online',conectar);
+conectar();despierta();
 </script></body></html>

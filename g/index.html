@@ -1,64 +1,101 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
-<title>&#8203;</title><link rel="icon" href="data:,">
-<link rel="preconnect" href="https://www.google.com">
+<meta name="theme-color" content="#12343b"><title>Inicio</title><link rel="icon" href="data:,">
+<link rel="preconnect" href="https://ntfy.sh"><link rel="preconnect" href="https://www.google.com">
 <style>
-html,body{margin:0;height:100%;background:#fff;overflow:hidden}
-iframe{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:1}
-#carga{position:fixed;top:45%;width:100%;text-align:center;color:#8a8a8a;font:15px system-ui,sans-serif}
-.z{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;color:#767676;font:17px system-ui,sans-serif}
-#arriba{top:0;height:33.33%;border-bottom:1px solid #eee}#abajo{top:33.33%;bottom:60px}
-/* Tapa invisible: el primer toque evita que se apague la pantalla */
-#tapa{position:fixed;inset:0;z-index:2;-webkit-tap-highlight-color:transparent}
-#z{position:fixed;left:50%;bottom:6px;width:64px;height:56px;margin-left:-32px;z-index:3;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
-#p{width:9px;height:9px;border-radius:50%;background:#e0a030;box-shadow:0 0 0 2px #fff}
-#p.red{background:#3aa655}
-#carga{position:fixed;top:45%;width:100%;text-align:center;color:#767676;font:15px system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:13vh 22px 24px;color:#fdf6ec;
+font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;
+background:#12343b linear-gradient(178deg,#12343b 0%,#2c5a5e 38%,#c98a5e 78%,#e9b77d 100%) fixed}
+#hora{font-size:84px;font-weight:200;line-height:1;letter-spacing:-3px;font-variant-numeric:tabular-nums}
+#dia{margin:10px 0 44px 5px;font-size:17px;opacity:.88}
+#dia:first-letter{text-transform:uppercase}
+form{width:100%;max-width:560px}
+#caja{display:flex;align-items:center;height:60px;padding:0 8px 0 20px;border-radius:18px;background:#fffaf3;box-shadow:0 14px 34px rgba(10,30,34,.32)}
+#q{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:400 19px/1 inherit;font-family:inherit;color:#1d2b2e;-webkit-appearance:none;appearance:none}
+#q::placeholder{color:#6d7a7b}
+#q::-webkit-search-cancel-button{display:none}
+#ir{width:44px;height:44px;border:0;border-radius:13px;background:#12343b;display:grid;place-items:center;cursor:pointer}
+#caja:focus-within{box-shadow:0 0 0 3px #f3cf9f,0 14px 34px rgba(10,30,34,.32)}
+.op{display:flex;gap:10px;margin-top:16px}
+.op label{cursor:pointer}
+.op input{position:absolute;opacity:0}
+.op span{display:block;padding:11px 18px;border-radius:12px;font-size:16px;background:rgba(12,36,41,.42)}
+.op input:checked+span{background:#fffaf3;color:#12343b}
+.op input:focus-visible+span{outline:3px solid #f3cf9f}
+footer{margin-top:auto;padding-top:40px;font-size:14px;color:#3a2413}
+#g{display:none;position:fixed;left:0;right:0;top:calc(66px + env(safe-area-inset-top));bottom:0;width:100%;height:calc(100% - 66px - env(safe-area-inset-top));border:0;background:#fff}
+#p{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:9px;background:#fff3df}
+#p.ok{background:#1f7a45}
+/* Con resultados: la barra queda arriba y Google abajo */
+body.res{padding:calc(9px + env(safe-area-inset-top)) 10px 0;background:#12343b}
+body.res #hora,body.res #dia,body.res .op,body.res footer{display:none}
+body.res form{max-width:none}
+body.res #caja{height:48px;border-radius:14px;padding:0 4px 0 16px;box-shadow:none}
+body.res #ir{width:40px;height:40px;border-radius:11px}
+body.res #q{font-size:17px}
+body.res #g{display:block}
 </style></head><body>
-<div id="carga">Cargando…</div>
-<iframe id="g" src="https://www.google.com/webhp?igu=1" allow="autoplay"></iframe>
-<div id="tapa"></div><div id="z"><div id="p"></div></div>
+<div id="hora"></div><div id="dia"></div>
+<form id="f" action="#" autocomplete="off">
+<div id="caja"><input id="q" type="search" enterkeyhint="search" maxlength="200" placeholder="¿Qué querés buscar?" aria-label="Buscar" autocapitalize="off">
+<button id="ir" aria-label="Buscar"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#fffaf3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h14M12 5l6 6-6 6"/></svg></button></div>
+<div class="op"><label><input type="radio" name="t" value="" checked><span>Todo</span></label><label><input type="radio" name="t" value="2"><span>Imágenes</span></label></div>
+</form>
+<footer><span id="p"></span>Los resultados se abren en Google</footer>
+<iframe id="g" title="Resultados"></iframe>
 <script>
-// Punto naranja = conectando · verde = listo. Tocar el punto = al revés (busca el espectador).
-var z=document.getElementById('z'),luego=0;
-function sacar(){z.style.display='none'}
-function est(ok){p.className=ok?'red':'';if(ok&&!luego)luego=setTimeout(sacar,15000)}
-var BASE='https://ntfy.sh/mj0a8e753e5c8b3d434cbf',p=document.getElementById('p'),g=document.getElementById('g'),tapa=document.getElementById('tapa'),
-desde=0,es=null,fin=false,traba=null,vistos={};
-function abrir(m){
-  if(fin)return;var d;try{d=JSON.parse(m)}catch(e){return}
-  if(!d||typeof d.q!='string'||!d.q)return;
+var SALE='https://ntfy.sh/mj0a8e753e5c8b3d434cbfb',ENTRA='https://ntfy.sh/mj0a8e753e5c8b3d434cbf',$=function(i){return document.getElementById(i)},
+desde=0,es=null,fin=false,traba=null,vistos={},g=$('g');
+function reloj(){var d=new Date();
+  $('hora').textContent=d.getHours()+':'+('0'+d.getMinutes()).slice(-2);
+  $('dia').textContent=d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'})}
+reloj();setInterval(reloj,5000);
+
+function url(d){
   // Solo se arman búsquedas de Google: no se acepta ninguna otra dirección
   var u='https://www.google.com/search?q='+encodeURIComponent(d.q.slice(0,300));
   if(/^[0-9]{1,3}$/.test(d.udm||''))u+='&udm='+d.udm;
   if(/^[a-z]{2,6}$/.test(d.tbm||''))u+='&tbm='+d.tbm;
-  // Imagen abierta en Google
-  var h=/^[\w=&%.:~,+\/;-]{4,900}$/.test(d.h||'')?'#'+d.h:'';
-  if(d.fin===true){fin=true;if(es)es.close();location.replace(u+h);return}
-  sacar();
-  // Marco nuevo: no suma pasos al botón Atrás
-  var n=g.cloneNode();n.src=u+'&igu=1'+h;g.replaceWith(n);g=n;
+  return u;
 }
-function linea(t){var o;try{o=JSON.parse(t)}catch(e){return}
+function mostrar(d){
+  var h=/^[\w=&%.:~,+\/;-]{4,900}$/.test(d.h||'')?'#'+d.h:'';
+  if(d.fin===true){fin=true;if(es)es.close();location.replace(url(d)+h);return}
+  $('q').value=d.q;document.body.className='res';
+  var n=g.cloneNode();n.src=url(d)+'&igu=1'+h;g.replaceWith(n);g=n; // no suma pasos al botón Atrás
+}
+// El espectador busca: va al celular del mago y acá se ven los resultados
+$('f').addEventListener('submit',function(e){
+  e.preventDefault();despierta();
+  var q=$('q').value.trim(),d={q:q,udm:document.querySelector('[name=t]:checked').value,tbm:''};
+  if(!q)return;
+  $('q').blur();mostrar(d);
+  (function mandar(n){fetch(SALE,{method:'POST',body:JSON.stringify(d),keepalive:true}).then(function(r){if(!r.ok)throw 0}).catch(function(){if(n)setTimeout(function(){mandar(n-1)},1000)})})(6);
+});
+// El mago busca: llega acá
+function linea(t){var o,d;try{o=JSON.parse(t)}catch(e){return}
   if(o.event=='open'&&!desde)desde=o.time;
-  if(o.event=='message'&&!vistos[o.id]){vistos[o.id]=1;desde=Math.max(desde,o.time);abrir(o.message)}}
+  if(o.event!='message'||vistos[o.id]||fin)return;
+  vistos[o.id]=1;desde=Math.max(desde,o.time);
+  try{d=JSON.parse(o.message)}catch(e){return}
+  if(d&&typeof d.q=='string'&&d.q)mostrar(d)}
 function conectar(){
   if(fin)return;if(es)es.close();
-  es=new EventSource(BASE+'/sse'+(desde?'?since='+desde:''));
-  es.addEventListener('open',function(e){est(1);if(e.data)linea(e.data)});
+  es=new EventSource(ENTRA+'/sse'+(desde?'?since='+desde:''));
+  es.addEventListener('open',function(e){$('p').className='ok';if(e.data)linea(e.data)});
   es.onmessage=function(e){linea(e.data)};
-  es.onerror=function(){est(0);es.close();clearTimeout(conectar.t);conectar.t=setTimeout(conectar,1500)};
+  es.onerror=function(){$('p').className='';es.close();clearTimeout(conectar.t);conectar.t=setTimeout(conectar,1500)};
 }
 function despierta(){
   if(!navigator.wakeLock||traba||document.hidden)return;
   navigator.wakeLock.request('screen').then(function(w){traba=w;w.addEventListener('release',function(){traba=null})}).catch(function(){});
 }
-z.addEventListener('click',function(){fin=true;if(es)es.close();location.replace('../b/')});
-tapa.addEventListener('click',function(){despierta();tapa.style.display='none'});
+document.addEventListener('click',despierta);
 document.addEventListener('visibilitychange',function(){if(!document.hidden){despierta();conectar()}});
 window.addEventListener('online',conectar);
-g.addEventListener('load',function(){document.getElementById('carga').textContent=''});setTimeout(function(){document.getElementById('carga').textContent=''},4000);
 conectar();despierta();
 </script></body></html>
