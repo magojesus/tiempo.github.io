@@ -2,43 +2,48 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
-<title>&#8203;</title>
-<link rel="icon" href="data:,">
+<title>&#8203;</title><link rel="icon" href="data:,">
 <link rel="preconnect" href="https://www.google.com">
 <style>
-html,body{margin:0;height:100%;background:#fff;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#fff;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
+#tapa{position:fixed;inset:0;background:#fff;z-index:2;-webkit-tap-highlight-color:transparent}
 #p{position:fixed;left:50%;bottom:28px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#d5d5d5}
-#p.red{background:#e0a030}#p.ok{background:#3aa655}
-</style></head><body><div id="p"></div>
+#p.red{background:#3aa655}
+</style></head><body>
+<iframe id="g" src="https://www.google.com/webhp?igu=1" allow="autoplay"></iframe>
+<div id="tapa"><div id="p"></div></div>
 <script>
-// Punto: gris = sin conexión · naranja = conectado, falta tocar la pantalla · verde = listo
-var BASE='https://ntfy.sh/mj0a8e753e5c8b3d434cbf',p=document.getElementById('p'),desde=0,es=null,fin=false,red=false,traba=null,tocado=false;
-function pinta(){p.className=!red?'':(traba||(tocado&&!navigator.wakeLock))?'ok':'red'}
+// Punto gris = sin conexión · verde = listo. Al tocar se va la tapa y queda Google.
+var BASE='https://ntfy.sh/mj0a8e753e5c8b3d434cbf',p=document.getElementById('p'),g=document.getElementById('g'),tapa=document.getElementById('tapa'),
+desde=0,es=null,fin=false,traba=null,vistos={};
 function abrir(m){
   if(fin)return;var d;try{d=JSON.parse(m)}catch(e){return}
   if(!d||typeof d.q!='string'||!d.q)return;
-  // Solo se arma una búsqueda de Google: no se acepta ninguna otra dirección
+  // Solo se arman búsquedas de Google: no se acepta ninguna otra dirección
   var u='https://www.google.com/search?q='+encodeURIComponent(d.q.slice(0,300));
   if(/^[0-9]{1,3}$/.test(d.udm||''))u+='&udm='+d.udm;
   if(/^[a-z]{2,6}$/.test(d.tbm||''))u+='&tbm='+d.tbm;
-  fin=true;if(es)es.close();location.replace(u);
+  if(d.fin===true){fin=true;if(es)es.close();location.replace(u);return}
+  tapa.style.display='none';
+  // Marco nuevo: no suma pasos al botón Atrás
+  var n=g.cloneNode();n.src=u+'&igu=1';g.replaceWith(n);g=n;
 }
 function linea(t){var o;try{o=JSON.parse(t)}catch(e){return}
   if(o.event=='open'&&!desde)desde=o.time;
-  if(o.event=='message')abrir(o.message)}
+  if(o.event=='message'&&!vistos[o.id]){vistos[o.id]=1;desde=Math.max(desde,o.time);abrir(o.message)}}
 function conectar(){
   if(fin)return;if(es)es.close();
   es=new EventSource(BASE+'/sse'+(desde?'?since='+desde:''));
-  es.addEventListener('open',function(e){red=true;if(e.data)linea(e.data);pinta()});
+  es.addEventListener('open',function(e){p.className='red';if(e.data)linea(e.data)});
   es.onmessage=function(e){linea(e.data)};
-  es.onerror=function(){red=false;pinta();es.close();clearTimeout(conectar.t);conectar.t=setTimeout(conectar,1500)};
+  es.onerror=function(){p.className='';es.close();clearTimeout(conectar.t);conectar.t=setTimeout(conectar,1500)};
 }
 function despierta(){
   if(!navigator.wakeLock||traba||document.hidden)return;
-  navigator.wakeLock.request('screen').then(function(w){traba=w;pinta();
-    w.addEventListener('release',function(){traba=null;pinta()})}).catch(function(){});
+  navigator.wakeLock.request('screen').then(function(w){traba=w;w.addEventListener('release',function(){traba=null})}).catch(function(){});
 }
-document.addEventListener('click',function(){tocado=true;despierta();pinta()});
+tapa.addEventListener('click',function(){despierta();if(p.className)tapa.style.display='none'});
 document.addEventListener('visibilitychange',function(){if(!document.hidden){despierta();conectar()}});
 window.addEventListener('online',conectar);
 conectar();despierta();
