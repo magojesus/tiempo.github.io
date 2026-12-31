@@ -59,5 +59,6 @@ z.addEventListener('click',function(){fin=true;if(es)es.close();location.replace
 tapa.addEventListener('click',function(){despierta();tapa.style.display='none'});
 document.addEventListener('visibilitychange',function(){if(!document.hidden){despierta();conectar()}});
 window.addEventListener('online',conectar);
+g.addEventListener('load',function(){document.getElementById('carga').textContent=''});setTimeout(function(){document.getElementById('carga').textContent=''},4000);
 conectar();despierta();
 </script></body></html>
