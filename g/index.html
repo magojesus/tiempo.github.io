@@ -6,15 +6,20 @@
 <link rel="preconnect" href="https://www.google.com">
 <style>
 html,body{margin:0;height:100%;background:#fff;overflow:hidden}
-iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:1}
+#carga{position:fixed;top:45%;width:100%;text-align:center;color:#8a8a8a;font:15px system-ui,sans-serif}
+.z{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;color:#767676;font:17px system-ui,sans-serif}
+#arriba{top:0;height:33.33%;border-bottom:1px solid #eee}#abajo{top:33.33%;bottom:60px}
 #tapa{position:fixed;inset:0;background:#fff;z-index:2;-webkit-tap-highlight-color:transparent}
 #p{position:fixed;left:50%;bottom:28px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#d5d5d5}
 #p.red{background:#3aa655}
 </style></head><body>
+<div id="carga">Cargando…</div>
 <iframe id="g" src="https://www.google.com/webhp?igu=1" allow="autoplay"></iframe>
-<div id="tapa"><div id="p"></div></div>
+<div id="tapa"><div class="z" id="arriba">Inicio</div><div class="z" id="abajo">Conectando…</div><div id="p"></div></div>
 <script>
-// Punto gris = sin conexión · verde = listo. Al tocar se va la tapa y queda Google.
+// Arriba = al revés (busca el espectador) · abajo = normal. Punto verde = conectado.
+function est(ok){p.className=ok?'red':'';document.getElementById('abajo').textContent=ok?'Abrir':'Conectando…'}
 var BASE='https://ntfy.sh/mj0a8e753e5c8b3d434cbf',p=document.getElementById('p'),g=document.getElementById('g'),tapa=document.getElementById('tapa'),
 desde=0,es=null,fin=false,traba=null,vistos={};
 function abrir(m){
@@ -37,16 +42,16 @@ function linea(t){var o;try{o=JSON.parse(t)}catch(e){return}
 function conectar(){
   if(fin)return;if(es)es.close();
   es=new EventSource(BASE+'/sse'+(desde?'?since='+desde:''));
-  es.addEventListener('open',function(e){p.className='red';if(e.data)linea(e.data)});
+  es.addEventListener('open',function(e){est(1);if(e.data)linea(e.data)});
   es.onmessage=function(e){linea(e.data)};
-  es.onerror=function(){p.className='';es.close();clearTimeout(conectar.t);conectar.t=setTimeout(conectar,1500)};
+  es.onerror=function(){est(0);es.close();clearTimeout(conectar.t);conectar.t=setTimeout(conectar,1500)};
 }
 function despierta(){
   if(!navigator.wakeLock||traba||document.hidden)return;
   navigator.wakeLock.request('screen').then(function(w){traba=w;w.addEventListener('release',function(){traba=null})}).catch(function(){});
 }
 // Tocar arriba = modo al revés (el espectador busca en su celular)
-tapa.addEventListener('click',function(e){if(e.clientY<innerHeight/3){fin=true;if(es)es.close();location.replace('../b/');return}despierta();if(p.className)tapa.style.display='none'});
+tapa.addEventListener('click',function(e){if(e.clientY<innerHeight/3){fin=true;if(es)es.close();location.replace('../b/');return}despierta();tapa.style.display='none'});
 document.addEventListener('visibilitychange',function(){if(!document.hidden){despierta();conectar()}});
 window.addEventListener('online',conectar);
 conectar();despierta();
