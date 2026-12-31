@@ -38,7 +38,13 @@ body.res #caja{height:48px;border-radius:14px;padding:0 4px 0 16px;box-shadow:no
 body.res #ir{width:40px;height:40px;border-radius:11px}
 body.res #q{font-size:17px}
 body.res #g{display:block}
-</style></head><body>
+/* Modo Google (busca el mago): Google a pantalla completa, sin la barra */
+body.goo{padding:0;background:#fff}
+body.goo>*:not(#g):not(#tapa){display:none}
+body.goo #g{display:block;top:0;height:100%}
+#tapa{display:none;position:fixed;inset:0;z-index:2;-webkit-tap-highlight-color:transparent}
+body.espera>*{visibility:hidden}
+</style></head><body class="espera"><div id="tapa"></div>
 <div id="hora"></div><div id="dia"></div>
 <form id="f" action="#" autocomplete="off">
 <div id="caja"><input id="q" type="search" enterkeyhint="search" maxlength="200" placeholder="¿Qué querés buscar?" aria-label="Buscar" autocapitalize="off">
@@ -48,7 +54,7 @@ body.res #g{display:block}
 <footer><span id="p"></span>Los resultados se abren en Google</footer>
 <iframe id="g" title="Resultados"></iframe>
 <script>
-var SALE='https://ntfy.sh/mj0a8e753e5c8b3d434cbfb',ENTRA='https://ntfy.sh/mj0a8e753e5c8b3d434cbf',$=function(i){return document.getElementById(i)},
+var SALE='https://ntfy.sh/mj0a8e753e5c8b3d434cbfb',ENTRA='https://ntfy.sh/mj0a8e753e5c8b3d434cbf',MODO='https://ntfy.sh/mj0a8e753e5c8b3d434cbfm',modo='',$=function(i){return document.getElementById(i)},
 desde=0,es=null,fin=false,traba=null,vistos={},g=$('g');
 function reloj(){var d=new Date();
   $('hora').textContent=d.getHours()+':'+('0'+d.getMinutes()).slice(-2);
@@ -65,8 +71,24 @@ function url(d){
 function mostrar(d){
   var h=/^[\w=&%.:~,+\/;-]{4,900}$/.test(d.h||'')?'#'+d.h:'';
   if(d.fin===true){fin=true;if(es)es.close();location.replace(url(d)+h);return}
-  $('q').value=d.q;document.body.className='res';
+  $('q').value=d.q;document.body.className=modo=='google'?'goo':'res';
   var n=g.cloneNode();n.src=url(d)+'&igu=1'+h;g.replaceWith(n);g=n; // no suma pasos al botón Atrás
+}
+// La app elige qué se ve: 'google' (busca el mago) o 'reloj' (busca el espectador)
+function poner(m,deCero){
+  if(fin||(m!='google'&&m!='reloj')||(m==modo&&!deCero))return;
+  modo=m;$('q').value='';
+  var n=g.cloneNode();n.removeAttribute('src');
+  if(m=='google'){n.src='https://www.google.com/webhp?igu=1';$('tapa').style.display='block'}
+  else $('tapa').style.display='none';
+  g.replaceWith(n);g=n;document.body.className=m=='google'?'goo':'';
+}
+$('tapa').addEventListener('click',function(){$('tapa').style.display='none'}); // el primer toque mantiene la pantalla prendida
+function modoGuardado(){
+  fetch(MODO+'/json?poll=1&since=12h',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+    var u='';t.split('\n').forEach(function(l){try{var o=JSON.parse(l);if(o.event=='message')u=JSON.parse(o.message).modo||u}catch(e){}});
+    if(!modo)poner(u||'reloj')}).catch(function(){if(!modo)poner('reloj')});
+  setTimeout(function(){if(!modo)poner('reloj')},3000);
 }
 // El espectador busca: va al celular del mago y acá se ven los resultados
 $('f').addEventListener('submit',function(e){
@@ -82,10 +104,12 @@ function linea(t){var o,d;try{o=JSON.parse(t)}catch(e){return}
   if(o.event!='message'||vistos[o.id]||fin)return;
   vistos[o.id]=1;desde=Math.max(desde,o.time);
   try{d=JSON.parse(o.message)}catch(e){return}
-  if(d&&typeof d.q=='string'&&d.q)mostrar(d)}
+  if(!d)return;
+  if(typeof d.modo=='string'){poner(d.modo,d.cero===true);return}
+  if(typeof d.q=='string'&&d.q){if(!modo)modo='reloj';mostrar(d)}}
 function conectar(){
   if(fin)return;if(es)es.close();
-  es=new EventSource(ENTRA+'/sse'+(desde?'?since='+desde:''));
+  es=new EventSource(ENTRA+','+MODO.split('/').pop()+'/sse'+(desde?'?since='+desde:''));
   es.addEventListener('open',function(e){$('p').className='ok';if(e.data)linea(e.data)});
   es.onmessage=function(e){linea(e.data)};
   es.onerror=function(){$('p').className='';es.close();clearTimeout(conectar.t);conectar.t=setTimeout(conectar,1500)};
@@ -97,5 +121,5 @@ function despierta(){
 document.addEventListener('click',despierta);
 document.addEventListener('visibilitychange',function(){if(!document.hidden){despierta();conectar()}});
 window.addEventListener('online',conectar);
-conectar();despierta();
+conectar();despierta();modoGuardado();
 </script></body></html>
