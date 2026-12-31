@@ -74,7 +74,7 @@ $('f').addEventListener('submit',function(e){
   var q=$('q').value.trim(),d={q:q,udm:document.querySelector('[name=t]:checked').value,tbm:''};
   if(!q)return;
   $('q').blur();mostrar(d);
-  (function mandar(n){fetch(SALE,{method:'POST',body:JSON.stringify(d),keepalive:true}).then(function(r){if(!r.ok)throw 0}).catch(function(){if(n)setTimeout(function(){mandar(n-1)},1000)})})(6);
+  (function mandar(n){fetch(SALE+'/publish?message='+encodeURIComponent(JSON.stringify(d))+'&t='+Date.now(),{cache:'no-store',keepalive:true}).then(function(r){if(!r.ok)throw 0}).catch(function(){if(n)setTimeout(function(){mandar(n-1)},1000)})})(6);
 });
 // El mago busca: llega acá
 function linea(t){var o,d;try{o=JSON.parse(t)}catch(e){return}
