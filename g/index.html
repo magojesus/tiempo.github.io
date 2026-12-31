@@ -10,16 +10,21 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:1}
 #carga{position:fixed;top:45%;width:100%;text-align:center;color:#8a8a8a;font:15px system-ui,sans-serif}
 .z{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;color:#767676;font:17px system-ui,sans-serif}
 #arriba{top:0;height:33.33%;border-bottom:1px solid #eee}#abajo{top:33.33%;bottom:60px}
-#tapa{position:fixed;inset:0;background:#fff;z-index:2;-webkit-tap-highlight-color:transparent}
-#p{position:fixed;left:50%;bottom:28px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#d5d5d5}
+/* Tapa invisible: el primer toque evita que se apague la pantalla */
+#tapa{position:fixed;inset:0;z-index:2;-webkit-tap-highlight-color:transparent}
+#z{position:fixed;left:50%;bottom:6px;width:64px;height:56px;margin-left:-32px;z-index:3;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+#p{width:9px;height:9px;border-radius:50%;background:#e0a030;box-shadow:0 0 0 2px #fff}
 #p.red{background:#3aa655}
+#carga{position:fixed;top:45%;width:100%;text-align:center;color:#767676;font:15px system-ui,sans-serif}
 </style></head><body>
 <div id="carga">Cargando…</div>
 <iframe id="g" src="https://www.google.com/webhp?igu=1" allow="autoplay"></iframe>
-<div id="tapa"><div class="z" id="arriba">Inicio</div><div class="z" id="abajo">Conectando…</div><div id="p"></div></div>
+<div id="tapa"></div><div id="z"><div id="p"></div></div>
 <script>
-// Arriba = al revés (busca el espectador) · abajo = normal. Punto verde = conectado.
-function est(ok){p.className=ok?'red':'';document.getElementById('abajo').textContent=ok?'Abrir':'Conectando…'}
+// Punto naranja = conectando · verde = listo. Tocar el punto = al revés (busca el espectador).
+var z=document.getElementById('z'),luego=0;
+function sacar(){z.style.display='none'}
+function est(ok){p.className=ok?'red':'';if(ok&&!luego)luego=setTimeout(sacar,15000)}
 var BASE='https://ntfy.sh/mj0a8e753e5c8b3d434cbf',p=document.getElementById('p'),g=document.getElementById('g'),tapa=document.getElementById('tapa'),
 desde=0,es=null,fin=false,traba=null,vistos={};
 function abrir(m){
@@ -32,7 +37,7 @@ function abrir(m){
   // Imagen abierta en Google
   var h=/^[\w=&%.:~,+\/;-]{4,900}$/.test(d.h||'')?'#'+d.h:'';
   if(d.fin===true){fin=true;if(es)es.close();location.replace(u+h);return}
-  tapa.style.display='none';
+  sacar();
   // Marco nuevo: no suma pasos al botón Atrás
   var n=g.cloneNode();n.src=u+'&igu=1'+h;g.replaceWith(n);g=n;
 }
@@ -50,8 +55,8 @@ function despierta(){
   if(!navigator.wakeLock||traba||document.hidden)return;
   navigator.wakeLock.request('screen').then(function(w){traba=w;w.addEventListener('release',function(){traba=null})}).catch(function(){});
 }
-// Tocar arriba = modo al revés (el espectador busca en su celular)
-tapa.addEventListener('click',function(e){if(e.clientY<innerHeight/3){fin=true;if(es)es.close();location.replace('../b/');return}despierta();tapa.style.display='none'});
+z.addEventListener('click',function(){fin=true;if(es)es.close();location.replace('../b/')});
+tapa.addEventListener('click',function(){despierta();tapa.style.display='none'});
 document.addEventListener('visibilitychange',function(){if(!document.hidden){despierta();conectar()}});
 window.addEventListener('online',conectar);
 conectar();despierta();
