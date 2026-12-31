@@ -45,7 +45,8 @@ function despierta(){
   if(!navigator.wakeLock||traba||document.hidden)return;
   navigator.wakeLock.request('screen').then(function(w){traba=w;w.addEventListener('release',function(){traba=null})}).catch(function(){});
 }
-tapa.addEventListener('click',function(){despierta();if(p.className)tapa.style.display='none'});
+// Tocar arriba = modo al revés (el espectador busca en su celular)
+tapa.addEventListener('click',function(e){if(e.clientY<innerHeight/3){fin=true;if(es)es.close();location.replace('../b/');return}despierta();if(p.className)tapa.style.display='none'});
 document.addEventListener('visibilitychange',function(){if(!document.hidden){despierta();conectar()}});
 window.addEventListener('online',conectar);
 conectar();despierta();

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta name="theme-color" content="#12343b"><title>Inicio</title><link rel="icon" href="data:,">
+<link rel="preconnect" href="https://ntfy.sh"><link rel="preconnect" href="https://www.google.com">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:13vh 22px 24px;color:#fdf6ec;
+font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;
+background:#12343b linear-gradient(178deg,#12343b 0%,#2c5a5e 38%,#c98a5e 78%,#e9b77d 100%) fixed}
+#hora{font-size:84px;font-weight:200;line-height:1;letter-spacing:-3px;font-variant-numeric:tabular-nums}
+#dia{margin:10px 0 44px 5px;font-size:17px;opacity:.88}
+#dia:first-letter{text-transform:uppercase}
+form{width:100%;max-width:560px}
+#caja{display:flex;align-items:center;height:60px;padding:0 8px 0 20px;border-radius:18px;background:#fffaf3;box-shadow:0 14px 34px rgba(10,30,34,.32)}
+#q{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:400 19px/1 inherit;font-family:inherit;color:#1d2b2e;-webkit-appearance:none;appearance:none}
+#q::placeholder{color:#6d7a7b}
+#q::-webkit-search-cancel-button{display:none}
+#ir{width:44px;height:44px;border:0;border-radius:13px;background:#12343b;display:grid;place-items:center;cursor:pointer}
+#caja:focus-within{box-shadow:0 0 0 3px #f3cf9f,0 14px 34px rgba(10,30,34,.32)}
+.op{display:flex;gap:10px;margin-top:16px}
+.op label{cursor:pointer}
+.op input{position:absolute;opacity:0}
+.op span{display:block;padding:11px 18px;border-radius:12px;font-size:16px;background:rgba(12,36,41,.42)}
+.op input:checked+span{background:#fffaf3;color:#12343b}
+.op input:focus-visible+span{outline:3px solid #f3cf9f}
+footer{margin-top:auto;padding-top:40px;font-size:14px;color:#3a2413}
+body.va form{opacity:.6;pointer-events:none}
+</style></head><body>
+<div id="hora"></div><div id="dia"></div>
+<form id="f" action="#" autocomplete="off">
+<div id="caja"><input id="q" type="search" enterkeyhint="search" maxlength="200" placeholder="¿Qué querés buscar?" aria-label="Buscar" autocapitalize="off">
+<button id="ir" aria-label="Buscar"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#fffaf3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h14M12 5l6 6-6 6"/></svg></button></div>
+<div class="op"><label><input type="radio" name="t" value="" checked><span>Todo</span></label><label><input type="radio" name="t" value="2"><span>Imágenes</span></label></div>
+</form>
+<footer>Los resultados se abren en Google</footer>
+<script>
+var CANAL='https://ntfy.sh/mj0a8e753e5c8b3d434cbfb',$=function(i){return document.getElementById(i)};
+function reloj(){var d=new Date();
+  $('hora').textContent=d.getHours()+':'+('0'+d.getMinutes()).slice(-2);
+  $('dia').textContent=d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'})}
+reloj();setInterval(reloj,5000);
+$('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var q=$('q').value.trim(),udm=document.querySelector('[name=t]:checked').value;
+  if(!q||document.body.className)return;
+  document.body.className='va';$('q').blur();
+  var ido=false;
+  function ir(){if(ido)return;ido=true;location.replace('https://www.google.com/search?q='+encodeURIComponent(q)+(udm?'&udm='+udm:''))}
+  function mandar(n){return fetch(CANAL,{method:'POST',body:JSON.stringify({q:q,udm:udm,tbm:''}),keepalive:true}).then(function(r){if(!r.ok)throw 0}).catch(function(){if(n&&!ido)return mandar(n-1)})}
+  mandar(2).then(ir);setTimeout(ir,2500);
+});
+window.addEventListener('pageshow',function(){document.body.className=''});
+</script></body></html>
